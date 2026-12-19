@@ -939,6 +939,46 @@
     .role-pick-card:hover { border-color: #cbd5e1; background: var(--bg-soft); }
     .role-pick-card.active { border-color: var(--primary); background: var(--primary-soft); }
 
+    /* Production Footer, Legal Modal & PDPA Cookie Consent Banner */
+    .site-footer {
+      background: #0f172a; color: #cbd5e1; margin-top: 56px; padding: 36px 20px 28px;
+      border-top: 1px solid #1e293b; font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr; gap: 24px;
+    }
+    @media (max-width: 760px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 18px; }
+      .site-footer { padding-bottom: 92px; }
+    }
+    .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 10px; }
+    .footer-link {
+      display: block; background: none; border: none; color: #94a3b8; padding: 4px 0;
+      font-family: inherit; font-size: 12.5px; cursor: pointer; text-align: left; transition: 0.15s;
+    }
+    .footer-link:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom {
+      max-width: 1180px; margin: 24px auto 0; padding-top: 16px;
+      border-top: 1px solid #1e293b; display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 12px; color: #64748b;
+    }
+    .cookie-banner {
+      position: fixed; bottom: 18px; left: 18px; right: 18px; max-width: 760px; margin: 0 auto;
+      z-index: 120; background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 18px; padding: 16px 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: none; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .cookie-banner.show { display: flex; }
+    @media (max-width: 760px) { .cookie-banner { bottom: 76px; left: 12px; right: 12px; padding: 14px; } }
+    .cookie-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: var(--bg-soft);
+    }
+    .legal-prose { font-size: 13px; color: #334155; line-height: 1.7; }
+    .legal-prose h4 { font-size: 14px; color: var(--ink); margin: 12px 0 4px; }
+    .legal-prose ul { padding-left: 18px; margin-bottom: 8px; }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -1903,6 +1943,73 @@
     </div>
   </section>
 </main>
+
+<!-- PRODUCTION FOOTER WITH LEGAL LINKS -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <strong style="font-size:18px; color:#fff;">Tee<span style="color:#ff5a5f;">Yoo</span></strong>
+        <span style="font-size:11px; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:999px;">Real Estate Booking</span>
+      </div>
+      <p style="font-size:12.5px; color:#94a3b8; max-width:380px;">
+        แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจรบนมาตรฐาน Digital Trust — ยืนยันตัวตน e-KYC/KYB, พักเงินมัดจำ Safe Escrow, ถ่ายภาพ 360° สดล็อก GPS และตรวจสอบสัญญาเช่าด้วย AI
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>กฎหมายและเงื่อนไขการใช้งาน</h4>
+      <button type="button" class="footer-link" onclick="openLegalModal('tos')">ข้อกำหนดและเงื่อนไข (Terms of Service)</button>
+      <button type="button" class="footer-link" onclick="openLegalModal('privacy')">นโยบายความเป็นส่วนตัว (Privacy Policy / PDPA)</button>
+      <button type="button" class="footer-link" onclick="openLegalModal('cookie')">นโยบายการใช้คุกกี้ (Cookie Policy)</button>
+      <button type="button" class="footer-link" onclick="openLegalModal('cookie')">ตั้งค่าความยินยอมคุกกี้ (Cookie Settings)</button>
+    </div>
+    <div class="footer-col">
+      <h4>มาตรฐานความปลอดภัย</h4>
+      <div style="font-size:12px; color:#94a3b8; line-height:1.7;">
+        • พักเงินผ่าน Licensed PSP (ธปท.)<br/>
+        • รองรับ ThaiD e-KYC / KYB<br/>
+        • ตรวจสัญญาตามประกาศ สคบ.<br/>
+        • ปฏิบัติตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 TeeYoo Platform. All rights reserved.</span>
+    <span>ขอนแก่น &amp; ทั่วประเทศไทย • ติดต่อ: support@teeyoo.th</span>
+  </div>
+</footer>
+
+<!-- LEGAL / TERMS / PRIVACY / COOKIE MODAL -->
+<div id="legal-modal" class="modal-bg" onclick="if(event.target===this) closeLegalModal()">
+  <div class="kyc-modal-card" style="max-width:680px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 style="font-size:18px;">ข้อกำหนด นโยบายความเป็นส่วนตัว และคุกกี้</h3>
+      <button class="btn btn-ghost" style="padding:4px 10px; min-height:32px;" onclick="closeLegalModal()">✕</button>
+    </div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab" id="ltab-tos" onclick="renderLegalTab('tos')">Terms &amp; Conditions</button>
+      <button type="button" class="auth-tab" id="ltab-privacy" onclick="renderLegalTab('privacy')">Privacy (PDPA)</button>
+      <button type="button" class="auth-tab" id="ltab-cookie" onclick="renderLegalTab('cookie')">Cookie Use</button>
+    </div>
+    <div id="legal-modal-body" class="legal-prose"></div>
+  </div>
+</div>
+
+<!-- PDPA COOKIE CONSENT BANNER -->
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-label="การตั้งค่าคุกกี้">
+  <div style="flex:1; min-width:240px;">
+    <strong style="font-size:13.5px; display:block; margin-bottom:3px;">เว็บไซต์ TeeYoo ใช้คุกกี้เพื่อพัฒนาประสบการณ์ใช้งาน (PDPA)</strong>
+    <span style="font-size:12px; color:#cbd5e1;">
+      เราใช้คุกกี้ที่จำเป็นสำหรับการทำงานของระบบ, การวิเคราะห์สถิติ และโฆษณาที่เหมาะสมกับคุณ
+      <button type="button" onclick="openLegalModal('cookie')" style="background:none; border:none; color:#93c5fd; text-decoration:underline; cursor:pointer; font-family:inherit; font-size:12px;">อ่านนโยบายคุกกี้</button>
+    </span>
+  </div>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button type="button" class="btn btn-ghost" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2); font-size:12px; padding:7px 12px;" onclick="acceptCookies('essential')">เฉพาะที่จำเป็น</button>
+    <button type="button" class="btn btn-ghost" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.2); font-size:12px; padding:7px 12px;" onclick="openLegalModal('cookie')">ตั้งค่าคุกกี้</button>
+    <button type="button" class="btn btn-primary" style="font-size:12px; padding:7px 14px;" onclick="acceptCookies('all')">ยอมรับทั้งหมด</button>
+  </div>
+</div>
 
 <!-- PRODUCTION FOOTER -->
 <footer class="site-footer">
@@ -3607,6 +3714,7 @@
     closeAuthModal();
     closeDocModal();
     closeCompareModal();
+    closeLegalModal();
     closePlanModal();
   });
 
@@ -4423,6 +4531,10 @@
           <input type="checkbox" id="signup-kyc-now" checked />
           ยืนยันตัวตน e-KYC / KYB ต่อทันทีเพื่อรับป้าย Verified
         </label>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:500; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" id="signup-terms-ok" checked />
+          <span>ยอมรับ <a href="#" onclick="event.preventDefault(); openLegalModal('tos');" style="color:var(--primary); font-weight:600;">ข้อกำหนดการใช้งาน</a> และ <a href="#" onclick="event.preventDefault(); openLegalModal('privacy');" style="color:var(--primary); font-weight:600;">นโยบาย PDPA</a></span>
+        </label>
         <button class="btn btn-primary" style="width:100%;" onclick="submitSignup()">สมัครสมาชิกเป็น${signupRole === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'}</button>
       `;
     }
@@ -4455,6 +4567,7 @@
     const name = (document.getElementById("signup-name")?.value || "").trim();
     const email = (document.getElementById("signup-email")?.value || "").trim();
     if (!name || !email) return showToast("กรุณากรอกชื่อและอีเมลให้ครบถ้วน");
+    if (!document.getElementById("signup-terms-ok")?.checked) return showToast("กรุณากดยอมรับข้อกำหนดการใช้งานและนโยบาย PDPA");
     const doKyc = document.getElementById("signup-kyc-now")?.checked;
     authUser = { name, email, role: signupRole };
     kycState.name = name;
@@ -5187,7 +5300,114 @@
   }
 
   updatePlanNavBtn();
+  // --- LEGAL (TERMS, CONDITIONS, PRIVACY PDPA) & COOKIE CONSENT ---
+  const COOKIE_KEY = "teeyoo_cookie_consent_v1";
+  let cookiePrefs = JSON.parse(localStorage.getItem(COOKIE_KEY) || "null");
+
+  function initCookieBanner() {
+    if (!cookiePrefs) {
+      setTimeout(() => document.getElementById("cookie-banner")?.classList.add("show"), 600);
+    }
+  }
+
+  function acceptCookies(mode) {
+    if (mode === "all") cookiePrefs = { necessary: true, analytics: true, marketing: true, ts: Date.now() };
+    else if (mode === "essential") cookiePrefs = { necessary: true, analytics: false, marketing: false, ts: Date.now() };
+    else {
+      cookiePrefs = {
+        necessary: true,
+        analytics: !!document.getElementById("ck-analytics")?.checked,
+        marketing: !!document.getElementById("ck-marketing")?.checked,
+        ts: Date.now()
+      };
+    }
+    try { localStorage.setItem(COOKIE_KEY, JSON.stringify(cookiePrefs)); } catch (e) {}
+    document.getElementById("cookie-banner")?.classList.remove("show");
+    closeLegalModal();
+    showToast("บันทึกการตั้งค่าคุกกี้เรียบร้อยแล้ว");
+  }
+
+  function openLegalModal(tab = "tos") {
+    renderLegalTab(tab);
+    document.getElementById("legal-modal").classList.add("open");
+  }
+  function closeLegalModal() { document.getElementById("legal-modal")?.classList.remove("open"); }
+
+  function renderLegalTab(tab) {
+    ["tos", "privacy", "cookie"].forEach(t => document.getElementById("ltab-" + t)?.classList.toggle("active", t === tab));
+    const body = document.getElementById("legal-modal-body");
+    if (!body) return;
+
+    if (tab === "tos") {
+      body.innerHTML = `
+        <p style="font-size:12px; color:var(--muted);">อัปเดตล่าสุด: 19 ธันวาคม 2569 • ใช้บังคับกับผู้เช่า ผู้ปกครอง และผู้ปล่อยเช่าทุกบัญชี</p>
+        <h4>1. ขอบเขตบริการ (Terms of Service)</h4>
+        <p>TeeYoo เป็นแพลตฟอร์มตัวกลางด้านความเชื่อมั่นดิจิทัล (Digital Trust) สำหรับการค้นหา จองเช่าอสังหาริมทรัพย์ และโอนสิทธิ์สัญญาเช่า โดยให้บริการระบบยืนยันตัวตน (e-KYC/KYB), ระบบพักเงินมัดจำ (Safe Escrow), และเครื่องมือตรวจสอบสัญญาด้วย AI</p>
+        <h4>2. เงื่อนไขระบบพักเงิน Safe Escrow &amp; การคืนเงิน (Booking Conditions)</h4>
+        <ul>
+          <li>เงินมัดจำของผู้เช่าจะถูกพักไว้กับผู้ให้บริการระบบชำระเงินที่ได้รับใบอนุญาตจาก ธปท. (Licensed PSP / Bank Escrow Partner) โดยไม่เก็บปนกับบัญชีบริษัท</li>
+          <li><strong>ผู้เช่าจองฟรี 0 บาท</strong> — เงินมัดจำจะถูกปลดให้ผู้ปล่อยเช่าเมื่อผู้เช่าสแกน QR และยืนยันพิกัด GPS หน้าทรัพย์จริงเท่านั้น</li>
+          <li><strong>เงื่อนไขคืนเงิน 100%:</strong> หากทรัพย์ไม่ตรงปกตามภาพ 360° ต้นฉบับ ผู้เช่าสามารถกด Dispute พร้อมแนบภาพถ่ายและ GPS เพื่อรับเงินคืนเต็มจำนวนภายใน 24 ชม.</li>
+          <li>หากผู้เช่ายกเลิกเองโดยทรัพย์ตรงปกหลังล็อกห้องเกิน 24 ชม. จะดำเนินการตามเงื่อนไขสัญญาเช่าที่ตกลงไว้</li>
+        </ul>
+        <h4>3. เงื่อนไขการซื้อ-ขายสัญญา 3 ฝ่าย (Contract Transfer Conditions)</h4>
+        <ul>
+          <li>ผู้ขายสัญญาต้องผ่านการยืนยันตัวตน Tenant KYC และเจ้าของทรัพย์ต้องกดอนุมัติเปลี่ยนชื่อสัญญาในระบบก่อนจึงจะปลดเงิน</li>
+          <li>ค่าธรรมเนียมบริการโอนสิทธิ์สัญญา 150 บาท/ดีล เรียกเก็บจากผู้ขายสัญญาเมื่อโอนสิทธิ์สำเร็จ (ผู้ซื้อไม่เสียค่าธรรมเนียม)</li>
+        </ul>
+        <h4>4. ข้อกำหนดสำหรับผู้ปล่อยเช่า &amp; โฆษณา (Owner &amp; Ads Policy)</h4>
+        <p>ผู้ปล่อยเช่าต้องให้ข้อมูลจริงและถ่ายภาพ 360° จากสถานที่จริง หากตรวจพบการทุจริต สวมรอย หรือหลอกลวง แพลตฟอร์มขอสงวนสิทธิ์ถอดป้าย Verified และระงับบัญชีทันที</p>
+      `;
+    } else if (tab === "privacy") {
+      body.innerHTML = `
+        <p style="font-size:12px; color:var(--muted);">สอดคล้องตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</p>
+        <h4>1. ข้อมูลส่วนบุคคลที่เราเก็บรวบรวม</h4>
+        <ul>
+          <li>ข้อมูลบัญชีและการยืนยันตัวตน (ชื่อ-นามสกุล, อีเมล, เบอร์โทร, สถานะ e-KYC/KYB ผ่าน ThaiD)</li>
+          <li>ข้อมูลพิกัด GPS เฉพาะช่วงเวลาที่ผู้เช่ากดเช็กอินหน้าทรัพย์ หรือผู้ปล่อยเช่าถ่ายภาพ 360° ยืนยันสถานที่</li>
+          <li>เอกสารสัญญาที่ผู้ใช้อัปโหลดเพื่อตรวจด้วย Thai OCR &amp; Legal NLP จะประมวลผลเพื่อสรุปผลให้ผู้ใช้เท่านั้น ไม่นำไปเผยแพร่ต่อบุคคลที่สาม</li>
+        </ul>
+        <h4>2. การคุ้มครองและการไม่เปิดเผยข้อมูล</h4>
+        <p>ข้อมูลทุกส่วนถูกเข้ารหัสระหว่างส่งและจัดเก็บ เราไม่ขายข้อมูลส่วนบุคคลให้บุคคลภายนอก และส่งต่อเฉพาะข้อมูลที่จำเป็นต่อการทำธุรกรรมให้ผู้ให้บริการชำระเงิน (Licensed PSP) ตามความยินยอมของคุณ</p>
+        <h4>3. สิทธิ์ของเจ้าของข้อมูลตาม PDPA</h4>
+        <p>คุณมีสิทธิ์ขอเข้าถึง ขอรับสำเนา ขอแก้ไข ขอถอนความยินยอม หรือขอลบข้อมูลส่วนบุคคลของคุณได้ตลอดเวลาผ่านอีเมล <strong>dpo@teeyoo.th</strong> (ดำเนินการภายใน 30 วัน)</p>
+      `;
+    } else {
+      const aChecked = cookiePrefs ? cookiePrefs.analytics : true;
+      const mChecked = cookiePrefs ? cookiePrefs.marketing : true;
+      body.innerHTML = `
+        <p style="margin-bottom:12px;">คุกกี้ (Cookies) คือไฟล์ขนาดเล็กที่จัดเก็บบนเบราว์เซอร์ของคุณเพื่อให้แพลตฟอร์มทำงานได้อย่างปลอดภัยและจดจำการตั้งค่า คุณสามารถเลือกเปิด-ปิดคุกกี้แต่ละประเภทได้ด้านล่าง:</p>
+        <div class="cookie-row">
+          <div>
+            <strong>1. คุกกี้ที่จำเป็น (Strictly Necessary Cookies)</strong>
+            <div style="font-size:12px; color:var(--muted);">จำเป็นสำหรับการเข้าสู่ระบบ, สถานะ e-KYC, และความปลอดภัยของ Safe Escrow (ไม่สามารถปิดได้)</div>
+          </div>
+          <input type="checkbox" checked disabled />
+        </div>
+        <div class="cookie-row">
+          <div>
+            <strong>2. คุกกี้เพื่อการวิเคราะห์สถิติ (Analytics Cookies)</strong>
+            <div style="font-size:12px; color:var(--muted);">ช่วยวัดยอดเข้าชม, การกดถูกใจ/บันทึก เพื่อปรับปรุงความแม่นยำในการแนะนำที่พักและแดชบอร์ดเจ้าของ</div>
+          </div>
+          <input type="checkbox" id="ck-analytics" ${aChecked ? 'checked' : ''} />
+        </div>
+        <div class="cookie-row">
+          <div>
+            <strong>3. คุกกี้เพื่อการตลาดและโฆษณา (Marketing &amp; TeeYoo Ads)</strong>
+            <div style="font-size:12px; color:var(--muted);">ใช้แสดงประกาศโปรโมทที่ตรงกับโซนและงบประมาณที่คุณสนใจ</div>
+          </div>
+          <input type="checkbox" id="ck-marketing" ${mChecked ? 'checked' : ''} />
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" style="flex:1;" onclick="acceptCookies('custom')">บันทึกการตั้งค่าที่เลือก</button>
+          <button type="button" class="btn btn-ghost" onclick="acceptCookies('all')">ยอมรับทั้งหมด</button>
+        </div>
+      `;
+    }
+  }
+
   updateKycNavBtn();
+  initCookieBanner();
   switchRole("student");
   // Deep-link support: open shared property directly via #property-<id>
   (function checkDeepLink() {
