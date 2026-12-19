@@ -96,7 +96,7 @@
 
     .booking-bar {
       background: #fff; border-radius: 18px; padding: 10px;
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px;
+      display: grid; grid-template-columns: 1.6fr 1fr auto; gap: 10px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); text-align: left;
     }
     @media (max-width: 780px) { .booking-bar { grid-template-columns: 1fr; } }
@@ -433,7 +433,6 @@
       </div>
     </a>
     <div class="sub-tabs" id="sub-tabs"></div>
-    <div id="role-badge" class="role-badge badge-student">🎓 @kkumail.com Verified</div>
   </div>
 </nav>
 
@@ -449,17 +448,6 @@
         <input type="text" id="q-search" placeholder="เช่น กังสดาล, หลังมอ, สามเหลี่ยม..." oninput="renderDorms()" />
       </div>
       <div class="bar-field">
-        <label>โซนรอบ มข.</label>
-        <select id="q-zone" onchange="syncZoneFromSelect()">
-          <option value="ทั้งหมด">ทุกโซนรอบ มข.</option>
-          <option value="หลังมอ">โซนหลังมอ</option>
-          <option value="กังสดาล">โซนกังสดาล</option>
-          <option value="โนนม่วง">โซนโนนม่วง</option>
-          <option value="โคลัมโบ">โซนโคลัมโบ</option>
-          <option value="สามเหลี่ยม">โซนสามเหลี่ยม</option>
-        </select>
-      </div>
-      <div class="bar-field">
         <label>งบประมาณ / เดือน</label>
         <select id="q-price" onchange="renderDorms()">
           <option value="all">ทุกราคา</option>
@@ -468,7 +456,7 @@
           <option value="5000">4,500 บ. ขึ้นไป</option>
         </select>
       </div>
-      <button class="btn btn-primary" style="border-radius:12px; padding:0 22px;" onclick="renderDorms()">🔍 ค้นหาหอพัก</button>
+      <button class="btn btn-primary" style="border-radius:12px; padding:0 22px;" onclick="renderDorms()">🔍 ค้นหา</button>
     </div>
   </div>
 </div>
@@ -557,32 +545,20 @@
 
   <!-- VIEW 4: OWNER DASHBOARD -->
   <section id="view-owner-dash" class="view">
-    <h2 style="margin-bottom:6px;">🏢 Owner Portal — ระบบบริหารหอพัก Verified (590 บ./เดือน)</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ยอดเงิน Hold และรายการจองอัปเดตแบบ Real-time จากฝั่งนักศึกษาและผู้ปกครอง</p>
+    <h2 style="margin-bottom:6px;">🏢 Owner Portal — ระบบจัดการหอพัก</h2>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามยอดเงิน Hold และสถานะการจองแบบ Real-time</p>
     <div class="kpi-row">
       <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong id="kpi-hold" style="color:var(--amber);">0 บ.</strong></div>
       <div class="kpi-card"><span>ยอดปลดเงินเข้าบัญชีแล้ว</span><strong id="kpi-released" style="color:var(--emerald);">0 บ.</strong></div>
-      <div class="kpi-card"><span>รายการรออนุมัติเปลี่ยนสัญญา</span><strong id="kpi-contracts" style="color:var(--blue);">0 รายการ</strong></div>
-      <div class="kpi-card"><span>สถานะหอพัก</span><strong style="color:var(--primary);">Verified ✔</strong></div>
+      <div class="kpi-card"><span>รออนุมัติเปลี่ยนสัญญา</span><strong id="kpi-contracts" style="color:var(--blue);">0 รายการ</strong></div>
     </div>
-    <div class="grid-2">
-      <div class="surface">
-        <h3 style="margin-bottom:6px;">🧾 ตรวจสลิปโอนค่าหอปลอม (Real-Time)</h3>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">ตรวจสอบ PromptPay QR และร่องรอยการตัดต่อตัวเลขสลิป</p>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          <button class="btn btn-emerald" onclick="testSlip('valid')">✅ จำลองสลิปจริง</button>
-          <button class="btn btn-rose" onclick="testSlip('fake')">🚨 จำลองสลิปปลอม</button>
-        </div>
-        <div id="slip-result" style="background:var(--bg-soft); padding:12px; border-radius:10px; font-size:13px;">กดปุ่มด้านบนเพื่อทดสอบระบบตรวจสลิป</div>
-      </div>
-      <div class="surface">
-        <h3 style="margin-bottom:10px;">💰 รายการ Hold เงินจองล่าสุด (Live)</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
-            <tbody id="owner-escrow-tbody"></tbody>
-          </table>
-        </div>
+    <div class="surface">
+      <h3 style="margin-bottom:10px;">💰 รายการ Hold เงินจองล่าสุด</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
+          <tbody id="owner-escrow-tbody"></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -792,7 +768,7 @@
     owner: {
       badgeClass: "badge-owner", badgeText: "🏢 เจ้าของหอพัก (Verified)",
       tabs: [
-        { id: "owner-dash", label: "📊 แดชบอร์ด & ตรวจสลิป" },
+        { id: "owner-dash", label: "📊 แดชบอร์ด" },
         { id: "contracts", label: "📄 อนุมัติเปลี่ยนสัญญา" },
         { id: "chat", label: "💬 แชทผู้สนใจ" },
         { id: "owner-add", label: "➕ ลงประกาศหอพัก" }
@@ -814,9 +790,6 @@
     document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("role-btn-" + role).classList.add("active");
     const cfg = roleConfig[role];
-    const badge = document.getElementById("role-badge");
-    badge.className = "role-badge " + cfg.badgeClass;
-    badge.textContent = cfg.badgeText;
 
     document.getElementById("sub-tabs").innerHTML = cfg.tabs.map((t, i) => `
       <button class="tab-btn ${i === 0 ? 'active' : ''}" data-view="${t.id}" onclick="switchView('${t.id}')">${t.label}</button>
@@ -850,28 +823,16 @@
     if (viewId === "contracts") renderContracts();
   }
 
-  function syncZoneFromSelect() {
-    activeZone = document.getElementById("q-zone").value;
-    document.querySelectorAll(".zone-pill").forEach(b => b.classList.toggle("active", b.textContent === activeZone));
-    renderDorms();
-  }
   function filterZone(zone, btn) {
     activeZone = zone;
-    document.getElementById("q-zone").value = zone;
     document.querySelectorAll(".zone-pill").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    renderDorms();
-  }
-  function toggleFav(e, id) {
-    e.stopPropagation();
-    favs.has(id) ? favs.delete(id) : favs.add(id);
     renderDorms();
   }
   function resetFilters() {
     document.getElementById("q-search").value = "";
     document.getElementById("q-price").value = "all";
     activeZone = "ทั้งหมด";
-    document.getElementById("q-zone").value = "ทั้งหมด";
     document.querySelectorAll(".zone-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
     renderDorms();
   }
@@ -901,7 +862,6 @@
         <div class="photo-wrap">
           <img src="${d.img}" alt="${d.name}" />
           <span class="badge-tl">✔ Verified</span>
-          <button class="fav-btn" onclick="toggleFav(event, ${d.id})">${favs.has(d.id) ? '❤️' : '🤍'}</button>
           <span class="avail-tag">${d.avail > 0 ? `ว่าง ${d.avail} ห้อง` : 'เต็มแล้ว'}</span>
         </div>
         <div class="card-body">
