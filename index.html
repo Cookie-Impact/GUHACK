@@ -1403,6 +1403,43 @@
       .view.swipe-enter-right { animation: swipeInFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
       .view.swipe-enter-left { animation: swipeInFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 
+      /* Mobile-friendly spacious booking cards (replaces cramped 5-col table) */
+      .bookings-desktop-table { display: none !important; }
+      .bookings-mobile-list { display: flex !important; flex-direction: column; gap: 12px; }
+      .booking-mcard {
+        background: #fff; border: 1px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        display: flex; flex-direction: column; gap: 10px;
+      }
+      .booking-mcard-head {
+        display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      }
+      .booking-mcard-title {
+        font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.35; flex: 1; min-width: 0;
+      }
+      .booking-mcard-head .pill { flex-shrink: 0; white-space: nowrap; }
+      .booking-mcard-meta {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 12px; border-radius: 12px; background: var(--bg-soft);
+        font-size: 13px; color: var(--muted);
+      }
+      .booking-mcard-amount {
+        font-size: 16px; font-weight: 800; color: var(--ink); white-space: nowrap;
+      }
+      .booking-mcard-amount small {
+        display: block; font-size: 10.5px; font-weight: 500; color: var(--muted); text-align: right;
+      }
+      .booking-mcard-actions {
+        display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; padding-top: 2px;
+      }
+      .booking-mcard-actions .btn {
+        min-height: 42px; font-size: 13px; white-space: nowrap; justify-content: center;
+      }
+      .booking-mcard-done {
+        font-size: 12.5px; color: var(--muted); padding-top: 4px;
+        border-top: 1px dashed var(--line);
+      }
+
       /* Full-screen exact-fit 100dvh mobile Messenger chat (zero overlap, zero clipping) */
       body.in-chat {
         height: 100dvh; overflow: hidden; padding-bottom: 0 !important;
@@ -1577,7 +1614,7 @@
   <section id="view-bookings" class="view">
     <h2 style="margin-bottom:6px;">รายการจองเช่า &amp; สัญญาที่ Hold เงินไว้</h2>
     <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">สแกน QR ตรวจรับทรัพย์หน้างานจริงเพื่อปลดเงินให้เจ้าของทรัพย์ หรือแจ้งไม่ตรงปกเพื่อขอคืนเงิน 100%</p>
-    <div class="surface">
+    <div class="surface bookings-desktop-table">
       <div class="table-wrap">
         <table>
           <thead>
@@ -1587,6 +1624,7 @@
         </table>
       </div>
     </div>
+    <div id="student-bookings-mobile" class="bookings-mobile-list" style="display:none;"></div>
   </section>
 
   <!-- VIEW 3: CONTRACT TRANSFER MARKETPLACE -->
@@ -3884,16 +3922,50 @@
 
   function renderBookings() {
     const tbody = document.getElementById("student-bookings-tbody");
+    const mobileList = document.getElementById("student-bookings-mobile");
     tbody.innerHTML = bookings.map(b => {
       let pill = `<span class="pill pill-hold">Holding</span>`;
       let acts = `
-        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
-        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
+        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
+        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
       `;
-      if (b.status === "released") { pill = `<span class="pill pill-ok">✅ Released</span>`; acts = `<span style="color:var(--muted); font-size:12px;">เสร็จสิ้น</span>`; }
-      if (b.status === "refunded") { pill = `<span class="pill pill-bad">↩️ คืนเงินแล้ว</span>`; acts = `<span style="color:var(--muted); font-size:12px;">คืนเงิน 100%</span>`; }
+      if (b.status === "released") { pill = `<span class="pill pill-ok">✔ Released</span>`; acts = `<span style="color:var(--muted); font-size:12px;">เสร็จสิ้น</span>`; }
+      if (b.status === "refunded") { pill = `<span class="pill pill-bad">คืนเงินแล้ว</span>`; acts = `<span style="color:var(--muted); font-size:12px;">คืนเงิน 100%</span>`; }
       return `<tr><td><strong>${b.title}</strong></td><td>${b.type}</td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td><td style="display:flex; gap:6px; flex-wrap:wrap;">${acts}</td></tr>`;
     }).join("");
+
+    if (mobileList) {
+      mobileList.innerHTML = bookings.map(b => {
+        let pill = `<span class="pill pill-hold">Holding</span>`;
+        let footer = `
+          <div class="booking-mcard-actions">
+            <button class="btn btn-emerald" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
+            <button class="btn btn-rose" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
+          </div>
+        `;
+        if (b.status === "released") {
+          pill = `<span class="pill pill-ok">✔ Released</span>`;
+          footer = `<div class="booking-mcard-done">เสร็จสิ้น — ยืนยันรับห้องและปลดเงินให้เจ้าของทรัพย์แล้ว</div>`;
+        }
+        if (b.status === "refunded") {
+          pill = `<span class="pill pill-bad">คืนเงินแล้ว</span>`;
+          footer = `<div class="booking-mcard-done">ระงับยอดและคืนเงินมัดจำ 100% เรียบร้อย</div>`;
+        }
+        return `
+          <div class="booking-mcard">
+            <div class="booking-mcard-head">
+              <div class="booking-mcard-title">${b.title}</div>
+              ${pill}
+            </div>
+            <div class="booking-mcard-meta">
+              <span>${b.type}</span>
+              <div class="booking-mcard-amount"><small>ยอด Hold</small>฿${b.amount.toLocaleString()}</div>
+            </div>
+            ${footer}
+          </div>
+        `;
+      }).join("");
+    }
   }
 
   // --- LIKE, SAVE & COMPARE DORMS ---
