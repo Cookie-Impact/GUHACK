@@ -39,54 +39,29 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Role Bar */
-    .role-bar {
-      background: #0f172a;
-      color: #cbd5e1;
-      padding: 7px 20px;
-      font-size: 12px;
-    }
+    /* Top Role Switcher Bar */
+    .role-bar { background: #0f172a; color: #cbd5e1; padding: 7px 20px; font-size: 12px; }
     .role-bar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
     .role-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .role-btn {
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.07);
-      color: #e2e8f0;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      transition: 0.18s;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0; padding: 4px 12px; border-radius: 999px;
+      font-family: inherit; font-size: 12px; cursor: pointer; transition: 0.18s;
     }
+    .role-btn:hover { background: rgba(255, 255, 255, 0.16); }
     .role-btn.active { background: #fff; color: var(--ink); font-weight: 600; border-color: #fff; }
 
     /* Navbar */
     .navbar {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50;
     }
     .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
     .brand-icon {
@@ -109,27 +84,20 @@
     .badge-guest { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; }
     .badge-owner { background: var(--primary-soft); color: var(--primary); border: 1px solid #fecaca; }
 
-    /* Hero Search Banner (Booking / Airbnb style) */
+    /* Hero Search Banner */
     .search-hero {
       background: linear-gradient(rgba(15, 23, 42, 0.62), rgba(15, 23, 42, 0.72)),
                   url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1400&q=80') center/cover;
-      color: #fff;
-      padding: 46px 20px 52px;
-      text-align: center;
+      color: #fff; padding: 44px 20px 50px; text-align: center;
     }
     .search-hero-inner { max-width: 960px; margin: 0 auto; }
-    .search-hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .search-hero h1 { font-size: 27px; font-weight: 700; margin-bottom: 8px; }
     .search-hero p { font-size: 14.5px; color: #e2e8f0; margin-bottom: 24px; }
 
     .booking-bar {
-      background: #fff;
-      border-radius: 18px;
-      padding: 10px;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr auto;
-      gap: 10px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-      text-align: left;
+      background: #fff; border-radius: 18px; padding: 10px;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr auto; gap: 10px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); text-align: left;
     }
     @media (max-width: 780px) { .booking-bar { grid-template-columns: 1fr; } }
     .bar-field { padding: 6px 12px; border-right: 1px solid var(--line); }
@@ -140,15 +108,12 @@
       width: 100%; border: none; outline: none; font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: transparent;
     }
 
-    /* Main Content */
+    /* Main */
     main { max-width: 1180px; margin: 28px auto 72px; padding: 0 20px; }
     .view { display: none; }
     .view.active { display: block; }
 
-    /* Quick Zone Pills */
-    .section-head {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
     .section-head h2 { font-size: 20px; font-weight: 700; }
     .zone-pills { display: flex; gap: 8px; flex-wrap: wrap; }
     .zone-pill {
@@ -157,47 +122,31 @@
     }
     .zone-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 600; }
 
-    /* Property Cards (Airbnb / Agoda Style) */
+    /* Property Cards */
     .dorm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
     .dorm-card {
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      display: flex;
-      flex-direction: column;
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex; flex-direction: column;
     }
     .dorm-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .photo-wrap {
-      position: relative;
-      height: 195px;
-      background: #cbd5e1;
-      overflow: hidden;
-    }
-    .photo-wrap img {
-      width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease;
-    }
+    .photo-wrap { position: relative; height: 195px; background: #cbd5e1; overflow: hidden; }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
     .dorm-card:hover .photo-wrap img { transform: scale(1.04); }
     .badge-tl {
       position: absolute; top: 12px; left: 12px;
       background: rgba(5, 150, 105, 0.94); color: #fff;
       font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
     .fav-btn {
-      position: absolute; top: 10px; right: 10px;
-      width: 34px; height: 34px; border-radius: 50%; border: none;
-      background: rgba(255, 255, 255, 0.9); font-size: 16px; cursor: pointer;
-      display: grid; place-items: center;
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: rgba(255, 255, 255, 0.92); font-size: 16px; cursor: pointer; display: grid; place-items: center;
     }
     .avail-tag {
       position: absolute; bottom: 10px; left: 12px;
-      background: rgba(15, 23, 42, 0.78); color: #fff;
-      font-size: 11px; padding: 3px 9px; border-radius: 6px;
+      background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 11px; padding: 3px 9px; border-radius: 6px;
     }
-
     .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .dorm-name { font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.3; }
@@ -216,11 +165,12 @@
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: 11px; border: none;
-      font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.18s;
+      padding: 9px 15px; border-radius: 11px; border: none;
+      font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.18s;
     }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-emerald { background: var(--emerald); color: #fff; }
     .btn-ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
@@ -247,21 +197,19 @@
     .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
     .pill-hold { background: var(--amber-bg); color: var(--amber); }
     .pill-ok { background: var(--emerald-bg); color: var(--emerald); }
+    .pill-bad { background: var(--rose-bg); color: var(--rose); }
 
-    .canvas-stage { background: #0f172a; border-radius: 14px; padding: 12px; text-align: center; }
-    canvas { max-width: 100%; height: auto; border-radius: 8px; }
-
-    /* Property Detail & Booking Modal */
+    /* Modal + 360 Street View */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px);
       display: none; place-items: center; padding: 16px; z-index: 100; overflow-y: auto;
     }
     .modal-bg.open { display: grid; }
     .modal-lg {
-      background: #fff; border-radius: 22px; max-width: 820px; width: 100%;
+      background: #fff; border-radius: 22px; max-width: 840px; width: 100%;
       overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
     }
-    .modal-photo { height: 280px; position: relative; background: #0f172a; overflow: hidden; user-select: none; }
+    .modal-photo { height: 290px; position: relative; background: #0f172a; overflow: hidden; user-select: none; }
     .modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .view-mode-bar {
       position: absolute; top: 12px; left: 14px; z-index: 10;
@@ -278,16 +226,13 @@
       display: flex; gap: 6px; background: rgba(15, 23, 42, 0.65); padding: 5px; border-radius: 10px;
     }
     .thumb-mini {
-      width: 52px; height: 34px; border-radius: 6px; object-fit: cover; cursor: pointer;
+      width: 54px; height: 36px; border-radius: 6px; object-fit: cover; cursor: pointer;
       border: 2px solid transparent; opacity: 0.75; transition: 0.15s;
     }
     .thumb-mini.active { border-color: #fff; opacity: 1; }
-
-    /* 360 Street View Room Viewer */
     .pano-stage {
       width: 100%; height: 100%; position: relative; cursor: grab;
-      background-repeat: repeat-x; background-size: auto 115%; background-position: 0px center;
-      display: none;
+      background-repeat: repeat-x; background-size: auto 120%; background-position: 0px center; display: none;
     }
     .pano-stage:active { cursor: grabbing; }
     .pano-hud {
@@ -299,24 +244,22 @@
       font-size: 11.5px; pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
     }
     .pano-ctrl-btn {
-      border: none; background: rgba(255, 255, 255, 0.9); color: var(--ink);
+      border: none; background: rgba(255, 255, 255, 0.92); color: var(--ink);
       width: 30px; height: 30px; border-radius: 50%; font-weight: 700; cursor: pointer; pointer-events: auto;
     }
     .pano-hotspot {
       position: absolute; top: 52%; transform: translate(-50%, -50%);
       background: rgba(167, 59, 36, 0.92); color: #fff; border: 2px solid #fff;
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
-      cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.35); white-space: nowrap;
+      cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); white-space: nowrap;
     }
     .modal-close {
       position: absolute; top: 12px; right: 14px; z-index: 12; width: 34px; height: 34px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,0.92); font-size: 15px; font-weight: 700; cursor: pointer;
+      border: none; background: rgba(255, 255, 255, 0.92); font-size: 15px; font-weight: 700; cursor: pointer;
     }
     .modal-content { padding: 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
     @media (max-width: 720px) { .modal-content { grid-template-columns: 1fr; } }
-    .booking-card {
-      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
-    }
+    .booking-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
     .review-box { background: var(--bg-soft); border-radius: 12px; padding: 12px; font-size: 12.5px; margin-top: 10px; }
     .stepper { display: flex; justify-content: space-between; margin: 12px 0; gap: 6px; }
     .step-item { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
@@ -324,25 +267,42 @@
     .step-item.active .step-num { background: var(--primary); color: #fff; }
     .step-item.done .step-num { background: var(--emerald); color: #fff; }
 
-    /* Chat UI */
-    .chat-layout { display: grid; grid-template-columns: 280px 1fr; gap: 16px; min-height: 460px; }
+    /* Modern Chat UI */
+    .chat-layout { display: grid; grid-template-columns: 300px 1fr; min-height: 520px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
     @media (max-width: 760px) { .chat-layout { grid-template-columns: 1fr; } }
-    .chat-list { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; overflow: hidden; }
-    .chat-list-head { padding: 14px 16px; font-weight: 600; border-bottom: 1px solid var(--line); background: var(--bg-soft); font-size: 14px; }
-    .chat-thread-item { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: 0.15s; }
+    .chat-list { border-right: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+    .chat-list-head { padding: 16px 18px; font-weight: 700; border-bottom: 1px solid var(--line); font-size: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-thread-item { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer; transition: 0.15s; display: flex; gap: 11px; align-items: center; }
     .chat-thread-item:hover { background: var(--bg-soft); }
-    .chat-thread-item.active { background: var(--primary-soft); border-left: 3px solid var(--primary); }
-    .chat-box { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; display: flex; flex-direction: column; overflow: hidden; }
-    .chat-header { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: var(--bg-soft); }
-    .chat-guard { background: var(--emerald-bg); color: #065f46; font-size: 11.5px; padding: 7px 14px; border-bottom: 1px solid #a7f3d0; }
-    .chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 330px; background: #fcfcfd; }
-    .msg { max-width: 78%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; }
+    .chat-thread-item.active { background: var(--primary-soft); }
+    .chat-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #e05a3a); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; flex-shrink: 0; position: relative; }
+    .chat-avatar.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .online-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--emerald); border: 2px solid #fff; position: absolute; bottom: 0; right: 0; }
+    .chat-preview { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 195px; margin-top: 2px; }
+    .chat-box { display: flex; flex-direction: column; background: #f8fafc; }
+    .chat-header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; background: #fff; }
+    .chat-guard { background: #ecfdf5; color: #065f46; font-size: 11.5px; padding: 8px 18px; border-bottom: 1px solid #d1fae5; display: flex; align-items: center; gap: 6px; }
+    .chat-messages { flex: 1; padding: 18px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; max-height: 340px; }
+    .msg { max-width: 74%; padding: 11px 15px; border-radius: 18px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
     .msg-me { align-self: flex-end; background: var(--primary); color: #fff; border-bottom-right-radius: 4px; }
-    .msg-other { align-self: flex-start; background: #f1f5f9; color: var(--ink); border-bottom-left-radius: 4px; }
-    .msg-warn { align-self: center; background: var(--amber-bg); color: #92400e; border: 1px solid #fde68a; font-size: 12px; text-align: center; max-width: 92%; }
-    .msg-meta { font-size: 10.5px; opacity: 0.75; margin-top: 3px; }
-    .chat-input-bar { padding: 12px; border-top: 1px solid var(--line); display: flex; gap: 8px; background: #fff; }
-    .chat-input-bar input { flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 13.5px; outline: none; }
+    .msg-other { align-self: flex-start; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+    .msg-warn { align-self: center; background: var(--amber-bg); color: #92400e; border: 1px solid #fde68a; font-size: 12px; text-align: center; max-width: 90%; border-radius: 12px; }
+    .msg-meta { font-size: 10.5px; opacity: 0.72; margin-top: 4px; }
+    .quick-replies { padding: 8px 16px 0; display: flex; gap: 6px; flex-wrap: wrap; background: #fff; border-top: 1px solid var(--line); }
+    .qr-chip { border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink); font-family: inherit; font-size: 11.5px; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: 0.15s; }
+    .qr-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+    .chat-input-bar { padding: 10px 16px 14px; display: flex; gap: 8px; background: #fff; }
+    .chat-input-bar input { flex: 1; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-soft); font-family: inherit; font-size: 13.5px; outline: none; }
+    .chat-input-bar input:focus { border-color: var(--primary); background: #fff; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+      background: var(--ink); color: #fff; padding: 13px 18px; border-radius: 14px;
+      font-size: 13.5px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      transform: translateY(100px); opacity: 0; transition: all 0.28s ease; max-width: 360px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
   </style>
 </head>
 <body>
@@ -350,7 +310,7 @@
 <!-- TOP ROLE SWITCHER -->
 <div class="role-bar">
   <div class="role-bar-inner">
-    <span>🔄 <strong>สลับมุมมองผู้ใช้งาน (Demo):</strong></span>
+    <span>🔄 <strong>สลับบทบาทผู้ใช้งาน (Live Demo):</strong></span>
     <div class="role-pills">
       <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">🎓 นักศึกษา มข.</button>
       <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">👨‍👩‍👧 ผู้ปกครอง / Guest</button>
@@ -374,16 +334,16 @@
   </div>
 </nav>
 
-<!-- HERO SEARCH (Only visible in Browse view) -->
+<!-- HERO SEARCH -->
 <div id="search-hero" class="search-hero">
   <div class="search-hero-inner">
     <h1 id="hero-title">ค้นหาหอพักรอบ มข. ที่ผ่านการยืนยันตัวตนจริง</h1>
-    <p id="hero-sub">จองอย่างมั่นใจด้วยระบบ <strong>Safe Escrow (Hold เงินมัดจำ)</strong> โอนให้เจ้าของหอเมื่อสแกน QR เช็กอินหน้าหอจริงเท่านั้น</p>
+    <p>จองอย่างมั่นใจด้วยระบบ <strong>Safe Escrow (Hold เงินมัดจำ)</strong> โอนให้เจ้าของหอเมื่อสแกน QR เช็กอินหน้าหอจริงเท่านั้น</p>
 
     <div class="booking-bar">
       <div class="bar-field">
         <label>ค้นหาชื่อหอพัก / ทำเล</label>
-        <input type="text" id="q-search" placeholder="เช่น กังสดาล, หลังมอ, บ้าน..." oninput="renderDorms()" />
+        <input type="text" id="q-search" placeholder="เช่น กังสดาล, หลังมอ, สามเหลี่ยม..." oninput="renderDorms()" />
       </div>
       <div class="bar-field">
         <label>โซนรอบ มข.</label>
@@ -411,10 +371,10 @@
 </div>
 
 <main>
-  <!-- VIEW 1: BROWSE DORMS (Student & Guest) -->
+  <!-- VIEW 1: BROWSE DORMS -->
   <section id="view-browse" class="view active">
     <div class="section-head">
-      <h2 id="list-heading">หอพักแนะนำรอบ มข. (Verified 100%)</h2>
+      <h2>หอพักแนะนำรอบ มข. (Verified)</h2>
       <div class="zone-pills">
         <button class="zone-pill active" onclick="filterZone('ทั้งหมด', this)">ทั้งหมด</button>
         <button class="zone-pill" onclick="filterZone('หลังมอ', this)">หลังมอ</button>
@@ -427,57 +387,26 @@
     <div id="dorm-grid" class="dorm-grid"></div>
   </section>
 
-  <!-- VIEW 2: STUDENT PDPA SHIELD -->
-  <section id="view-pdpa" class="view">
-    <h2 style="margin-bottom:6px;">🪪 PDPA-Safe ID Shield — คาดลายน้ำบัตรประชาชนก่อนส่งจองหอ</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:20px;">ปิดแถบข้อมูลอ่อนไหวและคาดลายน้ำระบุชื่อหออัตโนมัติ ประมวลผลบนเครื่อง 100% ป้องกันการสวมสิทธิ์</p>
-    <div class="grid-2">
-      <div class="surface">
-        <label class="form-lbl">ชื่อหอพักที่จะส่งเอกสารให้</label>
-        <input class="form-ctrl" type="text" id="pdpa-dorm" value="บ้านกังสดาล เรสซิเดนซ์ มข." oninput="renderWatermark()" />
-        <label class="form-lbl">อายุการใช้งานเอกสาร</label>
-        <select class="form-ctrl" id="pdpa-expiry" onchange="renderWatermark()">
-          <option value="หมดอายุใน 24 ชม.">หมดอายุใน 24 ชั่วโมง (แนะนำ)</option>
-          <option value="หมดอายุใน 3 วัน">หมดอายุใน 3 วัน</option>
-          <option value="ใช้เฉพาะวันทำสัญญา">ใช้เฉพาะวันทำสัญญาเช่า</option>
-        </select>
-        <label class="form-lbl">อัปโหลดรูปบัตร (ไม่ส่งขึ้นเซิร์ฟเวอร์)</label>
-        <input type="file" accept="image/*" onchange="handleIdUpload(event)" style="margin-bottom:16px; font-size:13px;" />
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-ghost" onclick="drawMockIdCard()">🪪 ใช้บัตรจำลอง Demo</button>
-          <button class="btn btn-emerald" onclick="downloadWatermarked()">⬇️ ดาวน์โหลดรูปพร้อมส่ง</button>
-        </div>
-      </div>
-      <div class="surface">
-        <div class="canvas-stage"><canvas id="pdpa-canvas" width="520" height="330"></canvas></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: STUDENT BOOKINGS -->
+  <!-- VIEW 2: MY BOOKINGS (Live Interactive Escrow Actions) -->
   <section id="view-bookings" class="view">
-    <h2 style="margin-bottom:14px;">📋 รายการจองห้อง & สัญญาที่ Hold เงินไว้ (My Safe Escrow)</h2>
+    <h2 style="margin-bottom:6px;">📋 รายการจองห้อง & สัญญาที่ Hold เงินไว้ (Safe Escrow)</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">กดสแกน QR เช็กอินหน้าหอเพื่อปลดเงินให้เจ้าของหอ หรือกดแจ้งห้องไม่ตรงปกเพื่อขอคืนเงิน 100% ได้ทันที</p>
     <div class="surface">
       <table>
-        <thead><tr><th>รายการ / หอพัก</th><th>ประเภท</th><th>ยอด Hold</th><th>สถานะ Escrow</th></tr></thead>
-        <tbody id="student-bookings-tbody">
-          <tr>
-            <td><strong>บ้านกังสดาล เรสซิเดนซ์</strong> (โซนกังสดาล)</td>
-            <td>จองห้องพักใหม่</td>
-            <td>3,000 บ.</td>
-            <td><span class="pill pill-hold">🔒 Holding (รอสแกน QR หน้าหอ)</span></td>
-          </tr>
-        </tbody>
+        <thead>
+          <tr><th>รายการ / หอพัก</th><th>ประเภท</th><th>ยอด Hold</th><th>สถานะ</th><th>ดำเนินการ</th></tr>
+        </thead>
+        <tbody id="student-bookings-tbody"></tbody>
       </table>
     </div>
   </section>
 
-  <!-- VIEW 7: CONTRACT TRANSFER MARKETPLACE (ขายสัญญาหอพัก 3 ฝ่าย) -->
+  <!-- VIEW 3: CONTRACT TRANSFER MARKETPLACE -->
   <section id="view-contracts" class="view">
     <div class="section-head">
       <div>
         <h2>📄 ตลาดขายสัญญาหอพัก (Safe 3-Party Transfer)</h2>
-        <p style="font-size:13px; color:var(--muted);">ซื้อ-ขายสัญญาหอพักระหว่างผู้เข้าอยู่กับผู้สนใจแบบ <strong>Hold เงินกลาง</strong> เงินจะโอนให้ผู้ขายเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อสัญญาเท่านั้น</p>
+        <p style="font-size:13px; color:var(--muted);">ซื้อ-ขายสัญญาหอพักแบบ <strong>Hold เงินกลาง</strong> เงินจะโอนให้ผู้ขายเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อสัญญาเท่านั้น</p>
       </div>
       <button id="btn-open-sell" class="btn btn-primary" onclick="toggleSellForm()">➕ ลงขายสัญญาหอของฉัน</button>
     </div>
@@ -510,6 +439,8 @@
       </div>
       <label class="form-lbl">เหตุผลที่ปล่อย & สัญญาคงเหลือ</label>
       <input class="form-ctrl" type="text" id="sc-note" placeholder="เช่น ไปสหกิจศึกษา 4 เดือน สัญญาเหลือ 6 เดือน พร้อมย้ายเข้าทันที" />
+      <label class="form-lbl">อัปโหลดรูปห้องพัก (ไม่บังคับ)</label>
+      <input type="file" id="sc-img" accept="image/*" style="margin-bottom:14px; font-size:13px;" />
       <div style="display:flex; gap:8px;">
         <button class="btn btn-primary" onclick="postContract()">✅ ลงประกาศขายสัญญา</button>
         <button class="btn btn-ghost" onclick="toggleSellForm()">ยกเลิก</button>
@@ -522,31 +453,28 @@
   <!-- VIEW 4: OWNER DASHBOARD -->
   <section id="view-owner-dash" class="view">
     <h2 style="margin-bottom:6px;">🏢 Owner Portal — ระบบบริหารหอพัก Verified (590 บ./เดือน)</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามเงินจองที่ Hold ในระบบ Escrow และใช้ AI ตรวจสลิปโอนเงินปลอมแบบ Real-time</p>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ยอดเงิน Hold และรายการจองอัปเดตแบบ Real-time จากฝั่งนักศึกษาและผู้ปกครอง</p>
     <div class="kpi-row">
-      <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong style="color:var(--amber);">3,000 บ.</strong></div>
-      <div class="kpi-card"><span>ยอดปลดเงินเดือนนี้</span><strong style="color:var(--emerald);">6,000 บ.</strong></div>
-      <div class="kpi-card"><span>สลิปปลอมที่บล็อกได้</span><strong style="color:var(--rose);">2 รายการ</strong></div>
+      <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong id="kpi-hold" style="color:var(--amber);">0 บ.</strong></div>
+      <div class="kpi-card"><span>ยอดปลดเงินเข้าบัญชีแล้ว</span><strong id="kpi-released" style="color:var(--emerald);">0 บ.</strong></div>
+      <div class="kpi-card"><span>รายการรออนุมัติเปลี่ยนสัญญา</span><strong id="kpi-contracts" style="color:var(--blue);">0 รายการ</strong></div>
       <div class="kpi-card"><span>สถานะหอพัก</span><strong style="color:var(--primary);">Verified ✔</strong></div>
     </div>
     <div class="grid-2">
       <div class="surface">
-        <h3 style="margin-bottom:6px;">🧾 AI ตรวจสลิปโอนค่าหอปลอม</h3>
-        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">ตรวจสอบ PromptPay QR และร่องรอยการตัดต่อตัวเลข</p>
+        <h3 style="margin-bottom:6px;">🧾 ตรวจสลิปโอนค่าหอปลอม (Real-Time)</h3>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">ตรวจสอบ PromptPay QR และร่องรอยการตัดต่อตัวเลขสลิป</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
           <button class="btn btn-emerald" onclick="testSlip('valid')">✅ จำลองสลิปจริง</button>
           <button class="btn btn-rose" onclick="testSlip('fake')">🚨 จำลองสลิปปลอม</button>
         </div>
-        <div id="slip-result" style="background:var(--bg-soft); padding:12px; border-radius:10px; font-size:13px;">กดปุ่มด้านบนเพื่อทดสอบ</div>
+        <div id="slip-result" style="background:var(--bg-soft); padding:12px; border-radius:10px; font-size:13px;">กดปุ่มด้านบนเพื่อทดสอบระบบตรวจสลิป</div>
       </div>
       <div class="surface">
-        <h3 style="margin-bottom:10px;">💰 รายการ Hold เงินจองล่าสุด</h3>
+        <h3 style="margin-bottom:10px;">💰 รายการ Hold เงินจองล่าสุด (Live)</h3>
         <table>
-          <thead><tr><th>นักศึกษา</th><th>ห้อง</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
-          <tbody>
-            <tr><td>นายธนกฤต (วิศวะ ปี 1)</td><td>A-304</td><td>3,000 บ.</td><td><span class="pill pill-hold">🔒 Holding</span></td></tr>
-            <tr><td>น.ส.พิมพ์ชนก (บริหาร ปี 2)</td><td>B-201</td><td>3,500 บ.</td><td><span class="pill pill-ok">✅ Released</span></td></tr>
-          </tbody>
+          <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
+          <tbody id="owner-escrow-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -577,39 +505,46 @@
       <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
       <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
       <button class="btn btn-primary" onclick="addDorm()">✅ บันทึกและเปิดรับจอง</button>
-      <p id="add-msg" style="margin-top:10px; font-size:13px; color:var(--emerald); font-weight:600;"></p>
     </div>
   </section>
 
-  <!-- VIEW 6: SAFE CHAT (Shared across Student, Guest, Owner) -->
+  <!-- VIEW 6: MODERN SAFE CHAT -->
   <section id="view-chat" class="view">
     <h2 style="margin-bottom:6px;">💬 ช่องแชทติดต่อปลอดภัย (DormTrust Safe Chat)</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">พูดคุยสอบถามระหว่าง <strong>เจ้าของหอพัก</strong> กับ <strong>นักศึกษา / ผู้ปกครอง</strong> ได้โดยตรง พร้อมระบบแจ้งเตือนป้องกันการโอนเงินนอกระบบ</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">พูดคุยโต้ตอบระหว่าง <strong>เจ้าของหอพัก</strong> กับ <strong>นักศึกษา / ผู้ปกครอง</strong> ได้โดยตรง</p>
     <div class="chat-layout">
       <div class="chat-list">
-        <div class="chat-list-head" id="chat-list-title">รายการแชท</div>
+        <div class="chat-list-head" id="chat-list-title">ข้อความแชท</div>
         <div id="chat-threads"></div>
       </div>
       <div class="chat-box">
         <div class="chat-header">
-          <div>
-            <strong id="chat-active-name" style="font-size:15px;">เลือกห้องแชท</strong>
-            <div id="chat-active-sub" style="font-size:11.5px; color:var(--muted);"></div>
+          <div style="display:flex; align-items:center; gap:11px;">
+            <div class="chat-avatar" id="chat-active-avatar">ห<span class="online-dot"></span></div>
+            <div>
+              <strong id="chat-active-name" style="font-size:15px;">เลือกห้องแชท</strong>
+              <div id="chat-active-sub" style="font-size:11.5px; color:var(--emerald);">● ออนไลน์</div>
+            </div>
           </div>
           <span class="pill pill-ok">✔ Verified Chat</span>
         </div>
-        <div class="chat-guard">🛡️ <strong>Safe Chat Guard:</strong> ห้ามโอนเงินเข้าบัญชีส่วนตัวโดยตรง แนะนำใช้ระบบ Safe Escrow และคาดลายน้ำบัตรผ่าน PDPA ID Shield</div>
+        <div class="chat-guard">🛡️ <strong>Safe Chat Guard:</strong> ห้ามโอนเงินเข้าบัญชีส่วนตัวโดยตรง แนะนำจองผ่านระบบ Safe Escrow เพื่อคุ้มครองเงินมัดจำ 100%</div>
         <div id="chat-messages" class="chat-messages"></div>
+        <div class="quick-replies">
+          <button class="qr-chip" onclick="quickSend('ห้องยังว่างไหมครับ?')">ห้องยังว่างไหมครับ?</button>
+          <button class="qr-chip" onclick="quickSend('ขอนัดเข้าไปดูห้องจริงได้วันไหนครับ?')">ขอนัดดูห้องจริง</button>
+          <button class="qr-chip" onclick="quickSend('ขอจองผ่านระบบ Safe Escrow นะครับ')">ขอจองผ่าน Safe Escrow</button>
+        </div>
         <div class="chat-input-bar">
-          <input type="text" id="chat-input" placeholder="พิมพ์ข้อความสอบถาม เช่น ห้องว่างไหม นัดดูห้องได้วันไหน..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="btn btn-primary" onclick="sendChat()">ส่งข้อความ</button>
+          <input type="text" id="chat-input" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn btn-primary" style="border-radius:999px; padding:0 20px;" onclick="sendChat()">ส่ง ➤</button>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- PROPERTY DETAIL & BOOKING MODAL -->
+<!-- PROPERTY DETAIL, 360 VIEW & BOOKING MODAL -->
 <div id="detail-modal" class="modal-bg">
   <div class="modal-lg">
     <div class="modal-photo">
@@ -621,13 +556,13 @@
       <div id="m-thumbs" class="thumb-strip"></div>
 
       <div id="pano-stage" class="pano-stage">
-        <div class="pano-hotspot" id="hs-1" style="left:28%;" onclick="alert('🛏️ เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ถ่ายตรวจจริงโดยทีม DormTrust)')">🛏️ เตียง 5 ฟุต</div>
-        <div class="pano-hotspot" id="hs-2" style="left:68%;" onclick="alert('🪟 ระเบียงรับลม + จุดวางเครื่องซักผ้า + ประตูกระจกนิรภัย')">🪟 ระเบียง/หน้าต่าง</div>
+        <div class="pano-hotspot" style="left:28%;" onclick="showToast('🛏️ เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ตรวจจริงโดยทีม Verified)')">🛏️ เตียง 5 ฟุต</div>
+        <div class="pano-hotspot" style="left:68%;" onclick="showToast('🪟 ระเบียงรับลม + จุดวางเครื่องซักผ้า + ประตูกระจกนิรภัย')">🪟 ระเบียง/หน้าต่าง</div>
         <div class="pano-hud">
           <span class="pano-badge">🧭 <span id="pano-deg">0°</span> • ลากเมาส์เพื่อหมุนดูรอบห้อง 360°</span>
           <div style="display:flex; gap:6px;">
             <button class="pano-ctrl-btn" onclick="panBy(-120)" title="หมุนซ้าย">◀</button>
-            <button class="pano-ctrl-btn" onclick="toggleAutoPan()" id="auto-pan-btn" title="หมุนอัตโนมัติ">▶</button>
+            <button class="pano-ctrl-btn" onclick="toggleAutoPan()" title="หมุนอัตโนมัติ">⟳</button>
             <button class="pano-ctrl-btn" onclick="panBy(120)" title="หมุนขวา">▶</button>
             <button class="pano-ctrl-btn" onclick="zoomPano(15)" title="ซูมเข้า">+</button>
             <button class="pano-ctrl-btn" onclick="zoomPano(-15)" title="ซูมออก">−</button>
@@ -636,25 +571,26 @@
       </div>
       <button class="modal-close" onclick="closeModal()">✕</button>
     </div>
+
     <div class="modal-content">
       <div>
         <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-          <span class="pill pill-ok">✔ DormTrust Verified</span>
-          <span id="m-trust" style="font-size:12px; font-weight:600; color:var(--muted);"></span>
+          <span class="pill pill-ok">✔ Verified</span>
+          <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
         </div>
         <h2 id="m-name" style="font-size:21px; margin-bottom:4px;"></h2>
         <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
-
         <div id="m-amens" class="amenities" style="margin-bottom:14px;"></div>
-
         <strong style="font-size:13.5px;">รีวิวจริงจากนักศึกษา มข. ที่เช็กอินผ่านระบบ:</strong>
         <div id="m-review" class="review-box"></div>
       </div>
-
       <div class="booking-card" id="m-booking-box"></div>
     </div>
   </div>
 </div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
 
 <script>
   let currentRole = "student";
@@ -662,41 +598,64 @@
   let currentDorm = null;
   const favs = new Set();
 
+  // --- SHARED LIVE DATA ---
   const dorms = [
     {
-      id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 4200, deposit: 3000, trust: 98, rating: "4.9", reviews: 42, avail: 3,
+      id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 4200, deposit: 3000, rating: "4.9", reviews: 42, avail: 3,
       distance: "450 ม. จาก รพ.ศรีนครินทร์ มข.",
-      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🔐 คีย์การ์ด", "🅿️ ที่จอดรถ"],
-      reviewText: "“ห้องตรงปก 100% ครับ จองแบบ Hold เงินไว้ก่อน พอมาถึงหน้าหอสแกน QR เช็กอินสบายใจมาก ไม่ต้องกลัวเพจปลอม” — นศ.แพทย์ ปี 2"
+      reviewText: "“ห้องตรงปก 100% ครับ ดู 360° ก่อนจอง แล้ว Hold เงินไว้ก่อน พอมาถึงหน้าหอสแกน QR เช็กอินสบายใจมาก” — นศ.แพทย์ ปี 2"
     },
     {
-      id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3800, deposit: 2500, trust: 96, rating: "4.8", reviews: 67,
-      avail: 2, distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
-      img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+      id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3800, deposit: 2500, rating: "4.8", reviews: 67, avail: 2,
+      distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
+      img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🧺 เครื่องซักผ้า", "📹 CCTV 24 ชม.", "📶 Wi-Fi"],
-      reviewText: "“อยู่ใกล้ของกินหลังมอมาก เจ้าของหอใจดี ใช้ระบบสัญญา PDPA ไม่ต้องส่งรูปบัตรเปลือยๆ ในแชท” — นศ.วิศวะ ปี 3"
+      reviewText: "“อยู่ใกล้ของกินหลังมอมาก เจ้าของหอใจดี ตอบแชทไว จองผ่านระบบ Hold เงินปลอดภัยสุดๆ” — นศ.วิศวะ ปี 3"
     },
     {
-      id: 3, name: "โนนม่วง พาร์ค วิลล่า", zone: "โนนม่วง", price: 3500, deposit: 2000, trust: 95, rating: "4.7", reviews: 31,
-      avail: 5, distance: "600 ม. จากประตูโนนม่วง มข.",
-      img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80",
+      id: 3, name: "โนนม่วง พาร์ค วิลล่า", zone: "โนนม่วง", price: 3500, deposit: 2000, rating: "4.7", reviews: 31, avail: 5,
+      distance: "600 ม. จากประตูโนนม่วง มข.",
+      img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🅿️ ที่จอดรถกว้าง", "🌿 เงียบสงบ", "🔐 คีย์การ์ด"],
       reviewText: "“เงียบสงบเหมาะอ่านหนังสือ ราคาดีมาก แม่ช่วยดูจากโหมดผู้ปกครองแล้วส่งลิงก์มาให้กดจองเลย” — นศ.วิทยาฯ ปี 1"
     },
     {
-      id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, trust: 99, rating: "5.0", reviews: 54,
-      avail: 1, distance: "500 ม. จากประตูโคลัมโบ มข.",
-      img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80",
+      id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 1,
+      distance: "500 ม. จากประตูโคลัมโบ มข.",
+      img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🏢 ลิฟต์", "💪 ฟิตเนส", "🔐 สแกนหน้า"],
       reviewText: "“หอใหม่มาก สะอาด ปลอดภัยสุดๆ ระบบ Hold เงินจองช่วยให้อุ่นใจมากตอนย้ายมาอยู่ขอนแก่นครั้งแรก” — นศ.บริหาร ปี 1"
     },
     {
-      id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4400, deposit: 3000, trust: 97, rating: "4.8", reviews: 38,
-      avail: 4, distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
-      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+      id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4400, deposit: 3000, rating: "4.8", reviews: 38, avail: 4,
+      distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
+      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🏢 ลิฟต์", "🅿️ ที่จอดรถ"],
       reviewText: "“ทำเลดีมาก ใกล้ มข. และใกล้เซ็นทรัล เดินทางง่าย จองผ่าน Safe Escrow ปลอดภัยหายห่วงครับ” — นศ.นิติศาสตร์ ปี 2"
+    }
+  ];
+
+  // Live Bookings Ledger (Shared between Student & Owner)
+  const bookings = [
+    { id: 1, dormId: 1, title: "บ้านกังสดาล เรสซิเดนซ์ (ห้อง A-304)", customer: "นายธนกฤต (วิศวะ ปี 1)", type: "จองห้องพักใหม่", amount: 3000, status: "holding" },
+    { id: 2, dormId: 2, title: "เดอะ บริค หลังมอ คอร์ท (ห้อง B-201)", customer: "น.ส.พิมพ์ชนก (บริหาร ปี 2)", type: "จองห้องพักใหม่", amount: 2500, status: "released" }
+  ];
+
+  // Live Contract Transfers
+  const contracts = [
+    {
+      id: 101, dorm: "เดอะ บริค หลังมอ คอร์ท (ห้อง A-208)", zone: "หลังมอ", rent: 3800, price: 3000,
+      img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
+      seller: "นายกิตติพงษ์ (วิศวะ ปี 4 • ไปสหกิจฯ)", note: "สัญญาเหลือ 5 เดือน พร้อมย้ายเข้าต้นเดือนหน้า ฟรีค่าเปลี่ยนสัญญา",
+      status: "available"
+    },
+    {
+      id: 102, dorm: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์ (ห้อง C-501)", zone: "สามเหลี่ยม", rent: 4400, price: 4000,
+      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+      seller: "น.ส.ณัฐนิชา (บริหาร ปี 3 • ย้ายไปอยู่กับเพื่อน)", note: "ห้องมุมวิวดี สัญญาเหลือ 7 เดือน เจ้าของหอรับรองสิทธิ์เปลี่ยนชื่อแล้ว",
+      status: "holding"
     }
   ];
 
@@ -707,7 +666,6 @@
         { id: "browse", label: "🏠 จองหอพัก" },
         { id: "contracts", label: "📄 ขายสัญญาหอพัก" },
         { id: "chat", label: "💬 แชท" },
-        { id: "pdpa", label: "🪪 PDPA Shield" },
         { id: "bookings", label: "📋 การจองของฉัน" }
       ], defaultView: "browse"
     },
@@ -716,7 +674,8 @@
       tabs: [
         { id: "browse", label: "🏠 ค้นหาหอพัก" },
         { id: "contracts", label: "📄 ซื้อสัญญาหอพัก" },
-        { id: "chat", label: "💬 แชทสอบถาม" }
+        { id: "chat", label: "💬 แชทสอบถาม" },
+        { id: "bookings", label: "📋 รายการที่จองไว้" }
       ], defaultView: "browse"
     },
     owner: {
@@ -729,6 +688,15 @@
       ], defaultView: "owner-dash"
     }
   };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
 
   function switchRole(role) {
     currentRole = role;
@@ -760,7 +728,8 @@
         : "ค้นหาหอพักรอบ มข. ที่ผ่านการยืนยันตัวตนจริง";
       renderDorms();
     }
-    if (viewId === "pdpa") renderWatermark();
+    if (viewId === "bookings") renderBookings();
+    if (viewId === "owner-dash") renderOwnerDash();
     if (viewId === "chat") renderChat();
     if (viewId === "contracts") renderContracts();
   }
@@ -770,7 +739,6 @@
     document.querySelectorAll(".zone-pill").forEach(b => b.classList.toggle("active", b.textContent === activeZone));
     renderDorms();
   }
-
   function filterZone(zone, btn) {
     activeZone = zone;
     document.getElementById("q-zone").value = zone;
@@ -778,7 +746,6 @@
     btn.classList.add("active");
     renderDorms();
   }
-
   function toggleFav(e, id) {
     e.stopPropagation();
     favs.has(id) ? favs.delete(id) : favs.add(id);
@@ -799,9 +766,9 @@
       <div class="dorm-card" onclick="openDetail(${d.id})">
         <div class="photo-wrap">
           <img src="${d.img}" alt="${d.name}" />
-          <span class="badge-tl">✔ Verified • Trust ${d.trust}</span>
+          <span class="badge-tl">✔ Verified</span>
           <button class="fav-btn" onclick="toggleFav(event, ${d.id})">${favs.has(d.id) ? '❤️' : '🤍'}</button>
-          <span class="avail-tag">ว่าง ${d.avail} ห้อง</span>
+          <span class="avail-tag">${d.avail > 0 ? `ว่าง ${d.avail} ห้อง` : 'เต็มแล้ว'}</span>
         </div>
         <div class="card-body">
           <div class="card-top-row">
@@ -826,6 +793,7 @@
 
   // --- PROPERTY DETAIL, GALLERY & 360 STREET VIEW ---
   let panoX = 0, panoZoom = 120, isDragging = false, dragStartX = 0, autoPanTimer = null;
+  let activeBookingId = null;
   const extraGallery = [
     "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
     "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
@@ -838,13 +806,12 @@
     document.getElementById("m-thumbs").innerHTML = photos.map((src, i) => `
       <img class="thumb-mini ${i === 0 ? 'active' : ''}" src="${src}" onclick="selectPhoto('${src}', this)" />
     `).join("");
-
     const pano = document.getElementById("pano-stage");
     pano.style.backgroundImage = `url('${currentDorm.img}')`;
     panoX = 0; panoZoom = 120; updatePano();
     setMediaMode("photo");
 
-    document.getElementById("m-trust").textContent = `Trust Score ${currentDorm.trust}/100 • ★ ${currentDorm.rating} (${currentDorm.reviews} รีวิว)`;
+    document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
     document.getElementById("m-loc").textContent = `📍 โซน${currentDorm.zone} • ${currentDorm.distance}`;
     document.getElementById("m-amens").innerHTML = currentDorm.amens.map(a => `<span class="amen">${a}</span>`).join("");
@@ -858,7 +825,6 @@
     document.querySelectorAll(".thumb-mini").forEach(t => t.classList.remove("active"));
     el.classList.add("active");
   }
-
   function setMediaMode(mode) {
     stopAutoPan();
     document.getElementById("mode-photo").classList.toggle("active", mode === "photo");
@@ -867,21 +833,16 @@
     document.getElementById("m-thumbs").style.display = mode === "photo" ? "flex" : "none";
     document.getElementById("pano-stage").style.display = mode === "360" ? "block" : "none";
   }
-
   function updatePano() {
     const pano = document.getElementById("pano-stage");
     pano.style.backgroundPosition = `${panoX}px center`;
     pano.style.backgroundSize = `auto ${panoZoom}%`;
-    const deg = ((Math.round(-panoX / 3) % 360) + 360) % 360;
-    document.getElementById("pano-deg").textContent = deg + "°";
+    document.getElementById("pano-deg").textContent = (((Math.round(-panoX / 3) % 360) + 360) % 360) + "°";
   }
   function panBy(dx) { panoX += dx; updatePano(); }
   function zoomPano(dz) { panoZoom = Math.min(200, Math.max(105, panoZoom + dz)); updatePano(); }
   function stopAutoPan() { if (autoPanTimer) { clearInterval(autoPanTimer); autoPanTimer = null; } }
-  function toggleAutoPan() {
-    if (autoPanTimer) { stopAutoPan(); return; }
-    autoPanTimer = setInterval(() => { panoX -= 2; updatePano(); }, 25);
-  }
+  function toggleAutoPan() { if (autoPanTimer) { stopAutoPan(); return; } autoPanTimer = setInterval(() => { panoX -= 2; updatePano(); }, 25); }
 
   (function initPanoDrag() {
     const pano = document.getElementById("pano-stage");
@@ -902,21 +863,20 @@
         <div style="font-size:20px; font-weight:700; color:var(--primary); margin-bottom:10px;">
           ฿${currentDorm.price.toLocaleString()} <span style="font-size:12.5px; font-weight:400; color:var(--muted);">/ เดือน</span>
         </div>
-        <label class="form-lbl">วันที่คาดว่าจะย้ายเข้า</label>
-        <input class="form-ctrl" type="text" value="1 มิ.ย. 2569 (เปิดเทอม 1)" />
+        <label class="form-lbl">เลือกห้อง & วันย้ายเข้า</label>
+        <input class="form-ctrl" id="book-room" type="text" value="ห้อง A-305 • ย้ายเข้า 1 มิ.ย. 2569" />
         <div style="font-size:12.5px; border-top:1px solid var(--line); padding-top:10px; margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>เงินมัดจำ (Hold ใน Escrow)</span><strong>฿${currentDorm.deposit.toLocaleString()}</strong></div>
           <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>ค่าบริการ Safe Escrow</span><strong>฿80</strong></div>
           <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${(currentDorm.deposit + 80).toLocaleString()}</span></div>
         </div>
         ${currentRole === "guest"
-          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="alert('คัดลอกลิงก์หอ ${currentDorm.name} ส่งให้ลูกยืนยันด้วย @kkumail.com แล้ว!')">📤 ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
-             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="renderBookingStep(1)">🔒 ผู้ปกครองจองแทน (Hold เงิน)</button>`
-          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="renderBookingStep(1)">🔒 จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
+          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('📋 คัดลอกลิงก์ ${currentDorm.name} พร้อมส่งให้ลูกทาง LINE แล้ว!')">📤 ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
+             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="confirmHoldBooking()">🔒 ผู้ปกครองจองแทน (Hold เงิน)</button>`
+          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="confirmHoldBooking()">🔒 จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
         <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">💬 แชทสอบถามเจ้าของหอ</button>
       `;
     } else if (step === 1) {
-      addBookingRecord(currentDorm.name + " (โซน" + currentDorm.zone + ")", "จองห้องพักใหม่", currentDorm.deposit, "holding");
       box.innerHTML = `
         <div class="stepper">
           <div class="step-item done"><div class="step-num">1</div>โอนแล้ว</div>
@@ -924,10 +884,10 @@
           <div class="step-item"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
         <div style="background:var(--amber-bg); color:var(--amber); padding:10px; border-radius:10px; font-size:12.5px; margin-bottom:12px;">
-          <strong>🔒 สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>เจ้าของหอถอนไม่ได้จนกว่าคุณจะสแกน QR หน้าหอจริง
+          <strong>🔒 สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>บันทึกเข้าหน้า "การจองของฉัน" และฝั่งเจ้าของหอแล้ว
         </div>
-        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="renderBookingStep(2)">📱 จำลองสแกน QR เช็กอินหน้าหอ</button>
-        <button class="btn btn-rose" style="width:100%;" onclick="renderBookingStep('refund')">🚨 ห้องไม่ตรงปก (ขอคืนเงิน 100%)</button>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="updateBookingStatus(activeBookingId, 'released', true)">📱 จำลองสแกน QR เช็กอินหน้าหอ</button>
+        <button class="btn btn-rose" style="width:100%;" onclick="updateBookingStatus(activeBookingId, 'refunded', true)">🚨 ห้องไม่ตรงปก (ขอคืนเงิน 100%)</button>
       `;
     } else if (step === 2) {
       box.innerHTML = `
@@ -937,106 +897,195 @@
           <div class="step-item done"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
         <div style="background:var(--emerald-bg); color:var(--emerald); padding:12px; border-radius:10px; font-size:13px; margin-bottom:12px;">
-          <strong>✅ เช็กอินสำเร็จ & ปลดเงินแล้ว!</strong><br/>ยืนยัน GPS หน้า ${currentDorm.name} ตรงกับทะเบียน โอนเงิน ฿${currentDorm.deposit.toLocaleString()} ให้เจ้าของหอเรียบร้อย
+          <strong>✅ เช็กอินสำเร็จ & ปลดเงินแล้ว!</strong><br/>ยืนยัน GPS หน้า ${currentDorm.name} โอนเงิน ฿${currentDorm.deposit.toLocaleString()} ให้เจ้าของหอเรียบร้อย
         </div>
         <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">เสร็จสิ้น</button>
       `;
     } else if (step === "refund") {
       box.innerHTML = `
         <div style="background:var(--rose-bg); color:var(--rose); padding:12px; border-radius:10px; font-size:13px; margin-bottom:12px;">
-          <strong>🛡️ ระงับเงิน & คืนเงิน 100%</strong><br/>ระบบกำลังคืนเงินมัดจำ ฿${currentDorm.deposit.toLocaleString()} กลับเข้าบัญชีผู้จองภายใน 24 ชม.
+          <strong>🛡️ ระงับเงิน & คืนเงิน 100%</strong><br/>คืนเงินมัดจำ ฿${currentDorm.deposit.toLocaleString()} กลับเข้าบัญชีผู้จองเรียบร้อย
         </div>
         <button class="btn btn-ghost" style="width:100%;" onclick="closeModal()">ปิดหน้าต่าง</button>
       `;
     }
   }
 
-  // Owner Add Dorm
+  function confirmHoldBooking() {
+    if (currentDorm.avail > 0) currentDorm.avail--;
+    const roomInfo = (document.getElementById("book-room")?.value || "ห้องมาตรฐาน").split("•")[0].trim();
+    activeBookingId = Date.now();
+    bookings.unshift({
+      id: activeBookingId, dormId: currentDorm.id,
+      title: `${currentDorm.name} (${roomInfo})`,
+      customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข. (@kkumail.com)",
+      type: "จองห้องพักใหม่", amount: currentDorm.deposit, status: "holding"
+    });
+    renderDorms();
+    renderBookingStep(1);
+    showToast(`🔒 โอนพักเงิน ฿${currentDorm.deposit.toLocaleString()} เข้า Safe Escrow แล้ว!`);
+  }
+
+  function updateBookingStatus(id, newStatus, inModal = false) {
+    const b = bookings.find(x => x.id === id);
+    if (!b) return;
+    b.status = newStatus;
+    if (newStatus === "refunded") {
+      const d = dorms.find(x => x.id === b.dormId);
+      if (d) d.avail++;
+    }
+    renderBookings();
+    renderOwnerDash();
+    renderDorms();
+    if (inModal) renderBookingStep(newStatus === "released" ? 2 : "refund");
+    showToast(newStatus === "released" ? "✅ สแกน QR สำเร็จ! ปลดเงินให้เจ้าของหอแล้ว" : "🛡️ ระงับยอดและคืนเงินมัดจำ 100% แล้ว");
+  }
+
+  function renderBookings() {
+    const tbody = document.getElementById("student-bookings-tbody");
+    tbody.innerHTML = bookings.map(b => {
+      let pill = `<span class="pill pill-hold">🔒 Holding</span>`;
+      let acts = `
+        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'released')">📱 สแกน QR ปลดเงิน</button>
+        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'refunded')">🚨 ขอคืนเงิน</button>
+      `;
+      if (b.status === "released") { pill = `<span class="pill pill-ok">✅ Released</span>`; acts = `<span style="color:var(--muted); font-size:12px;">เสร็จสิ้น</span>`; }
+      if (b.status === "refunded") { pill = `<span class="pill pill-bad">↩️ คืนเงินแล้ว</span>`; acts = `<span style="color:var(--muted); font-size:12px;">คืนเงิน 100%</span>`; }
+      return `<tr><td><strong>${b.title}</strong></td><td>${b.type}</td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td><td style="display:flex; gap:6px; flex-wrap:wrap;">${acts}</td></tr>`;
+    }).join("");
+  }
+
+  // --- OWNER DASHBOARD & ADD DORM ---
+  function renderOwnerDash() {
+    const holdSum = bookings.filter(b => b.status === "holding").reduce((s, b) => s + b.amount, 0);
+    const relSum = bookings.filter(b => b.status === "released").reduce((s, b) => s + b.amount, 0);
+    const pendingContracts = contracts.filter(c => c.status === "holding").length;
+    document.getElementById("kpi-hold").textContent = `฿${holdSum.toLocaleString()}`;
+    document.getElementById("kpi-released").textContent = `฿${relSum.toLocaleString()}`;
+    document.getElementById("kpi-contracts").textContent = `${pendingContracts} รายการ`;
+
+    document.getElementById("owner-escrow-tbody").innerHTML = bookings.map(b => {
+      const pill = b.status === "holding" ? `<span class="pill pill-hold">🔒 Holding</span>`
+        : b.status === "released" ? `<span class="pill pill-ok">✅ Released</span>`
+        : `<span class="pill pill-bad">↩️ Refunded</span>`;
+      return `<tr><td><strong>${b.customer}</strong><div style="font-size:11.5px; color:var(--muted);">${b.title}</div></td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td></tr>`;
+    }).join("");
+  }
+
   function addDorm() {
     const name = document.getElementById("new-name").value.trim();
-    if (!name) return alert("กรุณากรอกชื่อหอพัก");
+    if (!name) return showToast("⚠️ กรุณากรอกชื่อหอพัก");
     const zone = document.getElementById("new-zone").value;
     dorms.unshift({
       id: Date.now(), name, zone,
       price: Number(document.getElementById("new-price").value) || 4000,
       deposit: Number(document.getElementById("new-deposit").value) || 2500,
-      trust: 97, rating: "5.0", reviews: 1, avail: 4,
+      rating: "5.0", reviews: 1, avail: 4,
       distance: "ใกล้ประตู" + zone + " มข.",
-      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80",
+      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi", "🔒 Safe Escrow"],
-      reviewText: "“หอพักใหม่ที่เพิ่งยืนยันตัวตนผ่าน DormTrust @ KKU”"
+      reviewText: "“หอพักใหม่ที่เพิ่งยืนยันตัวตนผ่าน หอชัวร์ @ KKU”"
     });
     document.getElementById("new-name").value = "";
-    document.getElementById("add-msg").textContent = `✅ เพิ่ม "${name}" เรียบร้อย! สลับไปหน้านักศึกษาหรือผู้ปกครองเพื่อดูได้เลย`;
+    showToast(`✅ เพิ่ม "${name}" แล้ว! สลับไปหน้านักศึกษาเพื่อดูหอใหม่ได้เลย`);
   }
 
   function testSlip(mode) {
     document.getElementById("slip-result").innerHTML = mode === "valid"
       ? `<strong style="color:var(--emerald);">✅ สลิปของแท้ (Verified via PromptPay QR)</strong> — ยอด 4,200.00 บ. ถูกต้อง`
-      : `<strong style="color:var(--rose);">🚨 แจ้งเตือนสลิปปลอม (AI Tampering Detected!)</strong> — พบการแก้ไขตัวเลขและ QR ไม่พบในระบบธนาคาร`;
+      : `<strong style="color:var(--rose);">🚨 แจ้งเตือนสลิปปลอม!</strong> — พบการแก้ไขตัวเลขและ QR ไม่พบในระบบธนาคาร`;
   }
 
-  // PDPA Canvas
-  let uploadedImg = null;
-  function drawMockIdCard() { uploadedImg = null; renderWatermark(); }
-  function handleIdUpload(e) {
-    const file = e.target.files[0]; if (!file) return;
-    const reader = new FileReader();
-    reader.onload = ev => { const img = new Image(); img.onload = () => { uploadedImg = img; renderWatermark(); }; img.src = ev.target.result; };
-    reader.readAsDataURL(file);
+  // --- CONTRACT TRANSFER ---
+  function toggleSellForm() {
+    const f = document.getElementById("sell-contract-form");
+    f.style.display = f.style.display === "none" ? "block" : "none";
   }
-  function renderWatermark() {
-    const canvas = document.getElementById("pdpa-canvas"); if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    const dormName = document.getElementById("pdpa-dorm").value || "หอพักรอบ มข.";
-    const expiry = document.getElementById("pdpa-expiry").value;
-    const today = new Date().toLocaleDateString("th-TH");
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (uploadedImg) { ctx.drawImage(uploadedImg, 0, 0, canvas.width, canvas.height); }
-    else {
-      const grad = ctx.createLinearGradient(0, 0, 520, 330);
-      grad.addColorStop(0, "#eff6ff"); grad.addColorStop(1, "#dbeafe");
-      ctx.fillStyle = grad; ctx.fillRect(0, 0, 520, 330);
-      ctx.fillStyle = "#1e3a8a"; ctx.font = "bold 18px Prompt, sans-serif";
-      ctx.fillText("บัตรประจำตัวประชาชน (ตัวอย่าง Demo)", 24, 38);
-      ctx.font = "14px Prompt, sans-serif"; ctx.fillStyle = "#0f172a";
-      ctx.fillText("เลขประจำตัว: 1-4099-XXXXX-XX-X", 24, 74);
-      ctx.fillText("ชื่อ-สกุล: นายสมชาย รักเรียนดี", 24, 110);
-      ctx.fillText("เกิดวันที่: 15 พ.ค. 2549", 24, 144);
-      ctx.fillText("ศาสนา: พุทธ", 24, 176);
-      ctx.fillText("ที่อยู่: 123 ถ.มิตรภาพ อ.เมือง จ.ขอนแก่น", 24, 212);
-      ctx.fillText("รหัสหลังบัตร: ME0-1234567-89", 24, 250);
-      ctx.fillStyle = "#94a3b8"; ctx.fillRect(380, 95, 110, 135);
-      ctx.fillStyle = "#fff"; ctx.font = "13px Prompt, sans-serif"; ctx.fillText("รูปผู้ถือบัตร", 398, 168);
+  function postContract() {
+    const dorm = document.getElementById("sc-dorm").value.trim();
+    if (!dorm) return showToast("⚠️ กรุณากรอกชื่อหอพักและเลขห้อง");
+    const fileInput = document.getElementById("sc-img");
+    const save = (imgUrl) => {
+      contracts.unshift({
+        id: Date.now(), dorm, zone: document.getElementById("sc-zone").value,
+        rent: Number(document.getElementById("sc-rent").value) || 4000,
+        price: Number(document.getElementById("sc-price").value) || 3000,
+        img: imgUrl, seller: "นักศึกษา มข. (@kkumail.com • ผู้เข้าอยู่จริง)",
+        note: document.getElementById("sc-note").value.trim() || "พร้อมโอนสิทธิ์สัญญาผ่านระบบ 3 ฝ่าย", status: "available"
+      });
+      document.getElementById("sc-dorm").value = "";
+      toggleSellForm();
+      renderContracts();
+      showToast("✅ ลงประกาศขายสัญญาหอพักเรียบร้อย!");
+    };
+    if (fileInput && fileInput.files[0]) {
+      const r = new FileReader(); r.onload = e => save(e.target.result); r.readAsDataURL(fileInput.files[0]);
+    } else {
+      save("https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80");
     }
-    ctx.fillStyle = "#0f172a"; ctx.fillRect(102, 157, 118, 24); ctx.fillRect(120, 232, 168, 24);
-    ctx.fillStyle = "#34d399"; ctx.font = "bold 11px Prompt, sans-serif";
-    ctx.fillText("PDPA HIDDEN", 122, 173); ctx.fillText("PDPA HIDDEN", 162, 248);
-    ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate(-Math.PI / 7);
-    ctx.strokeStyle = "rgba(167, 59, 36, 0.75)"; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(-300, -44); ctx.lineTo(300, -44); ctx.moveTo(-300, 44); ctx.lineTo(300, 44); ctx.stroke();
-    ctx.fillStyle = "rgba(167, 59, 36, 0.9)"; ctx.font = "bold 16px Prompt, sans-serif"; ctx.textAlign = "center";
-    ctx.fillText(`ใช้สำหรับจอง "${dormName}" เท่านั้น`, 0, -14);
-    ctx.font = "bold 13px Prompt, sans-serif";
-    ctx.fillText(`วันที่ ${today} • ${expiry} • ห้ามใช้ทำธุรกรรมอื่น`, 0, 12);
-    ctx.font = "11px Prompt, sans-serif"; ctx.fillText("Protected by DormTrust @ KKU (PDPA Shield)", 0, 34);
-    ctx.restore();
   }
-  function downloadWatermarked() {
-    const link = document.createElement("a");
-    link.download = "dormtrust_pdpa_id.png";
-    link.href = document.getElementById("pdpa-canvas").toDataURL("image/png");
-    link.click();
+  function buyContract(id) {
+    const c = contracts.find(x => x.id === id); if (!c) return;
+    c.status = "holding";
+    bookings.unshift({ id: Date.now(), dormId: null, title: c.dorm, customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข.", type: "ซื้อสัญญาหอพัก (3 ฝ่าย)", amount: c.price, status: "holding" });
+    renderContracts();
+    showToast(`🔒 Hold เงิน ฿${c.price.toLocaleString()} แล้ว! สลับไปหน้าเจ้าของหอเพื่อกดอนุมัติเปลี่ยนสัญญา`);
+  }
+  function approveContract(id) {
+    const c = contracts.find(x => x.id === id); if (!c) return;
+    c.status = "approved";
+    const b = bookings.find(x => x.title === c.dorm && x.status === "holding");
+    if (b) b.status = "released";
+    renderContracts();
+    renderOwnerDash();
+    showToast(`✅ อนุมัติเปลี่ยนชื่อสัญญา & ปลดเงิน ฿${c.price.toLocaleString()} ให้ผู้ขายแล้ว!`);
+  }
+  function renderContracts() {
+    document.getElementById("btn-open-sell").style.display = currentRole === "student" ? "inline-flex" : "none";
+    document.getElementById("contract-grid").innerHTML = contracts.map(c => {
+      let badge = `<span class="pill pill-ok">✔ พร้อมขายสัญญา</span>`;
+      let actionBtn = `<button class="btn btn-primary" style="width:100%;" onclick="buyContract(${c.id})">🔒 ซื้อสัญญา (Hold เงิน 3 ฝ่าย)</button>`;
+      if (c.status === "holding") {
+        badge = `<span class="pill pill-hold">🔒 Holding • รอเจ้าของหออนุมัติ</span>`;
+        actionBtn = currentRole === "owner"
+          ? `<button class="btn btn-emerald" style="width:100%;" onclick="approveContract(${c.id})">✅ อนุมัติเปลี่ยนชื่อ & ปลดเงิน</button>`
+          : `<button class="btn btn-ghost" style="width:100%;" disabled>⏳ รอเจ้าของหออนุมัติเปลี่ยนชื่อ</button>`;
+      } else if (c.status === "approved") {
+        badge = `<span class="pill pill-ok">✅ เปลี่ยนชื่อ & ปลดเงินแล้ว</span>`;
+        actionBtn = `<button class="btn btn-ghost" style="width:100%;" disabled>ปิดดีลเรียบร้อย</button>`;
+      } else if (currentRole === "owner") {
+        actionBtn = `<button class="btn btn-ghost" style="width:100%;" disabled>รอผู้สนใจกดซื้อสัญญา</button>`;
+      }
+      return `
+        <div class="dorm-card" style="cursor:default;">
+          <div class="photo-wrap">
+            <img src="${c.img}" alt="${c.dorm}" />
+            <span class="badge-tl">📍 โซน${c.zone}</span>
+            <span class="avail-tag">${badge}</span>
+          </div>
+          <div class="card-body" style="gap:8px;">
+            <h3 style="font-size:16px;">${c.dorm}</h3>
+            <div style="font-size:12.5px; color:var(--muted);">👤 ผู้ปล่อยสัญญา: <strong>${c.seller}</strong></div>
+            <div style="font-size:12.5px; background:var(--bg-soft); padding:10px; border-radius:10px;">${c.note}</div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
+              <div><span style="font-size:11.5px; color:var(--muted);">ค่าเช่า</span> <strong>฿${c.rent.toLocaleString()}/ด.</strong></div>
+              <div><span style="font-size:11.5px; color:var(--muted);">ค่าประกันสัญญา</span> <strong style="font-size:18px; color:var(--primary);">฿${c.price.toLocaleString()}</strong></div>
+            </div>
+            <div style="margin-top:8px;">${actionBtn}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
   }
 
-  // --- SAFE CHAT (Shared between Student, Guest, Owner) ---
+  // --- SAFE CHAT ---
   let activeThreadId = 1;
   const chatThreads = [
     {
       id: 1, dormId: 1, dormName: "บ้านกังสดาล เรสซิเดนซ์", customerName: "นายธนกฤต (นศ.วิศวะ มข.)",
       messages: [
         { sender: "customer", text: "สวัสดีครับ สนใจห้องแอร์โซนกังสดาล ช่วงเปิดเทอมยังมีห้องว่างไหมครับ?", time: "10:15" },
-        { sender: "owner", text: "สวัสดีครับ ยังว่าง 3 ห้องครับ สามารถนัดดูห้องจริง หรือจองแบบ Hold เงินผ่าน Safe Escrow ได้เลยครับ", time: "10:17" }
+        { sender: "owner", text: "สวัสดีครับ ยังว่าง 3 ห้องครับ สามารถดูห้อง 360° หรือจองแบบ Hold เงินผ่าน Safe Escrow ได้เลยครับ", time: "10:17" }
       ]
     },
     {
@@ -1067,18 +1116,27 @@
 
   function renderChat() {
     const isOwner = currentRole === "owner";
-    document.getElementById("chat-list-title").textContent = isOwner ? "ผู้สนใจติดต่อหอพัก (Inbox)" : "หอพักที่กำลังติดต่อ";
-    document.getElementById("chat-threads").innerHTML = chatThreads.map(t => `
-      <div class="chat-thread-item ${t.id === activeThreadId ? 'active' : ''}" onclick="activeThreadId=${t.id}; renderChat();">
-        <div style="font-weight:600; font-size:13.5px;">${isOwner ? t.customerName : t.dormName}</div>
-        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${isOwner ? t.dormName : 'เจ้าของหอพัก Verified'}</div>
-      </div>
-    `).join("");
+    document.getElementById("chat-list-title").innerHTML = `<span>${isOwner ? "ผู้สนใจติดต่อ (Inbox)" : "ข้อความแชท"}</span><span class="pill pill-ok">${chatThreads.length}</span>`;
+    document.getElementById("chat-threads").innerHTML = chatThreads.map(t => {
+      const title = isOwner ? t.customerName : t.dormName;
+      const lastMsg = t.messages[t.messages.length - 1]?.text || "";
+      return `
+        <div class="chat-thread-item ${t.id === activeThreadId ? 'active' : ''}" onclick="activeThreadId=${t.id}; renderChat();">
+          <div class="chat-avatar ${isOwner ? 'blue' : ''}">${title.charAt(0)}<span class="online-dot"></span></div>
+          <div style="min-width:0; flex:1;">
+            <div style="font-weight:600; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${title}</div>
+            <div class="chat-preview">${lastMsg}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
 
     const active = chatThreads.find(t => t.id === activeThreadId) || chatThreads[0];
     if (!active) return;
-    document.getElementById("chat-active-name").textContent = isOwner ? active.customerName : active.dormName;
-    document.getElementById("chat-active-sub").textContent = isOwner ? `สอบถามเรื่อง: ${active.dormName}` : "เจ้าของหอพัก Verified • ตอบกลับไว";
+    const activeTitle = isOwner ? active.customerName : active.dormName;
+    document.getElementById("chat-active-avatar").innerHTML = `${activeTitle.charAt(0)}<span class="online-dot"></span>`;
+    document.getElementById("chat-active-name").textContent = activeTitle;
+    document.getElementById("chat-active-sub").textContent = isOwner ? `● สอบถาม: ${active.dormName}` : "● ออนไลน์ • เจ้าของหอพัก Verified";
 
     const box = document.getElementById("chat-messages");
     box.innerHTML = active.messages.map(m => {
@@ -1092,125 +1150,19 @@
     box.scrollTop = box.scrollHeight;
   }
 
+  function quickSend(text) { document.getElementById("chat-input").value = text; sendChat(); }
   function sendChat() {
     const input = document.getElementById("chat-input");
-    const text = input.value.trim();
-    if (!text) return;
-    const active = chatThreads.find(t => t.id === activeThreadId);
-    if (!active) return;
+    const text = input.value.trim(); if (!text) return;
+    const active = chatThreads.find(t => t.id === activeThreadId); if (!active) return;
     const now = new Date();
     const time = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
     active.messages.push({ sender: currentRole === "owner" ? "owner" : "customer", text, time });
-
-    // Safe Chat Guard auto-warning if risky keywords detected
-    if (/(โอนนอก|บัญชีส่วนตัว|บัตรประชาชน|โอนตรง)/.test(text)) {
-      active.messages.push({
-        sender: "warn",
-        text: "⚠️ Safe Chat Guard: ตรวจพบคำเกี่ยวกับการโอนเงินหรือบัตร ปชช. แนะนำให้จองผ่านระบบ Safe Escrow (Hold เงิน) และคาดลายน้ำบัตรผ่าน PDPA ID Shield เพื่อความปลอดภัยครับ"
-      });
+    if (/(โอนนอก|บัญชีส่วนตัว|โอนตรง)/.test(text)) {
+      active.messages.push({ sender: "warn", text: "⚠️ Safe Chat Guard: แนะนำให้จองผ่านระบบ Safe Escrow (Hold เงิน) แทนการโอนเข้าบัญชีส่วนตัว เพื่อคุ้มครองเงินมัดจำ 100%" });
     }
     input.value = "";
     renderChat();
-  }
-
-  // --- BOOKINGS RECORD ---
-  function addBookingRecord(title, type, amount, status) {
-    const tbody = document.getElementById("student-bookings-tbody");
-    if (!tbody) return;
-    const pill = status === "holding"
-      ? `<span class="pill pill-hold">🔒 Holding (พักเงินปลอดภัย)</span>`
-      : `<span class="pill pill-ok">✅ Released</span>`;
-    tbody.insertAdjacentHTML("afterbegin", `<tr><td><strong>${title}</strong></td><td>${type}</td><td>${amount.toLocaleString()} บ.</td><td>${pill}</td></tr>`);
-  }
-
-  // --- CONTRACT TRANSFER MARKETPLACE (ขายสัญญาหอพัก 3 ฝ่าย) ---
-  const contracts = [
-    {
-      id: 101, dorm: "เดอะ บริค หลังมอ คอร์ท (ห้อง A-208)", zone: "หลังมอ", rent: 3800, price: 3000,
-      seller: "นายกิตติพงษ์ (วิศวะ ปี 4 • ไปสหกิจฯ)", note: "สัญญาเหลือ 5 เดือน พร้อมย้ายเข้าต้นเดือนหน้า ฟรีค่าเปลี่ยนสัญญา",
-      status: "available" // available | holding | approved
-    },
-    {
-      id: 102, dorm: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์ (ห้อง C-501)", zone: "สามเหลี่ยม", rent: 4400, price: 4000,
-      seller: "น.ส.ณัฐนิชา (บริหาร ปี 3 • ย้ายไปอยู่กับเพื่อน)", note: "ห้องมุมวิวดี สัญญาเหลือ 7 เดือน เจ้าของหอรับรองสิทธิ์เปลี่ยนชื่อแล้ว",
-      status: "holding"
-    }
-  ];
-
-  function toggleSellForm() {
-    const f = document.getElementById("sell-contract-form");
-    f.style.display = f.style.display === "none" ? "block" : "none";
-  }
-
-  function postContract() {
-    const dorm = document.getElementById("sc-dorm").value.trim();
-    if (!dorm) return alert("กรุณากรอกชื่อหอพักและเลขห้อง");
-    contracts.unshift({
-      id: Date.now(), dorm, zone: document.getElementById("sc-zone").value,
-      rent: Number(document.getElementById("sc-rent").value) || 4000,
-      price: Number(document.getElementById("sc-price").value) || 3000,
-      seller: "นักศึกษา มข. (@kkumail.com • ผู้เข้าอยู่จริง)",
-      note: document.getElementById("sc-note").value.trim() || "พร้อมโอนสิทธิ์สัญญาผ่านระบบ 3 ฝ่าย",
-      status: "available"
-    });
-    document.getElementById("sc-dorm").value = "";
-    toggleSellForm();
-    renderContracts();
-  }
-
-  function buyContract(id) {
-    const c = contracts.find(x => x.id === id);
-    if (!c) return;
-    c.status = "holding";
-    addBookingRecord(c.dorm, "ซื้อสัญญาหอพัก (3 ฝ่าย)", c.price, "holding");
-    alert(`🔒 โอนพักเงิน ฿${c.price.toLocaleString()} เข้า Safe Escrow แล้ว!\nรอเจ้าของหอพักกดอนุมัติเปลี่ยนชื่อสัญญา เงินจึงจะปลดให้ผู้ขาย`);
-    renderContracts();
-  }
-
-  function approveContract(id) {
-    const c = contracts.find(x => x.id === id);
-    if (!c) return;
-    c.status = "approved";
-    alert(`✅ เจ้าของหออนุมัติเปลี่ยนชื่อสัญญา "${c.dorm}" เรียบร้อย!\nระบบปลดเงิน ฿${c.price.toLocaleString()} ให้ผู้ขายสัญญาอัตโนมัติ`);
-    renderContracts();
-  }
-
-  function renderContracts() {
-    document.getElementById("btn-open-sell").style.display = currentRole === "student" ? "inline-flex" : "none";
-    const grid = document.getElementById("contract-grid");
-    grid.innerHTML = contracts.map(c => {
-      let badge = `<span class="pill pill-ok">✔ พร้อมขายสัญญา</span>`;
-      let actionBtn = `<button class="btn btn-primary" style="width:100%;" onclick="buyContract(${c.id})">🔒 ซื้อสัญญา (Hold เงิน 3 ฝ่าย)</button>`;
-
-      if (c.status === "holding") {
-        badge = `<span class="pill pill-hold">🔒 Holding • รอเจ้าของหออนุมัติ</span>`;
-        actionBtn = currentRole === "owner"
-          ? `<button class="btn btn-emerald" style="width:100%;" onclick="approveContract(${c.id})">✅ อนุมัติเปลี่ยนชื่อ & ปลดเงิน</button>`
-          : `<button class="btn btn-ghost" style="width:100%;" disabled>⏳ รอเจ้าของหออนุมัติเปลี่ยนชื่อสัญญา</button>`;
-      } else if (c.status === "approved") {
-        badge = `<span class="pill pill-ok">✅ เปลี่ยนชื่อสัญญา & ปลดเงินแล้ว</span>`;
-        actionBtn = `<button class="btn btn-ghost" style="width:100%;" disabled>ปิดดีลเรียบร้อย</button>`;
-      } else if (currentRole === "owner") {
-        actionBtn = `<button class="btn btn-ghost" style="width:100%;" disabled>รอผู้สนใจกดซื้อสัญญา</button>`;
-      }
-
-      return `
-        <div class="surface" style="display:flex; flex-direction:column; gap:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-            <span class="amen">📍 โซน${c.zone}</span>
-            ${badge}
-          </div>
-          <h3 style="font-size:16px;">${c.dorm}</h3>
-          <div style="font-size:12.5px; color:var(--muted);">👤 ผู้ปล่อยสัญญา: <strong>${c.seller}</strong></div>
-          <div style="font-size:12.5px; background:var(--bg-soft); padding:10px; border-radius:10px;">${c.note}</div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:4px;">
-            <div><span style="font-size:11.5px; color:var(--muted);">ค่าเช่า</span> <strong>฿${c.rent.toLocaleString()}/ด.</strong></div>
-            <div><span style="font-size:11.5px; color:var(--muted);">ค่าประกันสัญญา</span> <strong style="font-size:18px; color:var(--primary);">฿${c.price.toLocaleString()}</strong></div>
-          </div>
-          <div style="margin-top:8px;">${actionBtn}</div>
-        </div>
-      `;
-    }).join("");
   }
 
   switchRole("student");
