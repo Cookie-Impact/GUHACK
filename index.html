@@ -256,7 +256,7 @@
     }
     .room3d-stage {
       width: 100%; height: 100%; position: relative; display: none; cursor: grab;
-      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
+      background: radial-gradient(circle at 50% 30%, #f8fafc 0%, #cbd5e1 100%);
     }
     .room3d-stage:active { cursor: grabbing; }
     .room3d-stage canvas { width: 100% !important; height: 100% !important; display: block; }
@@ -1329,17 +1329,22 @@
       r3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       r3d.renderer.setSize(stage.clientWidth, stage.clientHeight);
       r3d.renderer.shadowMap.enabled = true;
+      r3d.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      r3d.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      r3d.renderer.toneMappingExposure = 1.08;
       stage.insertBefore(r3d.renderer.domElement, stage.firstChild);
 
-      r3d.scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-      const sun = new THREE.DirectionalLight(0xfff5e4, 0.9);
-      sun.position.set(5, 8, 6);
+      r3d.scene.add(new THREE.HemisphereLight(0xfffbf2, 0xcbd5e1, 0.95));
+      const sun = new THREE.DirectionalLight(0xfff1d6, 1.15);
+      sun.position.set(6, 9, 5);
       sun.castShadow = true;
+      sun.shadow.mapSize.width = 1024;
+      sun.shadow.mapSize.height = 1024;
       r3d.scene.add(sun);
 
-      const pLight = new THREE.PointLight(0xffeedd, 0.45, 12);
-      pLight.position.set(0, 2.5, 0);
-      r3d.scene.add(pLight);
+      const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.35);
+      fillLight.position.set(-5, 4, -4);
+      r3d.scene.add(fillLight);
 
       const dom = r3d.renderer.domElement;
       dom.addEventListener("mousedown", e => { r3d.drag = true; r3d.lx = e.clientX; r3d.ly = e.clientY; });
@@ -1377,11 +1382,43 @@
     update3DCam();
   }
 
-  function addBox(parent, w, h, d, color, x, y, z) {
-    const m = new THREE.Mesh(
-      new THREE.BoxGeometry(w, h, d),
-      new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.05 })
-    );
+  let woodTexCache = null;
+  function getWoodTexture() {
+    if (woodTexCache) return woodTexCache;
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#d9b99b"; ctx.fillRect(0, 0, 256, 256);
+    for (let y = 0; y < 256; y += 32) {
+      ctx.fillStyle = y % 64 === 0 ? "#d2ae8d" : "#dfc2a4";
+      ctx.fillRect(0, y, 256, 30);
+      ctx.fillStyle = "rgba(120, 80, 45, 0.16)";
+      ctx.fillRect(0, y + 30, 256, 2);
+    }
+    woodTexCache = new THREE.CanvasTexture(c);
+    woodTexCache.wrapS = woodTexCache.wrapT = THREE.RepeatWrapping;
+    woodTexCache.repeat.set(3, 3);
+    return woodTexCache;
+  }
+
+  function addBox(parent, w, h, d, color, x, y, z, opts = {}) {
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness: opts.rough ?? 0.65, metalness: opts.metal ?? 0.05,
+      map: opts.map || null, emissive: opts.emissive || 0x000000, emissiveIntensity: opts.emissiveInt || 0
+    });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z);
+    m.castShadow = !opts.noCast; m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  function addCyl(parent, rt, rb, h, color, x, y, z, opts = {}) {
+    const mat = new THREE.MeshStandardMaterial({
+      color, roughness: opts.rough ?? 0.6, metalness: opts.metal ?? 0.05,
+      emissive: opts.emissive || 0x000000, emissiveIntensity: opts.emissiveInt || 0
+    });
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 18), mat);
     m.position.set(x, y, z);
     m.castShadow = true; m.receiveShadow = true;
     parent.add(m);
@@ -1395,56 +1432,101 @@
     const name = (tier?.name || "").toLowerCase();
     const isTwin = name.includes("twin");
     const isDeluxe = name.includes("deluxe") || name.includes("suite") || name.includes("loft") || name.includes("premier") || name.includes("executive");
-    const W = isDeluxe ? 5.6 : 4.6, D = isDeluxe ? 5.2 : 4.4, H = 2.7;
+    const W = isDeluxe ? 5.8 : 4.8, D = isDeluxe ? 5.2 : 4.5, H = 2.75;
 
-    // Floor (warm wood) & Cutaway Back/Left Walls
-    addBox(g, W, 0.14, D, 0xd4b08c, 0, -0.07, 0);
-    addBox(g, W, H, 0.14, 0xf8fafc, 0, H / 2, -D / 2); // Back wall
-    addBox(g, 0.14, H, D, 0xf1f5f9, -W / 2, H / 2, 0); // Left wall
-    // Window on back wall
-    addBox(g, 1.8, 1.25, 0.18, 0x38bdf8, 0.6, 1.45, -D / 2 + 0.02);
-    // AC unit on left wall
-    addBox(g, 0.24, 0.28, 0.95, 0xffffff, -W / 2 + 0.18, 2.25, -0.3);
+    // Warm Oak Floor + Slab Base + Walls + White Baseboard Trim
+    addBox(g, W + 0.24, 0.2, D + 0.24, 0x334155, 0, -0.18, 0);
+    addBox(g, W, 0.1, D, 0xffffff, 0, -0.04, 0, { map: getWoodTexture(), rough: 0.55, noCast: true });
+    addBox(g, W, H, 0.16, 0xfaf8f5, 0, H / 2, -D / 2); // Back warm white wall
+    addBox(g, 0.16, H, D, 0xf3efe9, -W / 2, H / 2, 0); // Left warm cream wall
+    addBox(g, W, 0.1, 0.05, 0xffffff, 0, 0.05, -D / 2 + 0.09); // Back baseboard
+    addBox(g, 0.05, 0.1, D, 0xffffff, -W / 2 + 0.09, 0.05, 0); // Left baseboard
 
-    // Beds
-    if (isTwin) {
-      [-1.05, 0.55].forEach(bx => {
-        addBox(g, 1.15, 0.36, 2.0, 0x7c4a2d, bx, 0.18, -0.7);
-        addBox(g, 1.1, 0.22, 1.92, 0xffffff, bx, 0.44, -0.7);
-        addBox(g, 1.12, 0.14, 1.2, 0xa73b24, bx, 0.52, -0.35);
-        addBox(g, 0.6, 0.14, 0.35, 0xe2e8f0, bx, 0.58, -1.4);
-      });
-    } else {
+    // Window with Sky Glow, Mullions & Soft Linen Curtains
+    const wx = 0.65;
+    addBox(g, 1.95, 1.4, 0.1, 0xbae6fd, wx, 1.5, -D / 2 + 0.05, { emissive: 0x7dd3fc, emissiveInt: 0.35, noCast: true });
+    addBox(g, 2.05, 0.07, 0.14, 0xffffff, wx, 2.2, -D / 2 + 0.07);
+    addBox(g, 2.05, 0.07, 0.14, 0xffffff, wx, 0.8, -D / 2 + 0.07);
+    addBox(g, 0.06, 1.4, 0.14, 0xffffff, wx, 1.5, -D / 2 + 0.07);
+    addBox(g, 0.32, 2.15, 0.14, 0xe7dfd5, wx - 1.05, 1.32, -D / 2 + 0.15, { rough: 0.9 }); // Left curtain
+    addBox(g, 0.32, 2.15, 0.14, 0xe7dfd5, wx + 1.05, 1.32, -D / 2 + 0.15, { rough: 0.9 }); // Right curtain
+
+    // AC Unit with dark vent slat
+    addBox(g, 0.24, 0.28, 0.95, 0xffffff, -W / 2 + 0.2, 2.28, -0.3, { rough: 0.3 });
+    addBox(g, 0.04, 0.06, 0.82, 0x334155, -W / 2 + 0.31, 2.2, -0.3);
+
+    // Wall Art Frames (Minimalist KKU Terracotta palette)
+    addBox(g, 0.04, 0.62, 0.48, 0x7c4a2d, -W / 2 + 0.1, 1.55, -1.15);
+    addBox(g, 0.05, 0.52, 0.38, 0xfdf2ef, -W / 2 + 0.105, 1.55, -1.15);
+    addBox(g, 0.06, 0.24, 0.2, 0xa73b24, -W / 2 + 0.11, 1.55, -1.15);
+
+    // Cozy Bed(s) + Headboard + Throw Blanket + Nightstand + Glowing Lamp
+    const makeBed = (bx, bw) => {
+      addBox(g, bw + 0.08, 0.95, 0.12, 0x8b5e3c, bx, 0.48, -1.78); // Wooden headboard
+      addBox(g, bw + 0.06, 0.3, 2.05, 0x9c6b43, bx, 0.15, -0.76); // Base frame
+      addBox(g, bw, 0.22, 1.98, 0xfefefe, bx, 0.38, -0.76, { rough: 0.85 }); // Mattress
+      addBox(g, bw + 0.03, 0.14, 1.25, 0xc2593f, bx, 0.46, -0.38, { rough: 0.9 }); // Terracotta duvet
+      addBox(g, bw + 0.04, 0.07, 0.35, 0xf1f5f9, bx, 0.51, -0.92, { rough: 0.9 }); // Folded sheet
+      if (bw > 1.3) {
+        addBox(g, 0.52, 0.15, 0.34, 0xffffff, bx - 0.36, 0.54, -1.48, { rough: 0.9 });
+        addBox(g, 0.52, 0.15, 0.34, 0xffffff, bx + 0.36, 0.54, -1.48, { rough: 0.9 });
+      } else {
+        addBox(g, 0.62, 0.15, 0.34, 0xffffff, bx, 0.54, -1.48, { rough: 0.9 });
+      }
+    };
+    if (isTwin) { makeBed(-1.12, 1.12); makeBed(0.32, 1.12); }
+    else {
       const bx = -W / 2 + 1.05;
-      addBox(g, 1.65, 0.36, 2.05, 0x7c4a2d, bx, 0.18, -0.7);
-      addBox(g, 1.58, 0.22, 1.96, 0xffffff, bx, 0.44, -0.7);
-      addBox(g, 1.6, 0.14, 1.25, 0xa73b24, bx, 0.52, -0.35);
-      addBox(g, 0.55, 0.14, 0.35, 0xe2e8f0, bx - 0.38, 0.58, -1.42);
-      addBox(g, 0.55, 0.14, 0.35, 0xe2e8f0, bx + 0.38, 0.58, -1.42);
+      makeBed(bx, 1.58);
+      // Nightstand + Warm Bedside Lamp
+      const nx = bx + 1.12;
+      addBox(g, 0.44, 0.46, 0.42, 0x9c6b43, nx, 0.23, -1.55);
+      addCyl(g, 0.05, 0.07, 0.22, 0x475569, nx, 0.56, -1.55);
+      addCyl(g, 0.11, 0.16, 0.2, 0xfff3c4, nx, 0.72, -1.55, { emissive: 0xffb347, emissiveInt: 0.8 });
+      const lampLight = new THREE.PointLight(0xffb86c, 0.55, 3.8);
+      lampLight.position.set(nx, 0.85, -1.55);
+      g.add(lampLight);
     }
 
-    // Study Desk + Chair + Laptop
-    const dx = W / 2 - 0.85, dz = -D / 2 + 0.55;
-    addBox(g, 1.25, 0.08, 0.62, 0x9a6b43, dx, 0.72, dz);
-    addBox(g, 0.08, 0.72, 0.56, 0x334155, dx - 0.55, 0.36, dz);
-    addBox(g, 0.08, 0.72, 0.56, 0x334155, dx + 0.55, 0.36, dz);
-    addBox(g, 0.42, 0.03, 0.28, 0x1e293b, dx, 0.78, dz); // Laptop base
-    addBox(g, 0.42, 0.28, 0.03, 0x0f172a, dx, 0.92, dz - 0.13); // Laptop screen
-    addBox(g, 0.48, 0.45, 0.48, 0x475569, dx, 0.22, dz + 0.65); // Chair
+    // Study Desk + Chair with Backrest + Laptop + Floating Shelf
+    const dx = W / 2 - 0.82, dz = -D / 2 + 0.58;
+    addBox(g, 1.3, 0.07, 0.62, 0xa87c52, dx, 0.74, dz);
+    addBox(g, 0.06, 0.74, 0.56, 0x1e293b, dx - 0.58, 0.37, dz);
+    addBox(g, 0.06, 0.74, 0.56, 0x1e293b, dx + 0.58, 0.37, dz);
+    addBox(g, 0.42, 0.025, 0.28, 0x334155, dx, 0.79, dz);
+    addBox(g, 0.42, 0.28, 0.025, 0x0f172a, dx, 0.93, dz - 0.13, { emissive: 0x38bdf8, emissiveInt: 0.25 });
+    // Modern Chair
+    addBox(g, 0.46, 0.07, 0.44, 0x334155, dx, 0.44, dz + 0.62);
+    addBox(g, 0.46, 0.46, 0.07, 0x334155, dx, 0.68, dz + 0.82);
+    addCyl(g, 0.04, 0.04, 0.42, 0x64748b, dx, 0.22, dz + 0.62);
+    addCyl(g, 0.24, 0.24, 0.04, 0x475569, dx, 0.02, dz + 0.62);
 
-    // Wardrobe (Left front)
-    addBox(g, 0.62, 1.95, 1.15, 0x8b5a2b, -W / 2 + 0.4, 0.98, D / 2 - 0.85);
+    // Wardrobe (Scandinavian white + wood handles)
+    const wx2 = -W / 2 + 0.42, wz2 = D / 2 - 0.85;
+    addBox(g, 0.62, 2.0, 1.2, 0xf8fafc, wx2, 1.0, wz2, { rough: 0.5 });
+    addBox(g, 0.03, 1.92, 0.02, 0xcbd5e1, wx2 + 0.31, 1.0, wz2);
+    addBox(g, 0.04, 0.24, 0.03, 0x8b5e3c, wx2 + 0.32, 1.05, wz2 - 0.1);
+    addBox(g, 0.04, 0.24, 0.03, 0x8b5e3c, wx2 + 0.32, 1.05, wz2 + 0.1);
 
-    // Rug
-    addBox(g, 1.7, 0.02, 1.2, 0xe2e8f0, 0.2, 0.01, 0.85);
+    // Potted Plant (Cozy Green Touch)
+    const px = -W / 2 + 0.42, pz = D / 2 - 0.08;
+    addCyl(g, 0.16, 0.12, 0.3, 0xc2593f, px, 0.15, pz);
+    const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 1), new THREE.MeshStandardMaterial({ color: 0x2e7d32, roughness: 0.8 }));
+    leaves.position.set(px, 0.52, pz); leaves.castShadow = true; g.add(leaves);
 
-    // Extra furniture for Deluxe / Suite / Loft
+    // Woven Rug
+    addBox(g, 1.85, 0.025, 1.25, 0xe7dfd5, 0.2, 0.015, 0.75, { rough: 0.95, noCast: true });
+
+    // Extra Furniture for Deluxe / Suite / Loft
     if (isDeluxe) {
-      // Sofa
-      addBox(g, 1.65, 0.42, 0.72, 0x334155, 0.6, 0.21, D / 2 - 0.65);
-      addBox(g, 1.65, 0.48, 0.16, 0x1e293b, 0.6, 0.56, D / 2 - 0.34);
+      addBox(g, 1.75, 0.38, 0.76, 0x475569, 0.55, 0.2, D / 2 - 0.68, { rough: 0.88 });
+      addBox(g, 1.75, 0.5, 0.18, 0x334155, 0.55, 0.54, D / 2 - 0.35, { rough: 0.88 });
+      addBox(g, 0.16, 0.42, 0.74, 0x334155, -0.26, 0.34, D / 2 - 0.68);
+      addBox(g, 0.16, 0.42, 0.74, 0x334155, 1.36, 0.34, D / 2 - 0.68);
+      addBox(g, 0.32, 0.28, 0.12, 0xe07a5f, 0.15, 0.5, D / 2 - 0.52); // Throw pillow
       // Mini Fridge
-      addBox(g, 0.55, 1.15, 0.55, 0xcbd5e1, W / 2 - 0.45, 0.58, 0.55);
+      addBox(g, 0.56, 1.18, 0.56, 0xe2e8f0, W / 2 - 0.44, 0.59, 0.55, { rough: 0.3, metal: 0.2 });
+      addBox(g, 0.03, 0.02, 0.54, 0x94a3b8, W / 2 - 0.72, 0.82, 0.55);
     }
 
     r3d.group = g;
