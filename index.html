@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ปวดคอ — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร ปลอดภัยด้วย Safe Escrow</title>
-  <meta name="description" content="ปวดคอ แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร หอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม โฮมออฟฟิศ ปลอดภัยด้วย e-KYC, Safe Escrow และ AI ตรวจสัญญาเช่า" />
-  <meta name="theme-color" content="#a73b24" />
+  <title>TeeYoo — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร ปลอดภัยด้วย Safe Escrow</title>
+  <meta name="description" content="TeeYoo (Real Estate Booking) แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร หอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม โฮมออฟฟิศ ปลอดภัยด้วย e-KYC, Safe Escrow และ AI ตรวจสัญญาเช่า" />
+  <meta name="theme-color" content="#142850" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ปวดคอ — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร" />
+  <meta property="og:title" content="TeeYoo — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร" />
   <meta property="og:description" content="เช่าหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และโฮมออฟฟิศ ปลอดภัยด้วย Safe Escrow และ AI ตรวจสัญญา" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a73b24'/%3E%3Cstop offset='1' stop-color='%23e05a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='26' font-weight='700'%3Eปค%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="teeyoo-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -73,7 +73,27 @@
       max-width: 1180px; margin: 0 auto; padding: 12px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); }
+    .brand-logo-img {
+      width: 48px; height: 48px; object-fit: contain; display: block; flex-shrink: 0;
+      border-radius: 12px; background: #fff; filter: drop-shadow(0 2px 6px rgba(20, 40, 80, 0.14));
+    }
+    .brand-wordmark {
+      font-size: 23px; font-weight: 800; line-height: 1.05; letter-spacing: -0.4px; display: block;
+    }
+    .brand-sub {
+      font-size: 9.5px; font-weight: 600; letter-spacing: 1.1px; color: #142850;
+      text-transform: uppercase; display: block; margin-top: 2px;
+    }
+    .hero-brand-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(255, 255, 255, 0.96); padding: 7px 18px 7px 10px;
+      border-radius: 999px; margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+    }
+    .hero-brand-pill img { width: 34px; height: 34px; object-fit: contain; display: block; }
+    .hero-brand-pill strong { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1; }
+    .hero-brand-pill span { font-size: 10px; font-weight: 600; letter-spacing: 0.9px; color: #142850; display: block; text-transform: uppercase; margin-top: 2px; }
     .brand-icon {
       width: 38px; height: 38px; border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), #e05a3a);
@@ -1026,6 +1046,12 @@
       .nav-inner { flex-wrap: nowrap; padding: 10px 12px; gap: 8px; }
       .brand { min-width: 0; }
       .brand-icon { width: 34px; height: 34px; flex-shrink: 0; }
+      .brand-logo-img { width: 42px; height: 42px; }
+      .brand-text strong.brand-wordmark { font-size: 20px; white-space: nowrap; }
+      .brand-text span.brand-sub { font-size: 8.5px; letter-spacing: 0.7px; display: block !important; }
+      .hero-brand-pill { padding: 6px 14px 6px 8px; gap: 8px; margin-bottom: 10px; }
+      .hero-brand-pill img { width: 28px; height: 28px; }
+      .hero-brand-pill strong { font-size: 16px; }
       .brand-text strong { font-size: 15.5px; white-space: nowrap; }
       .brand-text span { font-size: 10.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
       .kyc-btn { font-size: 11px; padding: 6px 10px; flex-shrink: 0; }
@@ -1340,10 +1366,10 @@
 <nav class="navbar">
   <div class="nav-inner">
     <a class="brand" href="#">
-      <div class="brand-icon" style="font-size:15px; font-weight:700;">ปค</div>
+      <img src="teeyoo-icon.png" alt="TeeYoo Logo" class="brand-logo-img" />
       <div class="brand-text">
-        <strong>ปวดคอ</strong>
-        <span>เช่าอสังหาครบวงจรด้วย e-KYC & Safe Escrow</span>
+        <strong class="brand-wordmark"><span style="color:#142850;">Tee</span><span style="color:#ff5a5f;">Yoo</span></strong>
+        <span class="brand-sub">Real Estate Booking</span>
       </div>
     </a>
     <div class="sub-tabs" id="sub-tabs"></div>
@@ -1797,7 +1823,7 @@
   </section>
   <!-- VIEW 8: OWNER PROMOTE / ADS MANAGER -->
   <section id="view-owner-promo" class="view">
-    <h2 style="margin-bottom:6px;">โปรโมททรัพย์ให้เช่า (ปวดคอ Ads)</h2>
+    <h2 style="margin-bottom:6px;">โปรโมททรัพย์ให้เช่า (TeeYoo Ads)</h2>
     <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">เพิ่มการมองเห็นและยอดจองเร็วขึ้น เลือกรูปแบบและระยะเวลาโปรโมทได้ตามต้องการ</p>
 
     <div class="grid-2">
@@ -1848,9 +1874,12 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col">
-      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-        <div class="brand-icon" style="width:34px; height:34px; font-size:14px; font-weight:700;">ปค</div>
-        <strong style="color:#fff; font-size:16px;">ปวดคอ</strong>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+        <img src="teeyoo-icon.png" alt="TeeYoo Logo" style="width:46px; height:46px; border-radius:12px; object-fit:contain; background:#fff; padding:3px;" />
+        <div>
+          <strong style="font-size:21px; font-weight:800; letter-spacing:-0.3px; display:block; line-height:1.05;"><span style="color:#fff;">Tee</span><span style="color:#ff5a5f;">Yoo</span></strong>
+          <span style="font-size:9.5px; letter-spacing:1px; color:#94a3b8; text-transform:uppercase; font-weight:600;">Real Estate Booking</span>
+        </div>
       </div>
       <p>แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร ทั้งหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และอาคารพาณิชย์ คุ้มครองเงินมัดจำทุกดีลด้วยระบบ Safe Escrow และ AI ตรวจสัญญาเช่า</p>
     </div>
@@ -1874,11 +1903,11 @@
     <div class="footer-col">
       <h4>ศูนย์ช่วยเหลือ</h4>
       <p>แจ้งปัญหาประกาศไม่ตรงปก หรือสอบถามการใช้งานระบบได้ทุกวัน 08:00 - 22:00 น.</p>
-      <p style="margin-top:6px; color:#cbd5e1;">support@puadkor.th</p>
+      <p style="margin-top:6px; color:#cbd5e1;">support@teeyoo.th</p>
     </div>
   </div>
   <div class="footer-bottom">
-    <span>&copy; 2026 ปวดคอ (Puadkor Rental Platform). สงวนลิขสิทธิ์.</span>
+    <span>&copy; 2026 TeeYoo (Real Estate Booking). สงวนลิขสิทธิ์.</span>
     <span>e-KYC Verified • Safe Escrow Protection • PDPA Compliant</span>
   </div>
 </footer>
@@ -3805,7 +3834,7 @@
       ? `กราฟเปรียบเทียบ ก่อน vs หลังโปรโมท (${dorm.name})`
       : `กราฟยอดเข้าชมปัจจุบัน vs คาดการณ์หากเปิดโปรโมท`;
     document.getElementById("ds-chart-sub").textContent = isPromoted
-      ? "เปรียบเทียบยอดเข้าชมจริงของทรัพย์คุณก่อนและหลังเปิดโฆษณา ปวดคอ Ads"
+      ? "เปรียบเทียบยอดเข้าชมจริงของทรัพย์คุณก่อนและหลังเปิดโฆษณา TeeYoo Ads"
       : "อ้างอิงจากค่าเฉลี่ยการเติบโต (+165%) ของหอพักที่เปิดโปรโมทในโซนเดียวกัน";
 
     const maxV = Math.max(beforeViews, afterViews, 1);
@@ -3937,7 +3966,7 @@
         { id: "t1", name: `${propType} พร้อมเข้าอยู่`, size, desc: "เฟอร์นิเจอร์ครบพร้อมอยู่ ตรวจสิทธิ์ KYB แล้ว", price, deposit, avail: 2 }
       ],
       userReviews: [
-        { name: "ผู้เช่าปวดคอ", stay: "เพิ่งลงประกาศ • ล่าสุด", stars: 5, text: "ทรัพย์ให้เช่าใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับแพลตฟอร์มปวดคอครับ" }
+        { name: "ผู้เช่า TeeYoo", stay: "เพิ่งลงประกาศ • ล่าสุด", stars: 5, text: "ทรัพย์ให้เช่าใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับแพลตฟอร์ม TeeYoo ครับ" }
       ]
     });
     saveState();
@@ -4303,7 +4332,7 @@
         <button class="btn btn-primary" style="width:100%;" onclick="renderKycStep(2)">ถัดไป: สแกนใบหน้ายืนยันตัวตน (Liveness) →</button>
       `;
     } else if (step === 2) {
-      const nm = (document.getElementById("kyc-name-input")?.value || "").trim() || "ผู้ใช้งาน ปวดคอ";
+      const nm = (document.getElementById("kyc-name-input")?.value || "").trim() || "ผู้ใช้งาน TeeYoo";
       kycState.name = nm;
       body.innerHTML = `
         <div class="face-scan-box">
@@ -4682,7 +4711,7 @@
     lastNegotiationText = issueCount > 0
       ? `สวัสดีครับ/ค่ะ สนใจเช่าห้องพักและได้อ่านร่างสัญญาเช่าแล้วครับ อยากรบกวนสอบถามว่าสามารถปรับเงื่อนไขบางข้อให้ตรงตามประกาศ สคบ. ได้ไหมครับ:\n` +
         badRules.map((r, i) => `${i + 1}. ${r.negotiate}`).join("\n") +
-        `\nหากตกลงกันได้ พร้อมดำเนินการจองผ่านระบบ Safe Escrow ของ ปวดคอ ได้เลยครับ ขอบคุณครับ`
+        `\nหากตกลงกันได้ พร้อมดำเนินการจองผ่านระบบ Safe Escrow ของ TeeYoo ได้เลยครับ ขอบคุณครับ`
       : "";
 
     out.innerHTML = `
