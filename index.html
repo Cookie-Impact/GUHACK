@@ -873,6 +873,23 @@
     .ds-bar-track { height: 12px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
     .ds-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
 
+    .room-pills-bar {
+      position: absolute; top: 50px; left: 14px; right: 14px; z-index: 11;
+      display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; pointer-events: auto;
+    }
+    .room-pills-bar::-webkit-scrollbar { display: none; }
+    .room-pill {
+      border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px); color: #f8fafc; padding: 4px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 11px; font-weight: 500; cursor: pointer; white-space: nowrap;
+    }
+    .room-pill.active { background: var(--primary); border-color: #fff; font-weight: 600; }
+    .cap360-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -1374,7 +1391,7 @@
         </div>
         <div>
           <label class="form-lbl">ประเภทอสังหาริมทรัพย์</label>
-          <select class="form-ctrl" id="new-prop-type">
+          <select class="form-ctrl" id="new-prop-type" onchange="renderOwner360CaptureList()">
             <option value="หอพัก">หอพัก / อพาร์ตเมนต์</option>
             <option value="คอนโด">คอนโดมิเนียม</option>
             <option value="บ้านเดี่ยว">บ้านเดี่ยว</option>
@@ -1444,6 +1461,16 @@
         <button type="button" class="btn btn-ghost" style="padding:6px 12px; min-height:32px; font-size:12px;" onclick="addDemoOwnerImgs()">+ ใช้รูปห้องตัวอย่าง (Demo)</button>
       </div>
       <div id="owner-img-preview" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
+
+      <div class="audit-card" style="background:#f8fafc; margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:13.5px;">ถ่ายภาพ 360° สดด้วยมือถือ (Live Capture • ต้นทุน 0 บ.)</strong>
+          <span class="pill pill-ok">ล็อก GPS + OpenCV Stitch</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">ยืนกลางห้องแล้วหมุนมือถือ 1 รอบ (20 วิ) ระบบต่อภาพเป็น 360° พร้อมฝังพิกัด GPS อัตโนมัติ ป้องกันรูปปลอม 100%</p>
+        <div id="owner-360-list"></div>
+      </div>
+
       <button class="btn btn-primary" onclick="addDorm()">บันทึกและเปิดรับจอง</button>
     </div>
   </section>
@@ -1694,6 +1721,7 @@
       <div id="m-thumbs" class="thumb-strip"></div>
 
       <div id="room3d-stage" class="room3d-stage">
+        <div id="room3d-pills" class="room-pills-bar"></div>
         <div class="pano-hud">
           <span class="pano-badge" id="room3d-label">3D Dollhouse • ลากหมุนดูรอบห้อง</span>
           <div style="display:flex; gap:6px;">
@@ -1705,10 +1733,11 @@
       </div>
 
       <div id="pano-stage" class="pano-stage">
-        <div class="pano-hotspot" style="left:28%;" onclick="showToast('เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ตรวจจริงโดยทีม Verified)')">เตียง 5 ฟุต</div>
-        <div class="pano-hotspot" style="left:68%;" onclick="showToast('ระเบียงรับลม + จุดวางเครื่องซักผ้า + ประตูกระจกนิรภัย')">ระเบียง/หน้าต่าง</div>
+        <div id="pano-room-pills" class="room-pills-bar"></div>
+        <div class="pano-hotspot" id="pano-hs-1" style="left:28%;" onclick="clickPanoHotspot(0)">จุดตรวจห้อง</div>
+        <div class="pano-hotspot" id="pano-hs-2" style="left:70%;" onclick="clickPanoHotspot(1)">เดินไปห้องถัดไป →</div>
         <div class="pano-hud">
-          <span class="pano-badge"><span id="pano-deg">0°</span> • ลากเพื่อหมุนดูรอบห้อง 360°</span>
+          <span class="pano-badge"><span id="pano-deg">0°</span> • ลากหมุนดูรอบห้อง 360°</span>
           <div style="display:flex; gap:6px;">
             <button class="pano-ctrl-btn" onclick="panBy(-120)" title="หมุนซ้าย">◀</button>
             <button class="pano-ctrl-btn" onclick="toggleAutoPan()" title="หมุนอัตโนมัติ">⟳</button>
@@ -2329,6 +2358,7 @@
     if (viewId === "bookings") renderBookings();
     if (viewId === "owner-dash") renderOwnerDash();
     if (viewId === "owner-promo") renderPromoManager();
+    if (viewId === "owner-add") renderOwner360CaptureList();
     if (viewId === "chat") renderChat();
     if (viewId === "contracts") renderContracts();
     renderSideBanners(viewId);
@@ -2761,6 +2791,133 @@
     document.querySelectorAll(".thumb-mini").forEach(t => t.classList.remove("active"));
     el.classList.add("active");
   }
+  // --- PROPERTY-SPECIFIC MULTI-ROOM 360° & 3D ENGINE ---
+  let activePanoRoomIdx = 0;
+  let active3DRoomKey = "overview";
+  const ROOM_PANO_IMGS = {
+    bedroom: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1000&q=80",
+    living: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80",
+    kitchen: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80",
+    bath: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80",
+    office: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80",
+    exterior: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
+  };
+
+  function getPropertyKind(d) {
+    const t = (d?.propType || d?.type || "").toLowerCase();
+    const n = (d?.name || "").toLowerCase();
+    if (t.includes("อาคารพาณิชย์") || n.includes("อาคารพาณิชย์") || n.includes("ออฟฟิศ") || n.includes("โฮมออฟฟิศ")) return "commercial";
+    if (t.includes("บ้านเดี่ยว") || n.includes("บ้านเดี่ยว")) return "house";
+    if (t.includes("ทาวน์โฮม") || n.includes("ทาวน์โฮม")) return "townhome";
+    if (t.includes("คอนโด") || n.includes("คอนโด") || n.includes("ลอฟท์")) return "condo";
+    return "dorm";
+  }
+
+  function getRoomsForProperty(d) {
+    const kind = getPropertyKind(d);
+    const mainImg = d?.img || ROOM_PANO_IMGS.bedroom;
+    if (kind === "commercial") {
+      return [
+        { key: "office", label: "โถงชั้น 1 (หน้าร้าน)", img: mainImg, hs: "พื้นที่ค้าขาย/ต้อนรับ กระจกบานใหญ่" },
+        { key: "living", label: "โซนออฟฟิศ / ประชุม", img: ROOM_PANO_IMGS.office, hs: "โต๊ะประชุม + เดินสายแลนพร้อมใช้งาน" },
+        { key: "bath", label: "ห้องน้ำ", img: ROOM_PANO_IMGS.bath, hs: "สุขภัณฑ์ใหม่ แยกโซนแห้ง-เปียก" }
+      ];
+    }
+    if (kind === "house" || kind === "townhome") {
+      return [
+        { key: "living", label: "ห้องรับแขก", img: mainImg, hs: "โถงรับแขกกว้าง รับแสงธรรมชาติ" },
+        { key: "bedroom", label: "ห้องนอนใหญ่", img: ROOM_PANO_IMGS.bedroom, hs: "เตียง 6 ฟุต + ตู้เสื้อผ้าบิวท์อิน" },
+        { key: "kitchen", label: "ห้องครัว", img: ROOM_PANO_IMGS.kitchen, hs: "เคาน์เตอร์ครัว + ซิงก์ล้างจาน + ฮู้ดดูดควัน" },
+        { key: "bath", label: "ห้องน้ำ", img: ROOM_PANO_IMGS.bath, hs: "เครื่องทำน้ำอุ่น + ฉากกั้นอาบน้ำ" },
+        { key: "exterior", label: "หน้าบ้าน / จอดรถ", img: ROOM_PANO_IMGS.exterior, hs: "จอดรถยนต์ได้ 2 คัน + ประตูรั้วปลอดภัย" }
+      ];
+    }
+    if (kind === "condo") {
+      return [
+        { key: "living", label: "ห้องนั่งเล่น", img: mainImg, hs: "โซฟา + Smart TV + วิวเมือง" },
+        { key: "bedroom", label: "ห้องนอน", img: ROOM_PANO_IMGS.bedroom, hs: "ห้องนอนแยกเป็นสัดส่วน เตียง 5 ฟุต" },
+        { key: "kitchen", label: "มุมครัว", img: ROOM_PANO_IMGS.kitchen, hs: "เคาน์เตอร์ครัว + เตาไฟฟ้า + ตู้เย็น" },
+        { key: "bath", label: "ห้องน้ำ", img: ROOM_PANO_IMGS.bath, hs: "สุขภัณฑ์มาตรฐานคอนโด + เครื่องทำน้ำอุ่น" }
+      ];
+    }
+    return [
+      { key: "bedroom", label: "ห้องนอน / ห้องหลัก", img: mainImg, hs: "เตียง 5 ฟุต + โต๊ะอ่านหนังสือ + แอร์" },
+      { key: "bath", label: "ห้องน้ำ", img: ROOM_PANO_IMGS.bath, hs: "เครื่องทำน้ำอุ่น + ระบบระบายอากาศ" }
+    ];
+  }
+
+  function renderPanoRoomTour() {
+    if (!currentDorm) return;
+    const rooms = getRoomsForProperty(currentDorm);
+    if (activePanoRoomIdx >= rooms.length) activePanoRoomIdx = 0;
+    const cur = rooms[activePanoRoomIdx];
+    const nextIdx = (activePanoRoomIdx + 1) % rooms.length;
+    const nextRoom = rooms[nextIdx];
+
+    const pano = document.getElementById("pano-stage");
+    pano.style.backgroundImage = `url('${cur.img}')`;
+    panoX = 0; panoZoom = 120; updatePano();
+
+    document.getElementById("pano-room-pills").innerHTML = rooms.map((r, i) => `
+      <button type="button" class="room-pill ${i === activePanoRoomIdx ? 'active' : ''}" onclick="activePanoRoomIdx=${i}; renderPanoRoomTour();">${r.label}</button>
+    `).join("");
+
+    document.getElementById("pano-hs-1").textContent = cur.label;
+    document.getElementById("pano-hs-2").textContent = `เดินไป: ${nextRoom.label} →`;
+  }
+
+  function clickPanoHotspot(idx) {
+    const rooms = getRoomsForProperty(currentDorm);
+    const cur = rooms[activePanoRoomIdx] || rooms[0];
+    if (idx === 0) {
+      showToast(`${cur.label}: ${cur.hs} (ยืนยันภาพ 360° + GPS จริง)`);
+    } else {
+      activePanoRoomIdx = (activePanoRoomIdx + 1) % rooms.length;
+      renderPanoRoomTour();
+    }
+  }
+
+  function render3DRoomPills() {
+    if (!currentDorm) return;
+    const rooms = getRoomsForProperty(currentDorm);
+    const items = [{ key: "overview", label: "ผังรวมทั้งยูนิต" }, ...rooms.map(r => ({ key: r.key, label: r.label }))];
+    document.getElementById("room3d-pills").innerHTML = items.map(it => `
+      <button type="button" class="room-pill ${it.key === active3DRoomKey ? 'active' : ''}" onclick="active3DRoomKey='${it.key}'; render3DRoomPills(); build3DRoom(getSelectedTier());">${it.label}</button>
+    `).join("");
+  }
+
+  // Owner Live 360° Mobile Capture Simulator
+  let owner360Done = {};
+  function renderOwner360CaptureList() {
+    const box = document.getElementById("owner-360-list");
+    if (!box) return;
+    const propType = document.getElementById("new-prop-type")?.value || "หอพัก";
+    const rooms = getRoomsForProperty({ propType, name: propType });
+    box.innerHTML = rooms.map(r => {
+      const done = !!owner360Done[r.key];
+      return `
+        <div class="cap360-row">
+          <div>
+            <strong>${r.label}</strong>
+            <div style="font-size:11px; color:${done ? 'var(--emerald)' : 'var(--muted)'};">${done ? '✔ บันทึกภาพ 360° + ล็อกพิกัด GPS แล้ว' : 'รอถ่ายสดด้วยมือถือ (20 วินาที)'}</div>
+          </div>
+          <button type="button" class="btn ${done ? 'btn-emerald' : 'btn-ghost'}" style="padding:5px 11px; min-height:32px; font-size:11.5px;" onclick="simulateMobile360('${r.key}', '${r.label}')">
+            ${done ? 'ถ่ายใหม่' : 'ถ่ายสด 360°'}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function simulateMobile360(roomKey, label) {
+    showToast(`กำลังหมุนมือถือสแกน 360° "${label}" + ต่อภาพ OpenCV + ล็อก GPS...`);
+    setTimeout(() => {
+      owner360Done[roomKey] = true;
+      renderOwner360CaptureList();
+      showToast(`✔ บันทึกภาพ 360° ห้อง "${label}" สำเร็จ (ต้นทุน 0 บ.)`);
+    }, 650);
+  }
+
   function setMediaMode(mode) {
     stopAutoPan();
     document.getElementById("mode-photo").classList.toggle("active", mode === "photo");
@@ -2770,7 +2927,8 @@
     document.getElementById("m-thumbs").style.display = mode === "photo" ? "flex" : "none";
     document.getElementById("pano-stage").style.display = mode === "360" ? "block" : "none";
     document.getElementById("room3d-stage").style.display = mode === "3d" ? "block" : "none";
-    if (mode === "3d") initOrUpdate3D();
+    if (mode === "360") { activePanoRoomIdx = 0; renderPanoRoomTour(); }
+    if (mode === "3d") { active3DRoomKey = "overview"; render3DRoomPills(); initOrUpdate3D(); }
   }
 
   // --- INTERACTIVE 3D DORM ROOM (Three.js Dollhouse & Inside View) ---
@@ -2886,9 +3044,118 @@
     if (!r3d.scene) return;
     if (r3d.group) r3d.scene.remove(r3d.group);
     const g = new THREE.Group();
+    const kind = getPropertyKind(currentDorm);
+    const roomKey = active3DRoomKey || "overview";
     const name = (tier?.name || "").toLowerCase();
     const isTwin = name.includes("twin");
     const isDeluxe = name.includes("deluxe") || name.includes("suite") || name.includes("loft") || name.includes("premier") || name.includes("executive");
+
+    // --- SPECIFIC ROOM 3D MODELS (Kitchen / Bathroom / Living / Office / Exterior) ---
+    if (roomKey === "kitchen") {
+      const W = 4.6, D = 4.0, H = 2.7;
+      addBox(g, W + 0.2, 0.18, D + 0.2, 0x334155, 0, -0.16, 0);
+      addBox(g, W, 0.1, D, 0xe2e8f0, 0, -0.04, 0, { rough: 0.4, noCast: true });
+      addBox(g, W, H, 0.16, 0xfaf8f5, 0, H / 2, -D / 2);
+      addBox(g, 0.16, H, D, 0xf3efe9, -W / 2, H / 2, 0);
+      // L-Shape Kitchen Counter + Sink + Stove + Cabinets + Fridge
+      addBox(g, 3.2, 0.86, 0.65, 0xf8fafc, -0.3, 0.43, -D / 2 + 0.42);
+      addBox(g, 3.24, 0.06, 0.68, 0x334155, -0.3, 0.88, -D / 2 + 0.42); // Dark stone countertop
+      addBox(g, 0.62, 0.04, 0.44, 0x0f172a, -0.9, 0.92, -D / 2 + 0.42); // Induction stove
+      addBox(g, 0.6, 0.05, 0.42, 0x94a3b8, 0.4, 0.91, -D / 2 + 0.42); // Sink
+      addBox(g, 2.8, 0.65, 0.36, 0xd4b08c, -0.4, 1.95, -D / 2 + 0.26); // Upper wood cabinets
+      addBox(g, 0.72, 1.8, 0.7, 0xcbd5e1, W / 2 - 0.55, 0.9, -D / 2 + 0.5, { metal: 0.25, rough: 0.3 }); // Fridge
+      // Dining Island
+      addBox(g, 1.5, 0.78, 0.8, 0xa87c52, 0.2, 0.39, 0.75);
+      addCyl(g, 0.18, 0.18, 0.48, 0x334155, -0.25, 0.24, 1.35);
+      addCyl(g, 0.18, 0.18, 0.48, 0x334155, 0.65, 0.24, 1.35);
+      r3d.group = g; r3d.scene.add(g);
+      document.getElementById("room3d-label").textContent = `3D: ห้องครัว (${currentDorm?.name || ''}) • ลากหมุนดู`;
+      return;
+    }
+
+    if (roomKey === "bath") {
+      const W = 3.8, D = 3.6, H = 2.65;
+      addBox(g, W + 0.2, 0.18, D + 0.2, 0x334155, 0, -0.16, 0);
+      addBox(g, W, 0.1, D, 0xcbd5e1, 0, -0.04, 0, { rough: 0.35, noCast: true });
+      addBox(g, W, H, 0.16, 0xf8fafc, 0, H / 2, -D / 2);
+      addBox(g, 0.16, H, D, 0xf1f5f9, -W / 2, H / 2, 0);
+      // Shower Zone + Glass Divider + Water Heater
+      addBox(g, 1.25, 0.08, 1.25, 0x94a3b8, -W / 2 + 0.75, 0.04, -D / 2 + 0.75);
+      addBox(g, 0.05, 2.0, 1.2, 0xbae6fd, -W / 2 + 1.4, 1.0, -D / 2 + 0.75, { rough: 0.15 }); // Glass screen
+      addBox(g, 0.28, 0.42, 0.12, 0xffffff, -W / 2 + 0.75, 1.55, -D / 2 + 0.15); // Water heater
+      // Vanity Sink + Mirror
+      addBox(g, 1.0, 0.78, 0.5, 0xffffff, 0.65, 0.39, -D / 2 + 0.35);
+      addBox(g, 0.85, 0.9, 0.05, 0x7dd3fc, 0.65, 1.45, -D / 2 + 0.12, { emissive: 0x38bdf8, emissiveInt: 0.18 });
+      // Toilet
+      addBox(g, 0.42, 0.42, 0.55, 0xffffff, -W / 2 + 0.45, 0.21, 0.85);
+      addBox(g, 0.42, 0.42, 0.2, 0xffffff, -W / 2 + 0.26, 0.62, 0.85);
+      r3d.group = g; r3d.scene.add(g);
+      document.getElementById("room3d-label").textContent = `3D: ห้องน้ำ (แยกโซนเปียก-แห้ง) • ลากหมุนดู`;
+      return;
+    }
+
+    if (roomKey === "office" || (roomKey === "overview" && kind === "commercial")) {
+      const W = 6.0, D = 5.4, H = 3.0;
+      addBox(g, W + 0.24, 0.2, D + 0.24, 0x334155, 0, -0.18, 0);
+      addBox(g, W, 0.1, D, 0xe2e8f0, 0, -0.04, 0, { rough: 0.45, noCast: true });
+      addBox(g, W, H, 0.16, 0xf8fafc, 0, H / 2, -D / 2);
+      addBox(g, 0.16, H, D, 0xf1f5f9, -W / 2, H / 2, 0);
+      // Reception Counter + Meeting Table + 4 Workstations + Display Shelf
+      addBox(g, 2.2, 1.05, 0.65, 0xa73b24, -1.2, 0.52, 1.4);
+      addBox(g, 2.3, 0.06, 0.72, 0xffffff, -1.2, 1.06, 1.4);
+      addBox(g, 2.4, 0.75, 1.2, 0x9c6b43, 0.8, 0.38, -0.6); // Conference / Work table
+      [-0.1, 0.8, 1.7].forEach(cx => {
+        addBox(g, 0.42, 0.45, 0.42, 0x334155, cx, 0.22, -1.45);
+        addBox(g, 0.42, 0.45, 0.42, 0x334155, cx, 0.22, 0.25);
+      });
+      addBox(g, 0.42, 2.1, 2.2, 0x475569, -W / 2 + 0.32, 1.05, -0.8); // Display shelf
+      addBox(g, 2.2, 1.1, 0.08, 0x0f172a, 0.8, 1.65, -D / 2 + 0.12, { emissive: 0x38bdf8, emissiveInt: 0.2 }); // Presentation screen
+      r3d.group = g; r3d.scene.add(g);
+      document.getElementById("room3d-label").textContent = `3D: อาคารพาณิชย์ / โฮมออฟฟิศ • ลากหมุนดู`;
+      return;
+    }
+
+    if (roomKey === "living" || (roomKey === "overview" && (kind === "house" || kind === "townhome" || kind === "condo"))) {
+      const isHouse = (kind === "house" || kind === "townhome") && roomKey === "overview";
+      const W = isHouse ? 6.8 : 5.8, D = isHouse ? 5.8 : 5.0, H = 2.8;
+      addBox(g, W + 0.24, 0.2, D + 0.24, 0x334155, 0, -0.18, 0);
+      addBox(g, W, 0.1, D, 0xffffff, 0, -0.04, 0, { map: getWoodTexture(), rough: 0.55, noCast: true });
+      addBox(g, W, H, 0.16, 0xfaf8f5, 0, H / 2, -D / 2);
+      addBox(g, 0.16, H, D, 0xf3efe9, -W / 2, H / 2, 0);
+      // Partition Wall separating Bedroom & Living Zone
+      if (roomKey === "overview") {
+        addBox(g, 0.14, H - 0.1, D * 0.58, 0xf1f5f9, -0.4, (H - 0.1) / 2, -D / 2 + (D * 0.29));
+        // Bedroom on left side of partition
+        const bx = -W / 2 + 1.15;
+        addBox(g, 1.55, 0.34, 1.95, 0x8b5e3c, bx, 0.17, -D / 2 + 1.2);
+        addBox(g, 1.48, 0.2, 1.88, 0xffffff, bx, 0.42, -D / 2 + 1.2);
+        addBox(g, 1.5, 0.12, 1.15, 0xc2593f, bx, 0.5, -D / 2 + 1.52);
+      }
+      // Living Area (L-Shape Sofa + Coffee Table + TV Console + Kitchenette)
+      const sx = roomKey === "overview" ? 1.35 : 0;
+      addBox(g, 2.1, 0.4, 0.82, 0x475569, sx, 0.2, 1.05);
+      addBox(g, 2.1, 0.52, 0.18, 0x334155, sx, 0.54, 1.4);
+      addBox(g, 0.78, 0.4, 1.1, 0x475569, sx - 0.66, 0.2, 0.35);
+      addBox(g, 1.1, 0.34, 0.65, 0xa87c52, sx + 0.1, 0.17, 0.1); // Coffee table
+      addBox(g, 1.8, 0.45, 0.42, 0x8b5e3c, sx + 0.1, 0.22, -D / 2 + 0.32); // TV console
+      addBox(g, 1.35, 0.78, 0.06, 0x0f172a, sx + 0.1, 1.05, -D / 2 + 0.18, { emissive: 0x38bdf8, emissiveInt: 0.22 }); // Smart TV
+      // Kitchen Counter on right
+      addBox(g, 0.62, 0.85, 1.8, 0xf8fafc, W / 2 - 0.45, 0.42, -0.8);
+      addBox(g, 0.65, 0.06, 1.84, 0x334155, W / 2 - 0.45, 0.86, -0.8);
+      // Green Lawn Strip for House / Townhome
+      if (isHouse) {
+        addBox(g, W, 0.08, 1.1, 0x4ade80, 0, -0.02, D / 2 + 0.55, { noCast: true });
+        addCyl(g, 0.18, 0.14, 0.34, 0xc2593f, -W / 2 + 0.6, 0.17, D / 2 + 0.5);
+        const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.38, 1), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.8 }));
+        bush.position.set(-W / 2 + 0.6, 0.62, D / 2 + 0.5); g.add(bush);
+      }
+      r3d.group = g; r3d.scene.add(g);
+      const kindLbl = isHouse ? (kind === "house" ? "บ้านเดี่ยว (แยกห้อง+สวน)" : "ทาวน์โฮม (แยกโซน+หน้าบ้าน)") : (roomKey === "living" ? "ห้องนั่งเล่น" : "คอนโดมิเนียม (แยกห้องนอน+นั่งเล่น+ครัว)");
+      document.getElementById("room3d-label").textContent = `3D: ${kindLbl} • ลากหมุนดู`;
+      return;
+    }
+
+    // --- DEFAULT BEDROOM / DORM STUDIO 3D MODEL ---
     const W = isDeluxe ? 5.8 : 4.8, D = isDeluxe ? 5.2 : 4.5, H = 2.75;
 
     // Warm Oak Floor + Slab Base + Walls + White Baseboard Trim
