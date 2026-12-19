@@ -1948,7 +1948,8 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-col">
-      <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; cursor:pointer;" onclick="goHome(event)">
+        <img src="teeyoo-icon.png" alt="TeeYoo" style="width:32px; height:32px; border-radius:8px; object-fit:cover;" />
         <strong style="font-size:18px; color:#fff;">Tee<span style="color:#ff5a5f;">Yoo</span></strong>
         <span style="font-size:11px; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:999px;">Real Estate Booking</span>
       </div>
@@ -2066,7 +2067,7 @@
         <button class="mode-pill" id="mode-360" onclick="setMediaMode('360')">มุมมอง 360°</button>
         <button class="mode-pill" id="mode-3d" onclick="setMediaMode('3d')">ห้อง 3D</button>
       </div>
-      <img id="m-img" src="" alt="รูปห้องพัก" />
+      <img id="m-img" src="" alt="รูปห้องพัก" onerror="this.src=FALLBACK_PROP_IMG" />
       <div id="m-thumbs" class="thumb-strip"></div>
 
       <div id="room3d-stage" class="room3d-stage">
@@ -2908,7 +2909,7 @@
       const marker = L.marker(coords, { icon }).addTo(kkuMarkersLayer);
       marker.bindPopup(`
         <div style="font-family:'Prompt',sans-serif; width:215px;">
-          <img src="${d.img}" style="width:100%; height:96px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />
+          <img src="${d.img}" onerror="this.src=FALLBACK_PROP_IMG" style="width:100%; height:96px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />
           <strong style="font-size:13px; color:#0f172a; display:block; line-height:1.25;">${d.name}</strong>
           <div style="font-size:11.5px; color:#64748b; margin:3px 0 8px;">โซน${d.zone} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
@@ -3101,7 +3102,7 @@
     const photos = currentDorm.gallery && currentDorm.gallery.length ? currentDorm.gallery : [currentDorm.img, ...extraGallery];
     document.getElementById("m-img").src = photos[0];
     document.getElementById("m-thumbs").innerHTML = photos.map((src, i) => `
-      <img class="thumb-mini ${i === 0 ? 'active' : ''}" src="${src}" onclick="selectPhoto('${src}', this)" />
+      <img class="thumb-mini ${i === 0 ? 'active' : ''}" src="${src}" onerror="this.src=FALLBACK_PROP_IMG" onclick="selectPhoto('${src}', this)" />
     `).join("");
     const pano = document.getElementById("pano-stage");
     pano.style.backgroundImage = `url('${currentDorm.img}')`;
@@ -3759,12 +3760,12 @@
             <rect x="11" y="77" width="12" height="12" fill="#0f172a"/>
             <rect x="38" y="8" width="8" height="8" fill="#0f172a"/><rect x="52" y="12" width="8" height="12" fill="#0f172a"/>
             <rect x="38" y="38" width="24" height="24" rx="4" fill="#a73b24"/>
-            <text x="50" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">DT</text>
+            <text x="50" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">TY</text>
             <rect x="10" y="42" width="14" height="8" fill="#0f172a"/><rect x="72" y="42" width="16" height="8" fill="#0f172a"/>
             <rect x="42" y="74" width="12" height="16" fill="#0f172a"/><rect x="64" y="70" width="22" height="10" fill="#0f172a"/>
             <rect x="76" y="84" width="14" height="10" fill="#0f172a"/>
           </svg>
-          <div style="font-size:12px; color:var(--muted);">บัญชีกลาง: <strong>บจก. ดอร์มทรัสต์ เอสโครว์ (ธปท.)</strong></div>
+          <div style="font-size:12px; color:var(--muted);">บัญชีกลาง: <strong>บจก. ที่อยู่ เอสโครว์ (TeeYoo Escrow — ธปท.)</strong></div>
           <div style="font-size:17px; font-weight:700; color:var(--primary); margin-top:2px;">฿${total.toLocaleString()}.00</div>
         </div>
         <button class="btn btn-emerald" style="width:100%; margin-bottom:6px;" onclick="confirmHoldBooking()">ยืนยันโอนสำเร็จ (จำลองสแกนจ่าย)</button>
@@ -3912,7 +3913,7 @@
         <thead>
           <tr>
             <th style="width:140px;">หัวข้อเปรียบเทียบ</th>
-            ${list.map(d => `<th><img src="${d.img}" style="width:100%; height:88px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" /><strong>${d.name}</strong></th>`).join("")}
+            ${list.map(d => `<th><img src="${d.img}" onerror="this.src=FALLBACK_PROP_IMG" style="width:100%; height:88px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" /><strong>${d.name}</strong></th>`).join("")}
           </tr>
         </thead>
         <tbody>
