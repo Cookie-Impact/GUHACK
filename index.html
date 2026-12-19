@@ -493,6 +493,43 @@
     .hl-risk { background: #ffe4e6; color: #9f1239; font-weight: 600; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #e11d48; }
     .nlp-preview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.7; margin-bottom: 12px; max-height: 150px; overflow-y: auto; }
 
+    /* Sponsored Badge & Dismissible Side Banners */
+    .badge-ad {
+      background: #f59e0b; color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .badge-stack { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; align-items: center; }
+    .side-ad {
+      position: fixed; top: 155px; width: 156px; z-index: 45;
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+      display: none; cursor: pointer; transition: transform 0.18s;
+    }
+    .side-ad:hover { transform: translateY(-2px); }
+    .side-ad-left { left: 12px; }
+    .side-ad-right { right: 12px; }
+    .side-ad img { width: 100%; height: 96px; object-fit: cover; display: block; }
+    .side-ad-body { padding: 9px 10px; }
+    .side-ad-close {
+      position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 11px;
+      cursor: pointer; display: grid; place-items: center; z-index: 2;
+    }
+    @media (max-width: 1380px) {
+      .side-ad { width: 132px; }
+    }
+    @media (max-width: 1020px) {
+      .side-ad-right { display: none !important; }
+      .side-ad-left { top: auto; bottom: 82px; left: 12px; right: 12px; width: auto; display: none; }
+      .side-ad-left.mobile-bar { display: flex; align-items: center; gap: 10px; }
+      .side-ad-left.mobile-bar img { width: 72px; height: 60px; flex-shrink: 0; }
+    }
+    .promo-opt {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .promo-opt.active { border-color: var(--primary); background: var(--primary-soft); }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -757,7 +794,58 @@
       </div>
     </div>
   </section>
+  <!-- VIEW 8: OWNER PROMOTE / ADS MANAGER -->
+  <section id="view-owner-promo" class="view">
+    <h2 style="margin-bottom:6px;">โปรโมทหอพัก (DormTrust Ads)</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">เพิ่มการมองเห็นและยอดจองเร็วขึ้น เลือกรูปแบบและระยะเวลาโปรโมทได้ตามต้องการ</p>
+
+    <div class="grid-2">
+      <div class="surface">
+        <label class="form-lbl">1. เลือกหอพักที่ต้องการโปรโมท</label>
+        <select class="form-ctrl" id="promo-dorm-select"></select>
+
+        <label class="form-lbl">2. เลือกรูปแบบการโปรโมท (เลือกได้มากกว่า 1 แบบ)</label>
+        <div class="promo-opt active" id="opt-top" onclick="togglePromoType('top')">
+          <div>
+            <strong style="font-size:13.5px;">ดันขึ้นตัวเลือกแรก (ป้าย "โฆษณา")</strong>
+            <div style="font-size:11.5px; color:var(--muted);">แสดงเป็นหอแรกสุดก่อน Top Rate และ Verified อื่นๆ</div>
+          </div>
+          <strong style="color:var(--primary); white-space:nowrap;">฿99/วัน</strong>
+        </div>
+        <div class="promo-opt active" id="opt-banner" onclick="togglePromoType('banner')">
+          <div>
+            <strong style="font-size:13.5px;">แบนเนอร์ขอบจอ ซ้าย–ขวา (กดปิดได้)</strong>
+            <div style="font-size:11.5px; color:var(--muted);">แสดงป้ายโฆษณาขอบจอซ้าย-ขวา พร้อมปุ่มคลิกดูห้องทันที</div>
+          </div>
+          <strong style="color:var(--primary); white-space:nowrap;">฿149/วัน</strong>
+        </div>
+
+        <label class="form-lbl">3. เลือกระยะเวลาโปรโมท</label>
+        <select class="form-ctrl" id="promo-duration" onchange="updatePromoPrice()">
+          <option value="1">1 วัน (ทดลองโปรโมท)</option>
+          <option value="7" selected>7 วัน (ประหยัด 25% — ยอดนิยม)</option>
+          <option value="30">30 วัน (ประหยัด 45% — ช่วงเปิดเทอม)</option>
+        </select>
+
+        <div class="audit-card" style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px;">ค่าบริการโปรโมทรวมสุทธิ</span>
+          <strong id="promo-total-price" style="font-size:20px; color:var(--primary);">฿0</strong>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="activatePromo()">ยืนยันเปิดใช้งานโปรโมททันที</button>
+      </div>
+
+      <div class="surface">
+        <h3 style="font-size:16px; margin-bottom:10px;">แคมเปญโฆษณาที่กำลังทำงานอยู่</h3>
+        <div id="active-promos-list"></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- DISMISSIBLE SIDE AD BANNERS (LEFT & RIGHT) -->
+<div id="side-ad-left" class="side-ad side-ad-left"></div>
+<div id="side-ad-right" class="side-ad side-ad-right"></div>
 
 <!-- PROPERTY DETAIL, 360 VIEW & BOOKING MODAL -->
 <div id="detail-modal" class="modal-bg">
@@ -1134,6 +1222,7 @@
     owner: {
       tabs: [
         { id: "owner-dash", label: "แดชบอร์ด" },
+        { id: "owner-promo", label: "โปรโมทหอพัก" },
         { id: "contracts", label: "อนุมัติเปลี่ยนสัญญา" },
         { id: "doccheck", label: "ตรวจสัญญา สคบ." },
         { id: "chat", label: "แชทผู้สนใจ" },
@@ -1182,8 +1271,10 @@
     }
     if (viewId === "bookings") renderBookings();
     if (viewId === "owner-dash") renderOwnerDash();
+    if (viewId === "owner-promo") renderPromoManager();
     if (viewId === "chat") renderChat();
     if (viewId === "contracts") renderContracts();
+    renderSideBanners(viewId);
   }
 
   function filterZone(zone, btn) {
@@ -1208,6 +1299,10 @@
       const mText = d.name.toLowerCase().includes(q) || d.zone.toLowerCase().includes(q) || d.distance.toLowerCase().includes(q);
       const mPrice = p === "all" || (p === "3800" && d.price <= 3800) || (p === "4500" && d.price <= 4500) || (p === "5000" && d.price >= 4500);
       return mZone && mText && mPrice;
+    }).sort((a, b) => {
+      const aTop = isDormPromoted(a.id, "top") ? 1 : 0;
+      const bTop = isDormPromoted(b.id, "top") ? 1 : 0;
+      return bTop - aTop;
     });
 
     if (!list.length) {
@@ -1224,11 +1319,15 @@
       const tiers = d.tiers || [{ price: d.price, deposit: d.deposit, avail: d.avail }];
       const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
       const minPrice = Math.min(...tiers.map(t => t.price));
+      const isAd = isDormPromoted(d.id, "top");
       return `
-      <div class="dorm-card" onclick="openDetail(${d.id})">
+      <div class="dorm-card" style="${isAd ? 'border-color:#f59e0b; box-shadow:0 4px 18px rgba(245,158,11,0.16);' : ''}" onclick="openDetail(${d.id})">
         <div class="photo-wrap">
           <img src="${d.img}" alt="${d.name}" />
-          <span class="badge-tl">✔ Verified</span>
+          <div class="badge-stack">
+            ${isAd ? '<span class="badge-ad">โฆษณา</span>' : ''}
+            <span class="badge-tl" style="position:static;">✔ Verified</span>
+          </div>
           <span class="avail-tag">${totalAvail > 0 ? `${tiers.length} ประเภทห้อง • ว่าง ${totalAvail} ห้อง` : 'เต็มแล้ว'}</span>
         </div>
         <div class="card-body">
@@ -2110,7 +2209,130 @@
     kycState.type = selectedKycType;
     kycState.ref = "KYC-" + Math.floor(1000 + Math.random() * 9000);
     localStorage.setItem("dormtrust_kyc_v1", JSON.stringify(kycState));
-    updateKycNavBtn();
+    // --- PROMOTE / ADS MANAGER (Sponsored Top + Dismissible Left/Right Side Banners) ---
+  const PROMO_KEY = "dormtrust_promos_v1";
+  let promos = JSON.parse(localStorage.getItem(PROMO_KEY) || "null") || [
+    { id: 1, dormId: 7, top: true, banner: true, days: 7, cost: 1280 }
+  ];
+  let promoSel = { top: true, banner: true };
+  let sideBannerClosed = { left: false, right: false };
+
+  function savePromos() { try { localStorage.setItem(PROMO_KEY, JSON.stringify(promos)); } catch (e) {} }
+  function isDormPromoted(dormId, type) { return promos.some(p => p.dormId === dormId && p[type]); }
+
+  function togglePromoType(type) {
+    promoSel[type] = !promoSel[type];
+    document.getElementById("opt-top").classList.toggle("active", promoSel.top);
+    document.getElementById("opt-banner").classList.toggle("active", promoSel.banner);
+    updatePromoPrice();
+  }
+
+  function calcPromoCost(top, banner, days) {
+    const mult = days === 1 ? 1 : days === 7 ? 5.2 : 16.5;
+    let total = 0;
+    if (top) total += Math.round(99 * mult);
+    if (banner) total += Math.round(149 * mult);
+    return total;
+  }
+
+  function updatePromoPrice() {
+    const days = Number(document.getElementById("promo-duration")?.value || 7);
+    const total = calcPromoCost(promoSel.top, promoSel.banner, days);
+    const el = document.getElementById("promo-total-price");
+    if (el) el.textContent = `฿${total.toLocaleString()}`;
+  }
+
+  function activatePromo() {
+    if (!promoSel.top && !promoSel.banner) return showToast("กรุณาเลือกรูปแบบการโปรโมทอย่างน้อย 1 แบบ");
+    const dormId = Number(document.getElementById("promo-dorm-select").value);
+    const days = Number(document.getElementById("promo-duration").value);
+    const cost = calcPromoCost(promoSel.top, promoSel.banner, days);
+    promos = promos.filter(p => p.dormId !== dormId);
+    promos.unshift({ id: Date.now(), dormId, top: promoSel.top, banner: promoSel.banner, days, cost });
+    sideBannerClosed = { left: false, right: false };
+    savePromos();
+    renderPromoManager();
+    showToast(`เปิดใช้งานโปรโมทเรียบร้อย (฿${cost.toLocaleString()} / ${days} วัน) สลับไปหน้าค้นหาหอพักเพื่อดูผลได้เลย`);
+  }
+
+  function removePromo(id) {
+    promos = promos.filter(p => p.id !== id);
+    savePromos();
+    renderPromoManager();
+    showToast("ปิดแคมเปญโปรโมทแล้ว");
+  }
+
+  function renderPromoManager() {
+    const sel = document.getElementById("promo-dorm-select");
+    if (sel) sel.innerHTML = dorms.map(d => `<option value="${d.id}">${d.name} (โซน${d.zone})</option>`).join("");
+    updatePromoPrice();
+
+    const listEl = document.getElementById("active-promos-list");
+    if (!promos.length) {
+      listEl.innerHTML = `<p style="font-size:13px; color:var(--muted);">ยังไม่มีแคมเปญโปรโมทที่เปิดใช้งาน</p>`;
+      return;
+    }
+    listEl.innerHTML = promos.map(p => {
+      const d = dorms.find(x => x.id === p.dormId);
+      if (!d) return "";
+      const tags = [p.top ? "อันดับแรก (ป้ายโฆษณา)" : "", p.banner ? "แบนเนอร์ ซ้าย–ขวา" : ""].filter(Boolean).join(" + ");
+      return `
+        <div class="audit-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong style="font-size:13.5px;">${d.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${tags} • ระยะเวลา ${p.days} วัน (฿${p.cost.toLocaleString()})</div>
+          </div>
+          <button class="btn btn-rose" style="padding:5px 10px; min-height:32px; font-size:11.5px;" onclick="removePromo(${p.id})">ปิดโฆษณา</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function closeSideAd(e, side) {
+    e.stopPropagation();
+    sideBannerClosed[side] = true;
+    renderSideBanners("browse");
+  }
+
+  function renderSideBanners(viewId) {
+    const leftEl = document.getElementById("side-ad-left");
+    const rightEl = document.getElementById("side-ad-right");
+    const bannerPromo = promos.find(p => p.banner);
+    const shouldShow = viewId === "browse" && currentRole !== "owner" && bannerPromo;
+    if (!shouldShow) {
+      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
+      rightEl.style.display = "none";
+      return;
+    }
+    const d = dorms.find(x => x.id === bannerPromo.dormId);
+    if (!d) return;
+    const html = (side) => `
+      <button class="side-ad-close" onclick="closeSideAd(event, '${side}')" title="ปิดโฆษณา">✕</button>
+      <img src="${d.img}" alt="${d.name}" />
+      <div class="side-ad-body">
+        <span class="badge-ad" style="font-size:9.5px; padding:2px 7px;">โฆษณา</span>
+        <div style="font-size:12px; font-weight:700; margin-top:4px; line-height:1.25;">${d.name}</div>
+        <div style="font-size:11px; color:var(--primary); font-weight:600; margin-top:2px;">เริ่ม ฿${d.price.toLocaleString()}/ด.</div>
+      </div>
+    `;
+    if (!sideBannerClosed.left) {
+      leftEl.innerHTML = html("left");
+      leftEl.onclick = () => openDetail(d.id);
+      leftEl.style.display = "block";
+      leftEl.classList.add("mobile-bar");
+    } else {
+      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
+    }
+    if (!sideBannerClosed.right) {
+      rightEl.innerHTML = html("right");
+      rightEl.onclick = () => openDetail(d.id);
+      rightEl.style.display = "block";
+    } else {
+      rightEl.style.display = "none";
+    }
+  }
+
+  updateKycNavBtn();
     renderKycStep("done");
     showToast(`✔ ยืนยันตัวตน e-KYC สำเร็จ (${kycState.ref})`);
   }
@@ -2273,6 +2495,129 @@
           : "สัญญาฉบับนี้มีเงื่อนไขเป็นธรรมและสอดคล้องกับประกาศ สคบ. สามารถลงนามได้อย่างมั่นใจ"}
       </div>
     `;
+  }
+
+  // --- PROMOTE / ADS MANAGER (Sponsored Top + Dismissible Left/Right Side Banners) ---
+  const PROMO_KEY = "dormtrust_promos_v1";
+  let promos = JSON.parse(localStorage.getItem(PROMO_KEY) || "null") || [
+    { id: 1, dormId: 7, top: true, banner: true, days: 7, cost: 1280 }
+  ];
+  let promoSel = { top: true, banner: true };
+  let sideBannerClosed = { left: false, right: false };
+
+  function savePromos() { try { localStorage.setItem(PROMO_KEY, JSON.stringify(promos)); } catch (e) {} }
+  function isDormPromoted(dormId, type) { return promos.some(p => p.dormId === dormId && p[type]); }
+
+  function togglePromoType(type) {
+    promoSel[type] = !promoSel[type];
+    document.getElementById("opt-top").classList.toggle("active", promoSel.top);
+    document.getElementById("opt-banner").classList.toggle("active", promoSel.banner);
+    updatePromoPrice();
+  }
+
+  function calcPromoCost(top, banner, days) {
+    const mult = days === 1 ? 1 : days === 7 ? 5.2 : 16.5;
+    let total = 0;
+    if (top) total += Math.round(99 * mult);
+    if (banner) total += Math.round(149 * mult);
+    return total;
+  }
+
+  function updatePromoPrice() {
+    const days = Number(document.getElementById("promo-duration")?.value || 7);
+    const total = calcPromoCost(promoSel.top, promoSel.banner, days);
+    const el = document.getElementById("promo-total-price");
+    if (el) el.textContent = `฿${total.toLocaleString()}`;
+  }
+
+  function activatePromo() {
+    if (!promoSel.top && !promoSel.banner) return showToast("กรุณาเลือกรูปแบบการโปรโมทอย่างน้อย 1 แบบ");
+    const dormId = Number(document.getElementById("promo-dorm-select").value);
+    const days = Number(document.getElementById("promo-duration").value);
+    const cost = calcPromoCost(promoSel.top, promoSel.banner, days);
+    promos = promos.filter(p => p.dormId !== dormId);
+    promos.unshift({ id: Date.now(), dormId, top: promoSel.top, banner: promoSel.banner, days, cost });
+    sideBannerClosed = { left: false, right: false };
+    savePromos();
+    renderPromoManager();
+    showToast(`เปิดใช้งานโปรโมทเรียบร้อย (฿${cost.toLocaleString()} / ${days} วัน) สลับไปหน้าค้นหาหอพักเพื่อดูผลได้เลย`);
+  }
+
+  function removePromo(id) {
+    promos = promos.filter(p => p.id !== id);
+    savePromos();
+    renderPromoManager();
+    showToast("ปิดแคมเปญโปรโมทแล้ว");
+  }
+
+  function renderPromoManager() {
+    const sel = document.getElementById("promo-dorm-select");
+    if (sel) sel.innerHTML = dorms.map(d => `<option value="${d.id}">${d.name} (โซน${d.zone})</option>`).join("");
+    updatePromoPrice();
+
+    const listEl = document.getElementById("active-promos-list");
+    if (!promos.length) {
+      listEl.innerHTML = `<p style="font-size:13px; color:var(--muted);">ยังไม่มีแคมเปญโปรโมทที่เปิดใช้งาน</p>`;
+      return;
+    }
+    listEl.innerHTML = promos.map(p => {
+      const d = dorms.find(x => x.id === p.dormId);
+      if (!d) return "";
+      const tags = [p.top ? "อันดับแรก (ป้ายโฆษณา)" : "", p.banner ? "แบนเนอร์ ซ้าย–ขวา" : ""].filter(Boolean).join(" + ");
+      return `
+        <div class="audit-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong style="font-size:13.5px;">${d.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${tags} • ระยะเวลา ${p.days} วัน (฿${p.cost.toLocaleString()})</div>
+          </div>
+          <button class="btn btn-rose" style="padding:5px 10px; min-height:32px; font-size:11.5px;" onclick="removePromo(${p.id})">ปิดโฆษณา</button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function closeSideAd(e, side) {
+    e.stopPropagation();
+    sideBannerClosed[side] = true;
+    renderSideBanners("browse");
+  }
+
+  function renderSideBanners(viewId) {
+    const leftEl = document.getElementById("side-ad-left");
+    const rightEl = document.getElementById("side-ad-right");
+    const bannerPromo = promos.find(p => p.banner);
+    const shouldShow = viewId === "browse" && currentRole !== "owner" && bannerPromo;
+    if (!shouldShow) {
+      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
+      rightEl.style.display = "none";
+      return;
+    }
+    const d = dorms.find(x => x.id === bannerPromo.dormId);
+    if (!d) return;
+    const html = (side) => `
+      <button class="side-ad-close" onclick="closeSideAd(event, '${side}')" title="ปิดโฆษณา">✕</button>
+      <img src="${d.img}" alt="${d.name}" />
+      <div class="side-ad-body">
+        <span class="badge-ad" style="font-size:9.5px; padding:2px 7px;">โฆษณา</span>
+        <div style="font-size:12px; font-weight:700; margin-top:4px; line-height:1.25;">${d.name}</div>
+        <div style="font-size:11px; color:var(--primary); font-weight:600; margin-top:2px;">เริ่ม ฿${d.price.toLocaleString()}/ด.</div>
+      </div>
+    `;
+    if (!sideBannerClosed.left) {
+      leftEl.innerHTML = html("left");
+      leftEl.onclick = () => openDetail(d.id);
+      leftEl.style.display = "block";
+      leftEl.classList.add("mobile-bar");
+    } else {
+      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
+    }
+    if (!sideBannerClosed.right) {
+      rightEl.innerHTML = html("right");
+      rightEl.onclick = () => openDetail(d.id);
+      rightEl.style.display = "block";
+    } else {
+      rightEl.style.display = "none";
+    }
   }
 
   updateKycNavBtn();
