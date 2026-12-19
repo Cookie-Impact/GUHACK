@@ -1493,9 +1493,8 @@
   <div class="role-bar-inner">
     <span><strong>โหมดการใช้งาน:</strong></span>
     <div class="role-pills">
-      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">ผู้เช่า (นศ. / คนทำงาน)</button>
-      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / องค์กร</button>
-      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของทรัพย์ / นายหน้า (KYB)</button>
+      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">ผู้เช่า</button>
+      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">ผู้ปล่อยเช่า (KYB)</button>
       <button class="role-btn" onclick="resetDemoData()" title="คืนค่าข้อมูลเริ่มต้น" style="border-color:rgba(248,113,113,0.35); color:#fca5a5;">รีเซ็ตข้อมูล</button>
     </div>
   </div>
@@ -2747,15 +2746,6 @@
         { id: "bookings", label: "การจองของฉัน" }
       ], defaultView: "browse"
     },
-    guest: {
-      tabs: [
-        { id: "browse", label: "ค้นหาทรัพย์เช่า" },
-        { id: "contracts", label: "โอนสิทธิ์สัญญา" },
-        { id: "doccheck", label: "ตรวจสัญญา AI" },
-        { id: "chat", label: "แชทสอบถาม" },
-        { id: "bookings", label: "รายการที่จองไว้" }
-      ], defaultView: "browse"
-    },
     owner: {
       tabs: [
         { id: "owner-dash", label: "แดชบอร์ด" },
@@ -2789,9 +2779,10 @@
   };
 
   function switchRole(role) {
+    if (!roleConfig[role]) role = "student";
     currentRole = role;
     document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
-    document.getElementById("role-btn-" + role).classList.add("active");
+    document.getElementById("role-btn-" + role)?.classList.add("active");
     const cfg = roleConfig[role];
 
     document.getElementById("sub-tabs").innerHTML = cfg.tabs.map((t, i) => `
@@ -4621,7 +4612,7 @@
         <div class="role-pick-grid">
           <div class="role-pick-card ${signupRole === 'student' ? 'active' : ''}" onclick="signupRole='student'; renderAuthModal();">
             <strong style="font-size:13.5px; display:block;">ผู้เช่า</strong>
-            <div style="font-size:11px; color:var(--muted); margin-top:2px;">นศ. / คนทำงาน / ผู้ปกครอง ค้นหาและจองฟรี 0 บ.</div>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">ค้นหาที่พัก ดู 360° และจองฟรี 0 บ.</div>
           </div>
           <div class="role-pick-card ${signupRole === 'owner' ? 'active' : ''}" onclick="signupRole='owner'; renderAuthModal();">
             <strong style="font-size:13.5px; display:block;">ผู้ปล่อยเช่า</strong>
@@ -4720,7 +4711,7 @@
       body.innerHTML = `
         <label class="form-lbl">1. เลือกประเภทการยืนยันตัวตน</label>
         <div class="kyc-option ${selectedKycType === 'thaid' ? 'active' : ''}" onclick="selectedKycType='thaid'; renderKycStep(1);">
-          <strong style="font-size:13.5px;">บุคคลทั่วไป / ผู้ปกครอง / นักศึกษาทุกสถาบัน (ThaiD)</strong>
+          <strong style="font-size:13.5px;">ผู้เช่า / บุคคลทั่วไป (ThaiD)</strong>
           <div style="font-size:11.5px; color:var(--muted);">ยืนยันด้วยบัตรประชาชน + สแกนใบหน้า (Liveness Check)</div>
         </div>
         <div class="kyc-option ${selectedKycType === 'univ' ? 'active' : ''}" onclick="selectedKycType='univ'; renderKycStep(1);">
@@ -4753,10 +4744,10 @@
       `;
     } else if (step === "done") {
       const typeLabel = {
-        thaid: "บุคคลทั่วไป / ผู้ปกครอง (ThaiD)",
+        thaid: "ผู้เช่า / บุคคลทั่วไป (ThaiD)",
         univ: "นักศึกษาทุกสถาบัน (University KYC)",
         tenant: "ผู้เข้าอยู่ปัจจุบัน (Tenant KYC)",
-        owner_kyb: "เจ้าของหอพัก (KYB)"
+        owner_kyb: "ผู้ปล่อยเช่า / เจ้าของทรัพย์ (KYB)"
       }[kycState.type] || "e-KYC Verified";
       body.innerHTML = `
         <div style="background:var(--emerald-bg); border:1px solid #a7f3d0; color:var(--emerald); padding:16px; border-radius:14px; margin-bottom:14px;">
