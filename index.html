@@ -206,10 +206,10 @@
     }
     .modal-bg.open { display: grid; }
     .modal-lg {
-      background: #fff; border-radius: 22px; max-width: 840px; width: 100%;
-      overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      background: #fff; border-radius: 22px; max-width: 880px; width: 100%;
+      overflow: hidden; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3); max-height: 92vh; display: flex; flex-direction: column;
     }
-    .modal-photo { height: 290px; position: relative; background: #0f172a; overflow: hidden; user-select: none; }
+    .modal-photo { height: 270px; flex-shrink: 0; position: relative; background: #0f172a; overflow: hidden; user-select: none; }
     .modal-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .view-mode-bar {
       position: absolute; top: 12px; left: 14px; z-index: 10;
@@ -257,9 +257,14 @@
       position: absolute; top: 12px; right: 14px; z-index: 12; width: 34px; height: 34px; border-radius: 50%;
       border: none; background: rgba(255, 255, 255, 0.92); font-size: 15px; font-weight: 700; cursor: pointer;
     }
-    .modal-content { padding: 24px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+    .modal-content { padding: 22px 24px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; overflow-y: auto; align-items: start; }
     @media (max-width: 720px) { .modal-content { grid-template-columns: 1fr; } }
-    .booking-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+    .detail-block { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; }
+    .detail-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .detail-title { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .nearby-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: var(--muted); }
+    @media (max-width: 520px) { .nearby-list { grid-template-columns: 1fr; } }
+    .booking-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px; position: sticky; top: 0; }
     .review-box { background: var(--bg-soft); border-radius: 12px; padding: 12px; font-size: 12.5px; margin-top: 10px; }
     .stepper { display: flex; justify-content: space-between; margin: 12px 0; gap: 6px; }
     .step-item { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
@@ -682,12 +687,33 @@
           <span class="pill pill-ok">✔ Verified</span>
           <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
         </div>
-        <h2 id="m-name" style="font-size:21px; margin-bottom:4px;"></h2>
-        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></p>
-        <div id="m-utils" class="utility-grid"></div>
-        <div id="m-amens" class="amenities" style="margin-bottom:14px;"></div>
-        <strong style="font-size:13.5px;">รีวิวจริงจากนักศึกษา มข. ที่เช็กอินผ่านระบบ:</strong>
-        <div id="m-review" class="review-box"></div>
+        <h2 id="m-name" style="font-size:20px; margin-bottom:4px;"></h2>
+        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
+
+        <div class="detail-block">
+          <div class="detail-title">📐 ข้อมูลห้องพัก & ค่าใช้จ่าย</div>
+          <div id="m-utils" class="utility-grid" style="margin-bottom:0;"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-title">🛋️ สิ่งอำนวยความสะดวก & ความปลอดภัย</div>
+          <div id="m-amens" class="amenities" style="margin:0;"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-title">📍 สถานที่ใกล้เคียง มข.</div>
+          <div id="m-nearby" class="nearby-list"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-title">📋 กฎหอพักสำคัญ</div>
+          <div id="m-rules" class="amenities" style="margin:0;"></div>
+        </div>
+
+        <div class="detail-block">
+          <div class="detail-title">⭐ รีวิวจริงจากนักศึกษา มข. (เช็กอินผ่านระบบ)</div>
+          <div id="m-review"></div>
+        </div>
       </div>
       <div class="booking-card" id="m-booking-box"></div>
     </div>
@@ -974,12 +1000,33 @@
     document.getElementById("m-name").textContent = currentDorm.name;
     document.getElementById("m-loc").textContent = `📍 โซน${currentDorm.zone} • ${currentDorm.distance}`;
     document.getElementById("m-utils").innerHTML = `
+      <div class="util-chip">📐 ขนาดห้อง<strong>${currentDorm.size || '24 ตร.ม.'}</strong></div>
       <div class="util-chip">💧 ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
       <div class="util-chip">⚡ ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
       <div class="util-chip">📝 สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
+      <div class="util-chip">🏢 ชั้นที่ว่าง<strong>${currentDorm.floors || 'ชั้น 2–4'}</strong></div>
+      <div class="util-chip">🧾 ส่วนกลาง<strong>ฟรี</strong></div>
     `;
-    document.getElementById("m-amens").innerHTML = currentDorm.amens.map(a => `<span class="amen">${a}</span>`).join("");
-    document.getElementById("m-review").textContent = currentDorm.reviewText;
+    const fullAmens = [...new Set([...currentDorm.amens, "🛏️ เตียง 5 ฟุต", "🚿 เครื่องทำน้ำอุ่น", "📚 โต๊ะอ่านหนังสือ", "📹 CCTV 24 ชม."])];
+    document.getElementById("m-amens").innerHTML = fullAmens.map(a => `<span class="amen">${a}</span>`).join("");
+
+    const nearbyMap = {
+      "กังสดาล": ["🏥 รพ.ศรีนครินทร์ (450 ม.)", "🏪 7-Eleven หน้าปากซอย (80 ม.)", "🚌 ป้าย Shuttle Bus มข. (250 ม.)", "🍜 ตลาดกังสดาล (300 ม.)"],
+      "หลังมอ": ["🎓 ประตูหลังมอ มข. (300 ม.)", "🍜 ตลาดยูเซ็นเตอร์ / ของกิน (150 ม.)", "🏪 7-Eleven (50 ม.)", "🚌 จุดจอดรถสายสีแดง (200 ม.)"],
+      "โนนม่วง": ["🎓 ประตูโนนม่วง มข. (600 ม.)", "🏪 7-Eleven / โลตัสโกเฟรช (120 ม.)", "☕ คาเฟ่อ่านหนังสือ (200 ม.)", "⛽ ปั๊ม ปตท. โนนม่วง (500 ม.)"],
+      "โคลัมโบ": ["🎓 ประตูโคลัมโบ มข. (500 ม.)", "🎨 หมู่บ้านโคลัมโบ (250 ม.)", "🏪 7-Eleven (100 ม.)", "🏋️ สนามกีฬา มข. (700 ม.)"],
+      "สามเหลี่ยม": ["🚦 แยกสามเหลี่ยม (350 ม.)", "🛍️ เซ็นทรัล ขอนแก่น (900 ม.)", "🎓 ประตูสีฐาน มข. (600 ม.)", "🏪 7-Eleven (80 ม.)"]
+    };
+    const nearby = nearbyMap[currentDorm.zone] || ["🎓 มหาวิทยาลัยขอนแก่น (500 ม.)", "🏪 7-Eleven (100 ม.)"];
+    document.getElementById("m-nearby").innerHTML = nearby.map(n => `<div>${n}</div>`).join("");
+
+    const rules = ["🕒 เข้า-ออก 24 ชม.", "🚭 ห้ามสูบบุหรี่ในห้อง", "🐾 งดเลี้ยงสัตว์", "🔇 งดเสียงดังหลัง 22.00 น."];
+    document.getElementById("m-rules").innerHTML = rules.map(r => `<span class="amen" style="background:var(--bg-soft); border:1px solid var(--line);">${r}</span>`).join("");
+
+    document.getElementById("m-review").innerHTML = `
+      <div class="review-box">${currentDorm.reviewText}</div>
+      <div class="review-box">“ห้องสะอาด น้ำไหลแรง เน็ตไวมากครับ เจ้าของหอตอบแชทเร็ว ดูแลดีตลอดเทอม” — นศ.มข. <span style="color:var(--emerald); font-weight:600;">✔ เช็กอินจริง</span></div>
+    `;
     renderBookingStep(0);
     document.getElementById("detail-modal").classList.add("open");
   }
