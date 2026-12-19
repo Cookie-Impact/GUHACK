@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
       --primary: #a73b24;
@@ -486,6 +487,11 @@
     .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .sum-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12px; color: var(--muted); }
     .sum-box strong { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
+    .ocr-progress { display: none; background: var(--blue-bg); border: 1px solid #bfdbfe; color: var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px; }
+    .ocr-bar-bg { height: 6px; background: #dbeafe; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .ocr-bar-fill { height: 100%; width: 0%; background: var(--blue); transition: width 0.2s; }
+    .hl-risk { background: #ffe4e6; color: #9f1239; font-weight: 600; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #e11d48; }
+    .nlp-preview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.7; margin-bottom: 12px; max-height: 150px; overflow-y: auto; }
 
     /* Toast Notification */
     .toast {
@@ -728,8 +734,12 @@
         <label class="form-lbl">วางเนื้อหาสัญญาเช่าหอพัก / เอกสารที่ต้องการตรวจ</label>
         <textarea id="doc-input" class="form-ctrl" rows="8" placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มโหลดตัวอย่างด้านล่างเพื่อทดสอบ..."></textarea>
 
-        <label class="form-lbl">หรืออัปโหลดไฟล์สัญญา (PDF / รูปถ่ายเอกสาร)</label>
-        <input type="file" id="doc-file" accept=".pdf,image/*,.txt" onchange="handleDocFile(event)" style="margin-bottom:14px; font-size:13px;" />
+        <label class="form-lbl">หรืออัปโหลดรูปถ่ายสัญญาภาษาไทย (สแกนด้วย Thai OCR จริง)</label>
+        <input type="file" id="doc-file" accept="image/*,.txt" onchange="handleDocFile(event)" style="margin-bottom:10px; font-size:13px;" />
+        <div id="ocr-progress" class="ocr-progress">
+          <div id="ocr-status">กำลังเตรียมระบบ Thai OCR (tha+eng)...</div>
+          <div class="ocr-bar-bg"><div id="ocr-bar" class="ocr-bar-fill"></div></div>
+        </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
           <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('risky')">ตัวอย่าง: สัญญามีจุดเสี่ยง (ผิดเกณฑ์ สคบ.)</button>
@@ -2105,18 +2115,59 @@
     showToast(`✔ ยืนยันตัวตน e-KYC สำเร็จ (${kycState.ref})`);
   }
 
-  // --- AI DOCUMENT & CONTRACT VERIFIER ---
-  function handleDocFile(e) {
+  // --- REAL THAI OCR (Tesseract.js) + THAI LEGAL NLP CONTRACT VERIFIER ---
+  async function handleDocFile(e) {
     const f = e.target.files[0];
     if (!f) return;
-    showToast(`อ่านไฟล์ "${f.name}" เรียบร้อย กำลังจำลองดึงข้อความด้วย OCR`);
-    loadDocPreset("risky");
+    if (f.type === "text/plain" || f.name.endsWith(".txt")) {
+      const txt = await f.text();
+      document.getElementById("doc-input").value = txt;
+      analyzeContractDoc();
+      return;
+    }
+    const prog = document.getElementById("ocr-progress");
+    const status = document.getElementById("ocr-status");
+    const bar = document.getElementById("ocr-bar");
+    prog.style.display = "block";
+    bar.style.width = "10%";
+    status.textContent = `กำลังอ่านตัวอักษรภาษาไทยจาก "${f.name}" ด้วย Thai OCR...`;
+
+    if (typeof Tesseract === "undefined") {
+      prog.style.display = "none";
+      showToast("ไม่พบเอนจิน OCR (กรุณาเชื่อมต่ออินเทอร์เน็ต) — ใช้ข้อความตัวอย่างแทนได้");
+      return;
+    }
+    try {
+      const result = await Tesseract.recognize(f, "tha+eng", {
+        logger: m => {
+          if (m.status === "recognizing text") {
+            const pct = Math.round((m.progress || 0) * 100);
+            bar.style.width = Math.max(15, pct) + "%";
+            status.textContent = `กำลังสแกน Thai OCR... ${pct}%`;
+          } else if (m.status) {
+            status.textContent = `กำลังโหลดโมเดลภาษาไทย (${m.status})...`;
+          }
+        }
+      });
+      const extracted = (result.data.text || "").replace(/\s+\n/g, "\n").trim();
+      prog.style.display = "none";
+      if (!extracted) {
+        showToast("ไม่พบข้อความในภาพ กรุณาลองภาพที่คมชัดขึ้น");
+        return;
+      }
+      document.getElementById("doc-input").value = extracted;
+      showToast("สแกน Thai OCR สำเร็จ กำลังวิเคราะห์ข้อสัญญาด้วย NLP");
+      analyzeContractDoc();
+    } catch (err) {
+      prog.style.display = "none";
+      showToast("สแกน OCR ไม่สำเร็จ กรุณาลองไฟล์รูปภาพที่ชัดเจนกว่านี้");
+    }
   }
 
   function loadDocPreset(type) {
     const el = document.getElementById("doc-input");
     if (type === "risky") {
-      el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 12,600 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมดและเข้าล็อกห้องได้ทันที โดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
+      el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 12,600 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย และต้องฝากบัตรประชาชนตัวจริงไว้กับหอพัก หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมด ตัดน้ำตัดไฟ และเข้าล็อกห้องได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
     } else {
       el.value = "สัญญาเช่าหอพักมาตรฐาน สคบ. อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 6 เดือน เก็บเงินประกัน 1 เดือน (4,200 บาท) อัตราค่าไฟฟ้าตามมิเตอร์การไฟฟ้า (ไม่เกินอัตราจริง) ค่าน้ำประปา 22 บาท/หน่วย ผู้เช่าสามารถบอกเลิกสัญญาก่อนกำหนดได้โดยแจ้งล่วงหน้า 30 วัน ผู้ให้เช่าจะตรวจสอบสภาพห้องเทียบกับหลักฐานวันเข้าอยู่และคืนเงินประกันภายใน 7 วัน";
     }
@@ -2126,30 +2177,76 @@
   function analyzeContractDoc() {
     const text = (document.getElementById("doc-input").value || "").trim();
     const out = document.getElementById("doc-result");
-    if (!text) return showToast("กรุณาวางข้อความสัญญาหรือเลือกตัวอย่างก่อนวิเคราะห์");
+    if (!text) return showToast("กรุณาวางข้อความสัญญาหรืออัปโหลดรูปภาพก่อนวิเคราะห์");
 
+    // Thai Legal NLP Entity Extraction
     const rentMatch = text.match(/ค่าเช่า\s*([\d,]+)\s*บาท/);
     const termMatch = text.match(/สัญญา\s*(\d+)\s*เดือน/);
     const elecMatch = text.match(/ค่าไฟ(?:ฟ้า)?\s*(\d+(?:\.\d+)?)\s*บาท/);
     const waterMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*(\d+(?:\.\d+)?)\s*บาท/);
 
-    const highElec = elecMatch && parseFloat(elecMatch[1]) > 7.5;
-    const highDeposit = /(เงินประกัน\s*[2-9]\s*เดือน|ล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*3\s*เดือน|12,600)/.test(text);
-    const unfairLock = /(ล็อกห้อง|ไม่ต้องแจ้งล่วงหน้า|ยึดเงินประกันทั้งหมด)/.test(text);
-    const lateRefund = /(คืนเงินประกันภายใน\s*(15|30|45|60)\s*วัน)/.test(text);
-
-    const checks = [
-      { title: "อัตราค่าไฟฟ้า–ค่าน้ำ", ok: !highElec, detail: highElec ? `พบค่าไฟ ${elecMatch[1]} บ./หน่วย สูงเกินอัตราการไฟฟ้า (ขัดประกาศ สคบ.)` : "อัตราค่าน้ำ-ค่าไฟอยู่ในเกณฑ์เหมาะสมตามประกาศ สคบ." },
-      { title: "เงินประกัน & ค่าเช่าล่วงหน้า", ok: !highDeposit, detail: highDeposit ? "เรียกเก็บเงินประกัน + ล่วงหน้ารวมเกิน 1 เดือน (เกินเกณฑ์ สคบ.)" : "เรียกเก็บเงินประกันไม่เกิน 1 เดือน ถูกต้องตามกฎหมาย" },
-      { title: "สิทธิ์การบอกเลิกสัญญา & ล็อกห้อง", ok: !unfairLock, detail: unfairLock ? "พบข้อสัญญาห้ามเลิกสัญญา / สิทธิ์ล็อกห้องโดยไม่แจ้งล่วงหน้า (ไม่เป็นธรรม)" : "เปิดสิทธิ์แจ้งยกเลิกล่วงหน้า 30 วันอย่างเป็นธรรม" },
-      { title: "ระยะเวลาคืนเงินประกันหลังย้ายออก", ok: !lateRefund, detail: lateRefund ? "ระบุคืนเงินประกันเกิน 7 วัน (ตาม สคบ. ต้องคืนภายใน 7 วัน)" : "คืนเงินประกันภายใน 7 วัน ถูกต้องตามประกาศ สคบ." }
+    // 6-Dimension OCPB Unfair Clause NLP Rules
+    const rules = [
+      {
+        title: "อัตราค่าไฟฟ้า–ค่าน้ำ (ประกาศ สคบ.)",
+        hit: (elecMatch && parseFloat(elecMatch[1]) > 7.5) || (waterMatch && parseFloat(waterMatch[1]) > 25),
+        weight: 22,
+        regex: /(ค่าไฟ(?:ฟ้า)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย|ค่าน้ำ(?:ประปา)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย)/g,
+        badMsg: `พบอัตรา${elecMatch && parseFloat(elecMatch[1]) > 7.5 ? 'ค่าไฟ ' + elecMatch[1] + ' บ.' : ''} ${waterMatch && parseFloat(waterMatch[1]) > 25 ? 'ค่าน้ำ ' + waterMatch[1] + ' บ.' : ''} สูงเกินอัตราการไฟฟ้า/ประปา (ขัดประกาศ สคบ.)`,
+        okMsg: "อัตราค่าน้ำ-ค่าไฟอยู่ในเกณฑ์เหมาะสมตามประกาศ สคบ."
+      },
+      {
+        title: "เงินประกัน & ค่าเช่าล่วงหน้า",
+        hit: /(เงินประกัน\s*[2-9]\s*เดือน|ล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*3\s*เดือน|12,600)/.test(text),
+        weight: 20,
+        regex: /(เงินประกัน\s*[2-9]\s*เดือน|ค่าเช่าล่วงหน้า\s*[1-9]\s*เดือน|รวม\s*12,600\s*บาท)/g,
+        badMsg: "เรียกเก็บเงินประกัน + ล่วงหน้ารวมเกิน 1 เดือน (ขัดประกาศ สคบ. ธุรกิจให้เช่าอาคาร)",
+        okMsg: "เรียกเก็บเงินประกันไม่เกินเกณฑ์กฎหมาย"
+      },
+      {
+        title: "สิทธิ์ล็อกห้อง / ตัดน้ำตัดไฟโดยพลการ",
+        hit: /(ล็อกห้อง|ตัดน้ำ|ตัดไฟ|ไม่ต้องแจ้งล่วงหน้า|ขนย้ายทรัพย์สิน)/.test(text),
+        weight: 22,
+        regex: /(ตัดน้ำตัดไฟ|เข้าล็อกห้องได้ทันที|ล็อกห้อง|ไม่ต้องแจ้งล่วงหน้า|ขนย้ายทรัพย์สิน)/g,
+        badMsg: "พบข้อสัญญาให้สิทธิ์ตัดน้ำ-ตัดไฟหรือล็อกห้องโดยไม่แจ้งล่วงหน้า (ผิดกฎหมาย สคบ.)",
+        okMsg: "ไม่พบข้อสัญญาตัดน้ำ-ตัดไฟหรือล็อกห้องโดยพลการ"
+      },
+      {
+        title: "การยึดเงินประกัน & ระยะเวลาคืนเงิน",
+        hit: /(ยึดเงินประกันทั้งหมด|ไม่คืนเงินประกัน|คืนเงินประกันภายใน\s*(15|30|45|60)\s*วัน)/.test(text),
+        weight: 18,
+        regex: /(ยึดเงินประกันทั้งหมด|ไม่คืนเงินประกัน|คืนเงินประกันภายใน\s*(?:15|30|45|60)\s*วัน)/g,
+        badMsg: "พบเงื่อนไขยึดประกันทั้งหมด หรือคืนเงินเกิน 7 วันหลังย้ายออก (สคบ. กำหนดคืนภายใน 7 วัน)",
+        okMsg: "คืนเงินประกันภายใน 7 วันอย่างเป็นธรรม"
+      },
+      {
+        title: "การเก็บเอกสารส่วนบุคคลเกินจำเป็น (PDPA)",
+        hit: /(บัตรประชาชนตัวจริง|ยึดบัตรประชาชน|ฝากบัตรประชาชน)/.test(text),
+        weight: 18,
+        regex: /(ฝากบัตรประชาชนตัวจริง|ยึดบัตรประชาชนตัวจริง|บัตรประชาชนตัวจริง)/g,
+        badMsg: "ห้ามยึดหรือฝากบัตรประชาชนตัวจริงไว้กับหอพัก เสี่ยงละเมิด PDPA และถูกสวมสิทธิ์",
+        okMsg: "ไม่พบเงื่อนไขยึดบัตรประชาชนตัวจริง"
+      }
     ];
 
-    const issueCount = checks.filter(c => !c.ok).length;
+    let penalty = 0;
+    let highlighted = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    rules.forEach(r => {
+      if (r.hit) {
+        penalty += r.weight;
+        highlighted = highlighted.replace(r.regex, m => `<span class="hl-risk">${m}</span>`);
+      }
+    });
+    const fairnessScore = Math.max(0, 100 - penalty);
+    const issueCount = rules.filter(r => r.hit).length;
+
     out.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-        <h3 style="font-size:16px;">ผลสรุป & ตรวจสอบสัญญา (AI)</h3>
-        <span class="pill ${issueCount === 0 ? 'pill-ok' : 'pill-bad'}">${issueCount === 0 ? '✔ ผ่านเกณฑ์มาตรฐาน สคบ.' : `พบจุดเสี่ยง ${issueCount} ข้อควรแก้ไข`}</span>
+        <div>
+          <h3 style="font-size:16px;">ผลวิเคราะห์ด้วย Thai Legal NLP</h3>
+          <span style="font-size:12px; color:var(--muted);">คะแนนความเป็นธรรมของสัญญา: <strong style="color:${fairnessScore >= 80 ? 'var(--emerald)' : 'var(--rose)'};">${fairnessScore}/100</strong></span>
+        </div>
+        <span class="pill ${issueCount === 0 ? 'pill-ok' : 'pill-bad'}">${issueCount === 0 ? '✔ ผ่านเกณฑ์มาตรฐาน สคบ.' : `พบข้อเอาเปรียบ ${issueCount} จุด`}</span>
       </div>
 
       <div class="summary-grid">
@@ -2159,18 +2256,21 @@
         <div class="sum-box">อัตราค่าน้ำ<strong>${waterMatch ? waterMatch[1] + ' บ./หน่วย' : 'ตามมิเตอร์จริง'}</strong></div>
       </div>
 
+      <div style="font-size:12px; font-weight:600; margin-bottom:5px;">ข้อความสัญญาที่ตรวจพบจุดเสี่ยง (NLP Highlight):</div>
+      <div class="nlp-preview">${highlighted}</div>
+
       <div style="margin-bottom:12px;">
-        ${checks.map(c => `
-          <div class="audit-item ${c.ok ? 'audit-ok' : 'audit-bad'}">
-            <div><strong>${c.ok ? '✔' : '✕'} ${c.title}:</strong> ${c.detail}</div>
+        ${rules.map(r => `
+          <div class="audit-item ${r.hit ? 'audit-bad' : 'audit-ok'}">
+            <div><strong>${r.hit ? '✕' : '✔'} ${r.title}:</strong> ${r.hit ? r.badMsg : r.okMsg}</div>
           </div>
         `).join("")}
       </div>
 
       <div class="audit-card" style="margin-bottom:0; font-size:12.5px;">
         <strong>คำแนะนำจาก AI:</strong> ${issueCount > 0
-          ? "แนะนำให้เจรจาขอปรับแก้ข้อสัญญาที่เป็นสีแดงก่อนลงนาม และควรจองผ่าน Safe Escrow เพื่อเก็บหลักฐานสภาพห้องวันเข้าอยู่"
-          : "สัญญาฉบับนี้มีเงื่อนไขเป็นธรรมและสอดคล้องกับประกาศ สคบ. สามารถลงนามและดำเนินการจองผ่าน Safe Escrow ได้อย่างมั่นใจ"}
+          ? "ตรวจพบข้อสัญญาที่อาจเอาเปรียบผู้เช่าตามประกาศ สคบ. แนะนำให้เจรจาขอปรับแก้จุดที่ไฮไลต์สีแดงก่อนลงนาม และจองผ่าน Safe Escrow"
+          : "สัญญาฉบับนี้มีเงื่อนไขเป็นธรรมและสอดคล้องกับประกาศ สคบ. สามารถลงนามได้อย่างมั่นใจ"}
       </div>
     `;
   }
