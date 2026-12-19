@@ -398,6 +398,25 @@
       .toast { left: 14px; right: 14px; bottom: 82px; max-width: none; text-align: center; }
     }
 
+    /* Realistic Escrow QR & GPS Box */
+    .qr-card {
+      background: #fff; border: 1.5px dashed var(--primary); border-radius: 14px;
+      padding: 14px; text-align: center; margin-bottom: 12px;
+    }
+    .qr-svg { width: 132px; height: 132px; margin: 6px auto; display: block; border-radius: 8px; border: 1px solid var(--line); padding: 6px; background: #fff; }
+    .gps-box {
+      background: #0f172a; color: #34d399; font-family: monospace; font-size: 11.5px;
+      padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; text-align: left;
+    }
+    .utility-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .util-chip {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px;
+      padding: 8px; text-align: center; font-size: 11.5px;
+    }
+    .util-chip strong { display: block; font-size: 13px; color: var(--ink); }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -418,6 +437,7 @@
       <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">🎓 นักศึกษา มข.</button>
       <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">👨‍👩‍👧 ผู้ปกครอง / Guest</button>
       <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">🏢 เจ้าของหอพัก</button>
+      <button class="role-btn" onclick="resetDemoData()" title="ล้างข้อมูลกลับค่าเริ่มต้นก่อนขึ้นเวที" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">↺ รีเซ็ต Demo</button>
     </div>
   </div>
 </div>
@@ -663,7 +683,8 @@
           <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
         </div>
         <h2 id="m-name" style="font-size:21px; margin-bottom:4px;"></h2>
-        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
+        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></p>
+        <div id="m-utils" class="utility-grid"></div>
         <div id="m-amens" class="amenities" style="margin-bottom:14px;"></div>
         <strong style="font-size:13.5px;">รีวิวจริงจากนักศึกษา มข. ที่เช็กอินผ่านระบบ:</strong>
         <div id="m-review" class="review-box"></div>
@@ -685,10 +706,12 @@
   let currentDorm = null;
   const favs = new Set();
 
-  // --- SHARED LIVE DATA ---
-  const dorms = [
+  // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
+  const STORAGE_KEY = "dormtrust_kku_demo_v2";
+  const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 4200, deposit: 3000, rating: "4.9", reviews: 42, avail: 3,
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4682° N, 102.8314° E",
       distance: "450 ม. จาก รพ.ศรีนครินทร์ มข.",
       img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🔐 คีย์การ์ด", "🅿️ ที่จอดรถ"],
@@ -696,6 +719,7 @@
     },
     {
       id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3800, deposit: 2500, rating: "4.8", reviews: 67, avail: 2,
+      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4791° N, 102.8172° E",
       distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
       img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🧺 เครื่องซักผ้า", "📹 CCTV 24 ชม.", "📶 Wi-Fi"],
@@ -703,6 +727,7 @@
     },
     {
       id: 3, name: "โนนม่วง พาร์ค วิลล่า", zone: "โนนม่วง", price: 3500, deposit: 2000, rating: "4.7", reviews: 31, avail: 5,
+      water: "20 บ./หน่วย", elec: "6.5 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4845° N, 102.8256° E",
       distance: "600 ม. จากประตูโนนม่วง มข.",
       img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🅿️ ที่จอดรถกว้าง", "🌿 เงียบสงบ", "🔐 คีย์การ์ด"],
@@ -710,6 +735,7 @@
     },
     {
       id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 1,
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4694° N, 102.8098° E",
       distance: "500 ม. จากประตูโคลัมโบ มข.",
       img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "🏢 ลิฟต์", "💪 ฟิตเนส", "🔐 สแกนหน้า"],
@@ -717,6 +743,7 @@
     },
     {
       id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4400, deposit: 3000, rating: "4.8", reviews: 38, avail: 4,
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4461° N, 102.8319° E",
       distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
       img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🏢 ลิฟต์", "🅿️ ที่จอดรถ"],
@@ -724,14 +751,12 @@
     }
   ];
 
-  // Live Bookings Ledger (Shared between Student & Owner)
-  const bookings = [
-    { id: 1, dormId: 1, title: "บ้านกังสดาล เรสซิเดนซ์ (ห้อง A-304)", customer: "นายธนกฤต (วิศวะ ปี 1)", type: "จองห้องพักใหม่", amount: 3000, status: "holding" },
-    { id: 2, dormId: 2, title: "เดอะ บริค หลังมอ คอร์ท (ห้อง B-201)", customer: "น.ส.พิมพ์ชนก (บริหาร ปี 2)", type: "จองห้องพักใหม่", amount: 2500, status: "released" }
+  const defaultBookings = [
+    { id: 1, ref: "DT-8492", dormId: 1, title: "บ้านกังสดาล เรสซิเดนซ์ (ห้อง A-304)", customer: "นายธนกฤต (วิศวะ ปี 1)", type: "จองห้องพักใหม่", amount: 3000, status: "holding" },
+    { id: 2, ref: "DT-8410", dormId: 2, title: "เดอะ บริค หลังมอ คอร์ท (ห้อง B-201)", customer: "น.ส.พิมพ์ชนก (บริหาร ปี 2)", type: "จองห้องพักใหม่", amount: 2500, status: "released" }
   ];
 
-  // Live Contract Transfers
-  const contracts = [
+  const defaultContracts = [
     {
       id: 101, dorm: "เดอะ บริค หลังมอ คอร์ท (ห้อง A-208)", zone: "หลังมอ", rent: 3800, price: 3000,
       img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80",
@@ -745,6 +770,46 @@
       status: "holding"
     }
   ];
+
+  const defaultChats = [
+    {
+      id: 1, dormId: 1, dormName: "บ้านกังสดาล เรสซิเดนซ์", customerName: "นายธนกฤต (นศ.วิศวะ มข.)",
+      messages: [
+        { sender: "customer", text: "สวัสดีครับ สนใจห้องแอร์โซนกังสดาล ช่วงเปิดเทอมยังมีห้องว่างไหมครับ?", time: "10:15" },
+        { sender: "owner", text: "สวัสดีครับ ยังว่าง 3 ห้องครับ สามารถดูห้อง 360° หรือจองแบบ Hold เงินผ่าน Safe Escrow ได้เลยครับ", time: "10:17" }
+      ]
+    },
+    {
+      id: 2, dormId: 5, dormName: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", customerName: "คุณแม่น้องแพรว (ผู้ปกครอง/Guest)",
+      messages: [
+        { sender: "customer", text: "สวัสดีค่ะ แม่กำลังหาหอให้ลูกสาวปี 1 มข. หอมีรปภ.และคีย์การ์ดไหมคะ?", time: "11:02" },
+        { sender: "owner", text: "มีครบเลยครับคุณแม่ ทั้งคีย์การ์ด ลิฟต์ล็อกชั้น และ CCTV 24 ชม. ครับ", time: "11:05" }
+      ]
+    }
+  ];
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && saved.dorms && saved.bookings && saved.contracts && saved.chatThreads) return saved;
+    } catch (e) {}
+    return {
+      dorms: JSON.parse(JSON.stringify(defaultDorms)),
+      bookings: JSON.parse(JSON.stringify(defaultBookings)),
+      contracts: JSON.parse(JSON.stringify(defaultContracts)),
+      chatThreads: JSON.parse(JSON.stringify(defaultChats))
+    };
+  }
+  const state = loadState();
+  const dorms = state.dorms;
+  const bookings = state.bookings;
+  const contracts = state.contracts;
+  const chatThreads = state.chatThreads;
+  function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+  function resetDemoData() {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
 
   const roleConfig = {
     student: {
@@ -908,6 +973,11 @@
     document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
     document.getElementById("m-loc").textContent = `📍 โซน${currentDorm.zone} • ${currentDorm.distance}`;
+    document.getElementById("m-utils").innerHTML = `
+      <div class="util-chip">💧 ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
+      <div class="util-chip">⚡ ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
+      <div class="util-chip">📝 สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
+    `;
     document.getElementById("m-amens").innerHTML = currentDorm.amens.map(a => `<span class="amen">${a}</span>`).join("");
     document.getElementById("m-review").textContent = currentDorm.reviewText;
     renderBookingStep(0);
@@ -966,9 +1036,39 @@
         </div>
         ${currentRole === "guest"
           ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('📋 คัดลอกลิงก์ ${currentDorm.name} พร้อมส่งให้ลูกทาง LINE แล้ว!')">📤 ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
-             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="confirmHoldBooking()">🔒 ผู้ปกครองจองแทน (Hold เงิน)</button>`
-          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="confirmHoldBooking()">🔒 จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
+             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">🔒 ผู้ปกครองจองแทน (Hold เงิน)</button>`
+          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">🔒 จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
         <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">💬 แชทสอบถามเจ้าของหอ</button>
+      `;
+    } else if (step === "qr") {
+      const total = currentDorm.deposit + 80;
+      box.innerHTML = `
+        <div class="stepper">
+          <div class="step-item active"><div class="step-num">1</div>PromptPay</div>
+          <div class="step-item"><div class="step-num">2</div>Holding</div>
+          <div class="step-item"><div class="step-num">3</div>ปลดเงิน</div>
+        </div>
+        <div class="qr-card">
+          <div style="font-size:12px; font-weight:700; color:#1e3a8a;">🇹🇭 Thai QR Payment • PromptPay Escrow</div>
+          <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="11" y="11" width="12" height="12" fill="#0f172a"/>
+            <rect x="70" y="4" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="77" y="11" width="12" height="12" fill="#0f172a"/>
+            <rect x="4" y="70" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+            <rect x="11" y="77" width="12" height="12" fill="#0f172a"/>
+            <rect x="38" y="8" width="8" height="8" fill="#0f172a"/><rect x="52" y="12" width="8" height="12" fill="#0f172a"/>
+            <rect x="38" y="38" width="24" height="24" rx="4" fill="#a73b24"/>
+            <text x="50" y="54" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">DT</text>
+            <rect x="10" y="42" width="14" height="8" fill="#0f172a"/><rect x="72" y="42" width="16" height="8" fill="#0f172a"/>
+            <rect x="42" y="74" width="12" height="16" fill="#0f172a"/><rect x="64" y="70" width="22" height="10" fill="#0f172a"/>
+            <rect x="76" y="84" width="14" height="10" fill="#0f172a"/>
+          </svg>
+          <div style="font-size:12px; color:var(--muted);">บัญชีกลาง: <strong>บจก. ดอร์มทรัสต์ เอสโครว์ (ธปท.)</strong></div>
+          <div style="font-size:17px; font-weight:700; color:var(--primary); margin-top:2px;">฿${total.toLocaleString()}.00</div>
+        </div>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:6px;" onclick="confirmHoldBooking()">✅ ยืนยันโอนสำเร็จ (จำลองสแกนจ่าย)</button>
+        <button class="btn btn-ghost" style="width:100%;" onclick="renderBookingStep(0)">← ย้อนกลับ</button>
       `;
     } else if (step === 1) {
       box.innerHTML = `
@@ -977,10 +1077,15 @@
           <div class="step-item active"><div class="step-num">2</div>Holding</div>
           <div class="step-item"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
-        <div style="background:var(--amber-bg); color:var(--amber); padding:10px; border-radius:10px; font-size:12.5px; margin-bottom:12px;">
-          <strong>🔒 สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>บันทึกเข้าหน้า "การจองของฉัน" และฝั่งเจ้าของหอแล้ว
+        <div style="background:var(--amber-bg); color:var(--amber); padding:10px; border-radius:10px; font-size:12.5px; margin-bottom:10px;">
+          <strong>🔒 สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>เงินจะโอนให้เจ้าของหอเมื่อคุณสแกน QR เช็กอินหน้าหอจริงเท่านั้น
         </div>
-        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="updateBookingStatus(activeBookingId, 'released', true)">📱 จำลองสแกน QR เช็กอินหน้าหอ</button>
+        <div class="gps-box">
+          📡 GPS CHECK-IN READY<br/>
+          📍 พิกัดหอ: ${currentDorm.gps || '16.4720° N, 102.8239° E'}<br/>
+          ✔ ระยะห่างหน้าหอ: 8 เมตร (ตรงตามทะเบียน)
+        </div>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="updateBookingStatus(activeBookingId, 'released', true)">📱 สแกน QR เช็กอิน & ปลดเงิน</button>
         <button class="btn btn-rose" style="width:100%;" onclick="updateBookingStatus(activeBookingId, 'refunded', true)">🚨 ห้องไม่ตรงปก (ขอคืนเงิน 100%)</button>
       `;
     } else if (step === 2) {
@@ -1009,15 +1114,17 @@
     if (currentDorm.avail > 0) currentDorm.avail--;
     const roomInfo = (document.getElementById("book-room")?.value || "ห้องมาตรฐาน").split("•")[0].trim();
     activeBookingId = Date.now();
+    const ref = "DT-" + Math.floor(1000 + Math.random() * 9000);
     bookings.unshift({
-      id: activeBookingId, dormId: currentDorm.id,
+      id: activeBookingId, ref, dormId: currentDorm.id,
       title: `${currentDorm.name} (${roomInfo})`,
       customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข. (@kkumail.com)",
       type: "จองห้องพักใหม่", amount: currentDorm.deposit, status: "holding"
     });
+    saveState();
     renderDorms();
     renderBookingStep(1);
-    showToast(`🔒 โอนพักเงิน ฿${currentDorm.deposit.toLocaleString()} เข้า Safe Escrow แล้ว!`);
+    showToast(`🔒 โอนพักเงิน ฿${currentDorm.deposit.toLocaleString()} สำเร็จ! (รหัส ${ref})`);
   }
 
   function updateBookingStatus(id, newStatus, inModal = false) {
@@ -1028,11 +1135,12 @@
       const d = dorms.find(x => x.id === b.dormId);
       if (d) d.avail++;
     }
+    saveState();
     renderBookings();
     renderOwnerDash();
     renderDorms();
     if (inModal) renderBookingStep(newStatus === "released" ? 2 : "refund");
-    showToast(newStatus === "released" ? "✅ สแกน QR สำเร็จ! ปลดเงินให้เจ้าของหอแล้ว" : "🛡️ ระงับยอดและคืนเงินมัดจำ 100% แล้ว");
+    showToast(newStatus === "released" ? "✅ ยืนยัน GPS & สแกน QR สำเร็จ! ปลดเงินให้เจ้าของหอแล้ว" : "🛡️ ระงับยอดและคืนเงินมัดจำ 100% แล้ว");
   }
 
   function renderBookings() {
@@ -1078,8 +1186,10 @@
       distance: "ใกล้ประตู" + zone + " มข.",
       img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["❄️ แอร์", "📶 Wi-Fi", "🔒 Safe Escrow"],
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4720° N, 102.8239° E",
       reviewText: "“หอพักใหม่ที่เพิ่งยืนยันตัวตนผ่าน หอชัวร์ @ KKU”"
     });
+    saveState();
     document.getElementById("new-name").value = "";
     showToast(`✅ เพิ่ม "${name}" แล้ว! สลับไปหน้านักศึกษาเพื่อดูหอใหม่ได้เลย`);
   }
@@ -1108,6 +1218,7 @@
         note: document.getElementById("sc-note").value.trim() || "พร้อมโอนสิทธิ์สัญญาผ่านระบบ 3 ฝ่าย", status: "available"
       });
       document.getElementById("sc-dorm").value = "";
+      saveState();
       toggleSellForm();
       renderContracts();
       showToast("✅ ลงประกาศขายสัญญาหอพักเรียบร้อย!");
@@ -1121,7 +1232,8 @@
   function buyContract(id) {
     const c = contracts.find(x => x.id === id); if (!c) return;
     c.status = "holding";
-    bookings.unshift({ id: Date.now(), dormId: null, title: c.dorm, customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข.", type: "ซื้อสัญญาหอพัก (3 ฝ่าย)", amount: c.price, status: "holding" });
+    bookings.unshift({ id: Date.now(), ref: "DT-" + Math.floor(1000 + Math.random() * 9000), dormId: null, title: c.dorm, customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข.", type: "ซื้อสัญญาหอพัก (3 ฝ่าย)", amount: c.price, status: "holding" });
+    saveState();
     renderContracts();
     showToast(`🔒 Hold เงิน ฿${c.price.toLocaleString()} แล้ว! สลับไปหน้าเจ้าของหอเพื่อกดอนุมัติเปลี่ยนสัญญา`);
   }
@@ -1130,6 +1242,7 @@
     c.status = "approved";
     const b = bookings.find(x => x.title === c.dorm && x.status === "holding");
     if (b) b.status = "released";
+    saveState();
     renderContracts();
     renderOwnerDash();
     showToast(`✅ อนุมัติเปลี่ยนชื่อสัญญา & ปลดเงิน ฿${c.price.toLocaleString()} ให้ผู้ขายแล้ว!`);
@@ -1174,22 +1287,6 @@
 
   // --- SAFE CHAT ---
   let activeThreadId = 1;
-  const chatThreads = [
-    {
-      id: 1, dormId: 1, dormName: "บ้านกังสดาล เรสซิเดนซ์", customerName: "นายธนกฤต (นศ.วิศวะ มข.)",
-      messages: [
-        { sender: "customer", text: "สวัสดีครับ สนใจห้องแอร์โซนกังสดาล ช่วงเปิดเทอมยังมีห้องว่างไหมครับ?", time: "10:15" },
-        { sender: "owner", text: "สวัสดีครับ ยังว่าง 3 ห้องครับ สามารถดูห้อง 360° หรือจองแบบ Hold เงินผ่าน Safe Escrow ได้เลยครับ", time: "10:17" }
-      ]
-    },
-    {
-      id: 2, dormId: 5, dormName: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", customerName: "คุณแม่น้องแพรว (ผู้ปกครอง/Guest)",
-      messages: [
-        { sender: "customer", text: "สวัสดีค่ะ แม่กำลังหาหอให้ลูกสาวปี 1 มข. หอมีรปภ.และคีย์การ์ดไหมคะ?", time: "11:02" },
-        { sender: "owner", text: "มีครบเลยครับคุณแม่ ทั้งคีย์การ์ด ลิฟต์ล็อกชั้น และ CCTV 24 ชม. ครับ", time: "11:05" }
-      ]
-    }
-  ];
 
   function startChatWithDorm(dormId) {
     closeModal();
@@ -1202,6 +1299,7 @@
         messages: [{ sender: "owner", text: `สวัสดีครับ ยินดีต้อนรับสู่ ${d.name} สอบถามรายละเอียดห้องว่างได้เลยครับ`, time: "เมื่อสักครู่" }]
       };
       chatThreads.unshift(thread);
+      saveState();
     }
     activeThreadId = thread.id;
     switchView("chat");
@@ -1265,6 +1363,7 @@
       active.messages.push({ sender: "warn", text: "⚠️ Safe Chat Guard: แนะนำให้จองผ่านระบบ Safe Escrow (Hold เงิน) แทนการโอนเข้าบัญชีส่วนตัว เพื่อคุ้มครองเงินมัดจำ 100%" });
     }
     input.value = "";
+    saveState();
     renderChat();
   }
 
