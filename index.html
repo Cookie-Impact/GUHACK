@@ -430,6 +430,22 @@
     }
     .util-chip strong { display: block; font-size: 13px; color: var(--ink); }
 
+    /* Room Tiers Selector */
+    .tier-list { display: flex; flex-direction: column; gap: 8px; }
+    .tier-item {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      cursor: pointer; transition: 0.15s; background: #fff;
+    }
+    .tier-item:hover { border-color: #cbd5e1; background: var(--bg-soft); }
+    .tier-item.active { border-color: var(--primary); background: var(--primary-soft); }
+    .tier-item.soldout { opacity: 0.55; cursor: not-allowed; }
+    .tier-name { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .tier-sub { font-size: 11.5px; color: var(--muted); }
+    .tier-price { text-align: right; white-space: nowrap; }
+    .tier-price strong { display: block; font-size: 15px; color: var(--primary); }
+    .tier-price span { font-size: 11px; color: var(--emerald); font-weight: 600; }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -699,6 +715,11 @@
         <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
 
         <div class="detail-block">
+          <div class="detail-title">เลือกประเภทห้องว่าง (Room Tiers)</div>
+          <div id="m-tiers" class="tier-list"></div>
+        </div>
+
+        <div class="detail-block">
           <div class="detail-title">ข้อมูลห้องพัก & ค่าใช้จ่าย</div>
           <div id="m-utils" class="utility-grid" style="margin-bottom:0;"></div>
         </div>
@@ -745,25 +766,35 @@
   const favs = new Set();
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "dormtrust_kku_demo_v3";
+  const STORAGE_KEY = "dormtrust_kku_demo_v4";
   const defaultDorms = [
     {
-      id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 4200, deposit: 3000, rating: "4.9", reviews: 42, avail: 3,
+      id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 3600, deposit: 2500, rating: "4.9", reviews: 42, avail: 6,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4682° N, 102.8314° E",
       distance: "450 ม. จาก รพ.ศรีนครินทร์ มข.",
       img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi ฟรี", "คีย์การ์ด", "ที่จอดรถ"],
+      tiers: [
+        { id: "t1", name: "Standard แอร์", size: "22 ตร.ม.", desc: "เตียง 5 ฟุต • ตู้เสื้อผ้า • โต๊ะอ่านหนังสือ", price: 3600, deposit: 2500, avail: 2 },
+        { id: "t2", name: "Superior ระเบียงกว้าง", size: "26 ตร.ม.", desc: "เพิ่มตู้เย็น • ทีวี • วิวฝั่งสวน", price: 4200, deposit: 3000, avail: 3 },
+        { id: "t3", name: "Deluxe Studio มุมตึก", size: "32 ตร.ม.", desc: "โซนรับแขกแยก • ไมโครเวฟ • ชั้นบนสุด", price: 5200, deposit: 4000, avail: 1 }
+      ],
       userReviews: [
         { name: "ภูมิ (แพทยศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "อยู่ใกล้ รพ.ศรีนครินทร์ เดินไปเรียนสบายมากครับ ห้องตรงปกเหมือนใน 360° เลย น้ำไหลแรง เน็ตไม่ค่อยหลุด เจ้าของหอตอบแชทไวดีครับ" },
         { name: "แพรวา (พยาบาลฯ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "ชอบตรงที่เงียบสงบอ่านหนังสือได้ ตอนดึกกลับจากขึ้นเวรมีคีย์การ์ดกับกล้องวงจรปิดตลอดทางเดิน รู้สึกปลอดภัยมากค่ะ" }
       ]
     },
     {
-      id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3800, deposit: 2500, rating: "4.8", reviews: 67, avail: 2,
+      id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3200, deposit: 2000, rating: "4.8", reviews: 67, avail: 5,
       water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4791° N, 102.8172° E",
       distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
       img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "เครื่องซักผ้า", "CCTV 24 ชม.", "Wi-Fi"],
+      tiers: [
+        { id: "t1", name: "ห้องพัดลมประหยัด", size: "20 ตร.ม.", desc: "พัดลมติดผนัง • เฟอร์นิเจอร์ครบ", price: 3200, deposit: 2000, avail: 2 },
+        { id: "t2", name: "Standard แอร์", size: "24 ตร.ม.", desc: "แอร์ประหยัดไฟ • เครื่องทำน้ำอุ่น", price: 3800, deposit: 2500, avail: 2 },
+        { id: "t3", name: "Twin Room (อยู่ 2 คน)", size: "30 ตร.ม.", desc: "เตียง 3.5 ฟุต 2 เตียง • โต๊ะอ่านหนังสือ 2 ชุด", price: 4800, deposit: 3500, avail: 1 }
+      ],
       userReviews: [
         { name: "บีม (วิศวกรรมฯ ปี 3)", stay: "อยู่มา 3 เทอม • พ.ย. 68", stars: 5, text: "สายกินต้องชอบเลยครับ เดินออกมานิดเดียวก็ตลาดหลังมอแล้ว ราคานี้ได้ห้องกว้างดีครับ แอร์เย็นเร็ว ค่าไฟไม่แพงเว่อร์" },
         { name: "เจเจ (วิทยาการคอมฯ ปี 2)", stay: "อยู่มา 1 เทอม • ก.ย. 68", stars: 4, text: "โดยรวมดีมากครับ จองแบบ Hold เงินแล้วมาเช็กอินหน้าหอจริงสบายใจดี ติดนิดเดียวช่วงเย็นหน้าซอยรถเยอะหน่อยครับ" }
@@ -775,28 +806,40 @@
       distance: "600 ม. จากประตูโนนม่วง มข.",
       img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ที่จอดรถกว้าง", "เงียบสงบ", "คีย์การ์ด"],
+      tiers: [
+        { id: "t1", name: "Standard แอร์", size: "23 ตร.ม.", desc: "เฟอร์นิเจอร์บิวท์อิน • ระเบียงซักล้าง", price: 3500, deposit: 2000, avail: 3 },
+        { id: "t2", name: "Suite กว้างพิเศษ", size: "28 ตร.ม.", desc: "เพิ่มโซฟา • ตู้เย็น 2 ประตู", price: 4300, deposit: 3000, avail: 2 }
+      ],
       userReviews: [
         { name: "ต้นข้าว (วิทยาศาสตร์ ปี 1)", stay: "อยู่มา 1 เทอม • พ.ย. 68", stars: 5, text: "ราคา 3,500 คุ้มมากค่ะ ค่าไฟ 6.5 บาทถูกกว่าหลายที่ ที่จอดรถกว้างไม่เบียดกัน บรรยากาศเงียบเหมาะกับคนไม่ชอบเสียงดังค่ะ" },
         { name: "มาร์ค (เกษตรศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 4, text: "ห้องสะอาด พี่แม่บ้านดูแลส่วนกลางดีครับ ถ้ามีมอเตอร์ไซค์จะสะดวกมาก ขี่เข้าประตูโนนม่วงแป๊บเดียวถึงตึกเรียน" }
       ]
     },
     {
-      id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 1,
+      id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 3,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4694° N, 102.8098° E",
       distance: "500 ม. จากประตูโคลัมโบ มข.",
       img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ลิฟต์", "ฟิตเนส", "สแกนหน้า"],
+      tiers: [
+        { id: "t1", name: "Loft Studio", size: "26 ตร.ม.", desc: "สไตล์ลอฟท์ • Smart TV • ตู้เย็น", price: 4600, deposit: 3500, avail: 2 },
+        { id: "t2", name: "Executive Loft มุมตึก", size: "34 ตร.ม.", desc: "กระจกบานใหญ่ • เคาน์เตอร์ครัวเล็ก", price: 5800, deposit: 4500, avail: 1 }
+      ],
       userReviews: [
         { name: "มิ้นท์ (บริหารธุรกิจ ปี 2)", stay: "อยู่มา 1 ปี • ธ.ค. 68", stars: 5, text: "หอใหม่และสะอาดมากค่ะ มีลิฟต์กับระบบสแกนหน้าเข้าตึก คุณแม่มาส่งวันแรกเห็นระบบปลอดภัยแล้วสบายใจมาก ฟิตเนสข้างล่างใช้งานได้จริงค่ะ" },
         { name: "นนท์ (สถาปัตย์ ปี 3)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 5, text: "โต๊ะเขียนแบบวางได้สบาย ห้องแสงธรรมชาติเข้าดีมาก ใกล้หมู่บ้านโคลัมโบหาคาเฟ่นั่งทำงานง่ายครับ" }
       ]
     },
     {
-      id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4400, deposit: 3000, rating: "4.8", reviews: 38, avail: 4,
+      id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4200, deposit: 3000, rating: "4.8", reviews: 38, avail: 5,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4461° N, 102.8319° E",
       distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
       img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi ฟรี", "ลิฟต์", "ที่จอดรถ"],
+      tiers: [
+        { id: "t1", name: "City Standard", size: "24 ตร.ม.", desc: "แอร์ • เครื่องทำน้ำอุ่น • คีย์การ์ด", price: 4200, deposit: 3000, avail: 3 },
+        { id: "t2", name: "City Plus วิวเมือง", size: "29 ตร.ม.", desc: "ชั้นสูง 6–8 • ทีวี + ตู้เย็นครบ", price: 5000, deposit: 3500, avail: 2 }
+      ],
       userReviews: [
         { name: "กานต์ (นิติศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "ทำเลดีสุดๆ ครับ ไป มข. ก็ง่าย ไปเซ็นทรัลก็ใกล้ ห้องเก็บเสียงดีพอสมควร ตอนแจ้งก๊อกน้ำซึมช่างมาซ่อมให้ในวันนั้นเลย" },
         { name: "พลอย (มนุษยศาสตร์ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "อยู่มาจะครบปีแล้วยังไม่เจอปัญหาเลยค่ะ ใต้อาคารมีตู้น้ำกับเครื่องซักผ้าครบ เดินทางกลับบ้านต่างจังหวัดไป บขส. สะดวกมาก" }
@@ -969,12 +1012,16 @@
       return;
     }
 
-    document.getElementById("dorm-grid").innerHTML = list.map(d => `
+    document.getElementById("dorm-grid").innerHTML = list.map(d => {
+      const tiers = d.tiers || [{ price: d.price, deposit: d.deposit, avail: d.avail }];
+      const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
+      const minPrice = Math.min(...tiers.map(t => t.price));
+      return `
       <div class="dorm-card" onclick="openDetail(${d.id})">
         <div class="photo-wrap">
           <img src="${d.img}" alt="${d.name}" />
           <span class="badge-tl">✔ Verified</span>
-          <span class="avail-tag">${d.avail > 0 ? `ว่าง ${d.avail} ห้อง` : 'เต็มแล้ว'}</span>
+          <span class="avail-tag">${totalAvail > 0 ? `${tiers.length} ประเภทห้อง • ว่าง ${totalAvail} ห้อง` : 'เต็มแล้ว'}</span>
         </div>
         <div class="card-body">
           <div class="card-top-row">
@@ -985,8 +1032,8 @@
           <div class="amenities">${d.amens.map(a => `<span class="amen">${a}</span>`).join("")}</div>
           <div class="card-footer">
             <div class="price-main">
-              <strong>฿${d.price.toLocaleString()}</strong> <span>/ เดือน</span>
-              <div class="hold-mini">Hold มัดจำ ฿${d.deposit.toLocaleString()}</div>
+              <span style="font-size:11px; display:block;">เริ่มต้น</span>
+              <strong>฿${minPrice.toLocaleString()}</strong> <span>/ เดือน</span>
             </div>
             <button class="btn ${currentRole === 'guest' ? 'btn-blue' : 'btn-primary'}" style="padding:8px 13px; font-size:12.5px;">
               ${currentRole === 'guest' ? 'ดูหอ / ส่งให้ลูก' : 'ดูห้อง & จอง'}
@@ -994,19 +1041,69 @@
           </div>
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
   }
 
   // --- PROPERTY DETAIL, GALLERY & 360 STREET VIEW ---
   let panoX = 0, panoZoom = 120, isDragging = false, dragStartX = 0, autoPanTimer = null;
   let activeBookingId = null;
+  let selectedTierIdx = 0;
   const extraGallery = [
     "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
     "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
   ];
 
+  function getSelectedTier() {
+    if (!currentDorm) return null;
+    if (!currentDorm.tiers || !currentDorm.tiers.length) {
+      currentDorm.tiers = [{ id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบ", price: currentDorm.price, deposit: currentDorm.deposit, avail: currentDorm.avail }];
+    }
+    return currentDorm.tiers[selectedTierIdx] || currentDorm.tiers[0];
+  }
+
+  function selectTier(idx) {
+    const t = currentDorm.tiers[idx];
+    if (!t || t.avail <= 0) return;
+    selectedTierIdx = idx;
+    renderTiersAndSpecs();
+    renderBookingStep(0);
+  }
+
+  function renderTiersAndSpecs() {
+    const tiers = currentDorm.tiers;
+    document.getElementById("m-tiers").innerHTML = tiers.map((t, i) => `
+      <div class="tier-item ${i === selectedTierIdx ? 'active' : ''} ${t.avail <= 0 ? 'soldout' : ''}" onclick="selectTier(${i})">
+        <div>
+          <div class="tier-name">${t.name} <span style="font-weight:400; font-size:12px; color:var(--muted);">(${t.size})</span></div>
+          <div class="tier-sub">${t.desc} • มัดจำ Hold ฿${t.deposit.toLocaleString()}</div>
+        </div>
+        <div class="tier-price">
+          <strong>฿${t.price.toLocaleString()}/ด.</strong>
+          <span style="color:${t.avail > 0 ? 'var(--emerald)' : 'var(--rose)'};">${t.avail > 0 ? `ว่าง ${t.avail} ห้อง` : 'เต็มแล้ว'}</span>
+        </div>
+      </div>
+    `).join("");
+
+    const sel = getSelectedTier();
+    document.getElementById("m-utils").innerHTML = `
+      <div class="util-chip">ขนาดห้อง<strong>${sel.size}</strong></div>
+      <div class="util-chip">ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
+      <div class="util-chip">ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
+      <div class="util-chip">สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
+      <div class="util-chip">ชั้นที่ว่าง<strong>${currentDorm.floors || 'ชั้น 2–4'}</strong></div>
+      <div class="util-chip">ส่วนกลาง<strong>ฟรี</strong></div>
+    `;
+  }
+
   function openDetail(id) {
     currentDorm = dorms.find(d => d.id === id);
+    if (!currentDorm.tiers) {
+      currentDorm.tiers = [{ id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบ", price: currentDorm.price, deposit: currentDorm.deposit, avail: currentDorm.avail }];
+    }
+    const firstAvail = currentDorm.tiers.findIndex(t => t.avail > 0);
+    selectedTierIdx = firstAvail >= 0 ? firstAvail : 0;
+
     const photos = [currentDorm.img, ...extraGallery];
     document.getElementById("m-img").src = photos[0];
     document.getElementById("m-thumbs").innerHTML = photos.map((src, i) => `
@@ -1020,14 +1117,7 @@
     document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
     document.getElementById("m-loc").textContent = `โซน${currentDorm.zone} • ${currentDorm.distance}`;
-    document.getElementById("m-utils").innerHTML = `
-      <div class="util-chip">ขนาดห้อง<strong>${currentDorm.size || '24 ตร.ม.'}</strong></div>
-      <div class="util-chip">ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
-      <div class="util-chip">ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
-      <div class="util-chip">สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
-      <div class="util-chip">ชั้นที่ว่าง<strong>${currentDorm.floors || 'ชั้น 2–4'}</strong></div>
-      <div class="util-chip">ส่วนกลาง<strong>ฟรี</strong></div>
-    `;
+    renderTiersAndSpecs();
     const fullAmens = [...new Set([...currentDorm.amens, "เตียง 5 ฟุต", "เครื่องทำน้ำอุ่น", "โต๊ะอ่านหนังสือ", "CCTV 24 ชม."])];
     document.getElementById("m-amens").innerHTML = fullAmens.map(a => `<span class="amen">${a}</span>`).join("");
 
@@ -1127,26 +1217,28 @@
 
   function renderBookingStep(step) {
     const box = document.getElementById("m-booking-box");
+    const tier = getSelectedTier();
     if (step === 0) {
       box.innerHTML = `
-        <div style="font-size:20px; font-weight:700; color:var(--primary); margin-bottom:10px;">
-          ฿${currentDorm.price.toLocaleString()} <span style="font-size:12.5px; font-weight:400; color:var(--muted);">/ เดือน</span>
+        <div style="font-size:12px; font-weight:600; color:var(--primary); margin-bottom:2px;">ประเภทที่เลือก: ${tier.name} (${tier.size})</div>
+        <div style="font-size:20px; font-weight:700; color:var(--ink); margin-bottom:10px;">
+          ฿${tier.price.toLocaleString()} <span style="font-size:12.5px; font-weight:400; color:var(--muted);">/ เดือน</span>
         </div>
-        <label class="form-lbl">เลือกห้อง & วันย้ายเข้า</label>
-        <input class="form-ctrl" id="book-room" type="text" value="ห้อง A-305 • ย้ายเข้า 1 มิ.ย. 2569" />
+        <label class="form-lbl">วันที่คาดว่าจะย้ายเข้า</label>
+        <input class="form-ctrl" id="book-room" type="text" value="1 มิ.ย. 2569 (เปิดเทอม 1)" />
         <div style="font-size:12.5px; border-top:1px solid var(--line); padding-top:10px; margin-bottom:14px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>เงินมัดจำ (Hold ใน Escrow)</span><strong>฿${currentDorm.deposit.toLocaleString()}</strong></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>เงินมัดจำ (Hold ใน Escrow)</span><strong>฿${tier.deposit.toLocaleString()}</strong></div>
           <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>ค่าบริการ Safe Escrow</span><strong>฿80</strong></div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${(currentDorm.deposit + 80).toLocaleString()}</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${(tier.deposit + 80).toLocaleString()}</span></div>
         </div>
         ${currentRole === "guest"
-          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('คัดลอกลิงก์ ${currentDorm.name} พร้อมส่งให้ลูกทาง LINE แล้ว')">ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
-             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">ผู้ปกครองจองแทน (Hold เงิน)</button>`
-          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
+          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('คัดลอกลิงก์ ${currentDorm.name} (${tier.name}) ส่งให้ลูกทาง LINE แล้ว')">ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
+             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${tier.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">ผู้ปกครองจองแทน (Hold เงิน)</button>`
+          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${tier.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
         <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">แชทสอบถามเจ้าของหอ</button>
       `;
     } else if (step === "qr") {
-      const total = currentDorm.deposit + 80;
+      const total = tier.deposit + 80;
       box.innerHTML = `
         <div class="stepper">
           <div class="step-item active"><div class="step-num">1</div>PromptPay</div>
@@ -1216,20 +1308,21 @@
   }
 
   function confirmHoldBooking() {
-    if (currentDorm.avail > 0) currentDorm.avail--;
-    const roomInfo = (document.getElementById("book-room")?.value || "ห้องมาตรฐาน").split("•")[0].trim();
+    const tier = getSelectedTier();
+    if (tier.avail > 0) tier.avail--;
     activeBookingId = Date.now();
     const ref = "DT-" + Math.floor(1000 + Math.random() * 9000);
     bookings.unshift({
-      id: activeBookingId, ref, dormId: currentDorm.id,
-      title: `${currentDorm.name} (${roomInfo})`,
+      id: activeBookingId, ref, dormId: currentDorm.id, tierId: tier.id,
+      title: `${currentDorm.name} — ${tier.name}`,
       customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข. (@kkumail.com)",
-      type: "จองห้องพักใหม่", amount: currentDorm.deposit, status: "holding"
+      type: "จองห้องพักใหม่", amount: tier.deposit, status: "holding"
     });
     saveState();
+    renderTiersAndSpecs();
     renderDorms();
     renderBookingStep(1);
-    showToast(`🔒 โอนพักเงิน ฿${currentDorm.deposit.toLocaleString()} สำเร็จ! (รหัส ${ref})`);
+    showToast(`โอนพักเงิน ฿${tier.deposit.toLocaleString()} สำหรับ ${tier.name} สำเร็จ (${ref})`);
   }
 
   function updateBookingStatus(id, newStatus, inModal = false) {
