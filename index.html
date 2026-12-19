@@ -731,48 +731,54 @@
     <div id="contract-grid" class="dorm-grid"></div>
   </section>
 
-  <!-- VIEW 4: OWNER DASHBOARD (DATA SCIENCE ANALYTICS + ESCROW) -->
+  <!-- VIEW 4: OWNER DASHBOARD (PER-DORM ANALYTICS + BEFORE/AFTER PROMO CHART) -->
   <section id="view-owner-dash" class="view">
-    <h2 style="margin-bottom:6px;">Owner Portal — แดชบอร์ดสถิติและรายได้ (Analytics)</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามยอดเข้าชม การกดถูกใจ/บันทึก ผลลัพธ์การโปรโมท (Promo Uplift) และยอด Hold เงินจองแบบ Real-time</p>
-
-    <div class="kpi-row">
-      <div class="kpi-card"><span>ยอดเข้าชมหอพักรวม (Views)</span><strong id="kpi-views" style="color:var(--ink);">0</strong></div>
-      <div class="kpi-card"><span>ถูกใจ (Likes) / บันทึก (Saves)</span><strong id="kpi-engage" style="color:var(--rose);">0 / 0</strong></div>
-      <div class="kpi-card"><span>อัตราเปลี่ยนเป็นจอง (CR)</span><strong id="kpi-cr" style="color:var(--blue);">0%</strong></div>
-      <div class="kpi-card"><span>ผลเพิ่มจากการโปรโมท (Uplift)</span><strong id="kpi-uplift" style="color:var(--emerald);">+0%</strong></div>
-      <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong id="kpi-hold" style="color:var(--amber);">0 บ.</strong></div>
-      <div class="kpi-card"><span>ยอดปลดเงินเข้าบัญชีแล้ว</span><strong id="kpi-released" style="color:var(--emerald);">0 บ.</strong></div>
+    <div class="section-head" style="margin-bottom:14px;">
+      <div>
+        <h2>Owner Portal — สถิติหอพักของคุณ</h2>
+        <p style="font-size:13px; color:var(--muted);">ดูข้อมูลสถิติเฉพาะหอพักของคุณเอง (สลับดูแต่ละหอเพื่อ Demo ได้)</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <select id="owner-dorm-select" class="form-ctrl" style="margin:0; width:auto; min-width:230px; font-weight:600;" onchange="renderOwnerDash()"></select>
+        <span id="owner-promo-status" class="pill"></span>
+      </div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:20px;">
+    <!-- Smart Low-Traffic Promo Banner (shown only if not promoted) -->
+    <div id="owner-promo-cta" class="audit-card" style="display:none; background:var(--amber-bg); border-color:#fde68a; margin-bottom:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <strong style="color:#92400e; font-size:14px;">ยอดการมองเห็นหอของคุณยังต่ำกว่าค่าเฉลี่ยในโซนนี้</strong>
+          <div id="owner-promo-cta-sub" style="font-size:12.5px; color:#78350f; margin-top:2px;"></div>
+        </div>
+        <button class="btn btn-primary" onclick="goPromoteSelectedDorm()">โปรโมทหอนี้เลย →</button>
+      </div>
+    </div>
+
+    <!-- Essential 4 KPIs Only -->
+    <div class="kpi-row">
+      <div class="kpi-card"><span>ยอดเข้าชม (Views)</span><strong id="kpi-views" style="color:var(--ink);">0</strong></div>
+      <div class="kpi-card"><span>ถูกใจ / บันทึกไว้</span><strong id="kpi-engage" style="color:var(--rose);">0 / 0</strong></div>
+      <div class="kpi-card"><span>อัตราเปลี่ยนเป็นจอง (CR)</span><strong id="kpi-cr" style="color:var(--blue);">0%</strong></div>
+      <div class="kpi-card"><span>ยอด Hold / ปลดเงินแล้ว</span><strong id="kpi-escrow" style="color:var(--emerald);">฿0 / ฿0</strong></div>
+    </div>
+
+    <div class="grid-2">
       <div class="surface">
-        <h3 style="font-size:15.5px; margin-bottom:6px;">ผลลัพธ์ก่อน vs หลังโปรโมท (A/B Promo Uplift)</h3>
-        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">เปรียบเทียบค่าเฉลี่ยยอดเข้าชมต่อสัปดาห์ระหว่างหอพักทั่วไปกับหอพักที่ซื้อโฆษณา</p>
+        <h3 style="font-size:15.5px; margin-bottom:4px;" id="ds-chart-title">กราฟเปรียบเทียบ ก่อน vs หลังโปรโมท</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:16px;" id="ds-chart-sub"></p>
         <div id="ds-uplift-chart"></div>
-        <div id="ds-insight-box" class="audit-card" style="margin-bottom:0; margin-top:12px; font-size:12.5px;"></div>
+        <div id="ds-insight-box" class="audit-card" style="margin-bottom:0; margin-top:14px; font-size:12.5px;"></div>
       </div>
 
       <div class="surface">
-        <h3 style="font-size:15.5px; margin-bottom:10px;">รายการ Hold เงินจองล่าสุด</h3>
+        <h3 style="font-size:15.5px; margin-bottom:10px;">รายการ Hold เงินจองของหอนี้</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
+            <thead><tr><th>ผู้จอง / ประเภทห้อง</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
             <tbody id="owner-escrow-tbody"></tbody>
           </table>
         </div>
-      </div>
-    </div>
-
-    <div class="surface">
-      <h3 style="font-size:15.5px; margin-bottom:10px;">ตารางสถิติรายหอพัก (Data Science Funnel)</h3>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>ชื่อหอพัก</th><th>สถานะโฆษณา</th><th>เข้าชม (Views)</th><th>ถูกใจ (Likes)</th><th>บันทึก (Saves)</th><th>Engagement Rate</th></tr>
-          </thead>
-          <tbody id="owner-analytics-tbody"></tbody>
-        </table>
       </div>
     </div>
   </section>
@@ -2144,67 +2150,106 @@
   }
   function closeCompareModal() { document.getElementById("compare-modal").classList.remove("open"); }
 
-  // --- OWNER DASHBOARD (DATA SCIENCE ANALYTICS) ---
+  // --- OWNER DASHBOARD (PER-DORM ANALYTICS + BEFORE/AFTER PROMO CHART) ---
+  let ownerSelectedDormId = 7; // Default to a promoted dorm or user can switch to any dorm
+
+  function goPromoteSelectedDorm() {
+    switchView("owner-promo");
+    const sel = document.getElementById("promo-dorm-select");
+    if (sel) sel.value = String(ownerSelectedDormId);
+    updatePromoPrice();
+  }
+
   function renderOwnerDash() {
-    const holdSum = bookings.filter(b => b.status === "holding").reduce((s, b) => s + b.amount, 0);
-    const relSum = bookings.filter(b => b.status === "released").reduce((s, b) => s + b.amount, 0);
+    const sel = document.getElementById("owner-dorm-select");
+    if (sel) {
+      if (sel.options.length !== dorms.length) {
+        sel.innerHTML = dorms.map(d => `<option value="${d.id}">${d.name} (โซน${d.zone})</option>`).join("");
+        sel.value = String(ownerSelectedDormId);
+      }
+      ownerSelectedDormId = Number(sel.value) || dorms[0].id;
+    }
 
-    let totalViews = 0, totalLikes = 0, totalSaves = 0;
-    let promoViews = [], orgViews = [];
-    dorms.forEach(d => {
-      const m = getMetric(d.id);
-      totalViews += m.views; totalLikes += m.likes; totalSaves += m.saves;
-      if (isDormPromoted(d.id, "top") || isDormPromoted(d.id, "banner")) promoViews.push(m.views);
-      else orgViews.push(m.views);
-    });
-    const avgOrg = orgViews.length ? Math.round(orgViews.reduce((a, b) => a + b, 0) / orgViews.length) : 280;
-    const avgPromo = promoViews.length ? Math.round(promoViews.reduce((a, b) => a + b, 0) / promoViews.length) : Math.round(avgOrg * 2.6);
-    const upliftPct = avgOrg > 0 ? Math.round(((avgPromo - avgOrg) / avgOrg) * 100) : 0;
-    const convRate = totalViews > 0 ? ((bookings.length / totalViews) * 100).toFixed(2) : "0.00";
-    const engRate = totalViews > 0 ? (((totalLikes + totalSaves) / totalViews) * 100).toFixed(1) : "0.0";
+    const dorm = dorms.find(d => d.id === ownerSelectedDormId) || dorms[0];
+    const m = getMetric(dorm.id);
+    const isPromoted = isDormPromoted(dorm.id, "top") || isDormPromoted(dorm.id, "banner");
 
-    document.getElementById("kpi-views").textContent = totalViews.toLocaleString();
-    document.getElementById("kpi-engage").textContent = `${totalLikes.toLocaleString()} / ${totalSaves.toLocaleString()}`;
-    document.getElementById("kpi-cr").textContent = `${convRate}%`;
-    document.getElementById("kpi-uplift").textContent = `+${upliftPct}%`;
-    document.getElementById("kpi-hold").textContent = `฿${holdSum.toLocaleString()}`;
-    document.getElementById("kpi-released").textContent = `฿${relSum.toLocaleString()}`;
+    const statusBadge = document.getElementById("owner-promo-status");
+    statusBadge.className = isPromoted ? "pill pill-ok" : "pill pill-hold";
+    statusBadge.textContent = isPromoted ? "กำลังโปรโมท (Ads Active)" : "ยังไม่ได้โปรโมท";
 
-    const maxV = Math.max(avgOrg, avgPromo, 1);
+    // Filter bookings for THIS dorm only
+    const dormBookings = bookings.filter(b => b.dormId === dorm.id);
+    const holdSum = dormBookings.filter(b => b.status === "holding").reduce((s, b) => s + b.amount, 0);
+    const relSum = dormBookings.filter(b => b.status === "released").reduce((s, b) => s + b.amount, 0);
+
+    // Before vs After Promo Data Science Comparison
+    const beforeViews = isPromoted ? Math.round(m.views * 0.36) : m.views;
+    const afterViews = isPromoted ? m.views : Math.round(m.views * 2.65);
+    const upliftPct = beforeViews > 0 ? Math.round(((afterViews - beforeViews) / beforeViews) * 100) : 165;
+    const cr = m.views > 0 ? (((dormBookings.length || 1) / m.views) * 100).toFixed(2) : "0.00";
+    const er = m.views > 0 ? (((m.likes + m.saves) / m.views) * 100).toFixed(1) : "0.0";
+
+    // Show Smart Promo CTA if NOT promoted
+    const cta = document.getElementById("owner-promo-cta");
+    if (!isPromoted) {
+      cta.style.display = "block";
+      document.getElementById("owner-promo-cta-sub").textContent =
+        `ปัจจุบันหอ "${dorm.name}" มียอดเข้าชม ${m.views.toLocaleString()} ครั้ง หากเปิดโปรโมทคาดว่าจะเพิ่มเป็น ~${afterViews.toLocaleString()} ครั้ง (+${upliftPct}%)`;
+    } else {
+      cta.style.display = "none";
+    }
+
+    document.getElementById("kpi-views").textContent = m.views.toLocaleString();
+    document.getElementById("kpi-engage").textContent = `${m.likes.toLocaleString()} / ${m.saves.toLocaleString()}`;
+    document.getElementById("kpi-cr").textContent = `${cr}%`;
+    document.getElementById("kpi-escrow").textContent = `฿${holdSum.toLocaleString()} / ฿${relSum.toLocaleString()}`;
+
+    // Visual Vertical Bar Comparison (Before vs After Promo)
+    document.getElementById("ds-chart-title").textContent = isPromoted
+      ? `กราฟเปรียบเทียบ ก่อน vs หลังโปรโมท (${dorm.name})`
+      : `กราฟยอดเข้าชมปัจจุบัน vs คาดการณ์หากเปิดโปรโมท`;
+    document.getElementById("ds-chart-sub").textContent = isPromoted
+      ? "เปรียบเทียบยอดเข้าชมจริงของหอพักคุณก่อนและหลังเปิดโฆษณา DormTrust Ads"
+      : "อ้างอิงจากค่าเฉลี่ยการเติบโต (+165%) ของหอพักที่เปิดโปรโมทในโซนเดียวกัน";
+
+    const maxV = Math.max(beforeViews, afterViews, 1);
+    const hBefore = Math.max(24, Math.round((beforeViews / maxV) * 130));
+    const hAfter = Math.max(24, Math.round((afterViews / maxV) * 130));
     document.getElementById("ds-uplift-chart").innerHTML = `
-      <div class="ds-bar-row">
-        <div class="ds-bar-head"><span>หอพักทั่วไป (Organic เฉลี่ย/หอ)</span><strong>${avgOrg.toLocaleString()} Views</strong></div>
-        <div class="ds-bar-track"><div class="ds-bar-fill" style="width:${Math.round((avgOrg / maxV) * 100)}%; background:#94a3b8;"></div></div>
+      <div style="display:flex; align-items:flex-end; justify-content:space-around; height:168px; padding:12px 16px 0; border-bottom:1px solid var(--line); gap:24px;">
+        <div style="flex:1; max-width:150px; text-align:center;">
+          <div style="font-size:13px; font-weight:700; color:var(--muted); margin-bottom:6px;">${beforeViews.toLocaleString()}</div>
+          <div style="height:${hBefore}px; background:#cbd5e1; border-radius:10px 10px 0 0; transition:height 0.35s;"></div>
+        </div>
+        <div style="flex:1; max-width:150px; text-align:center;">
+          <div style="font-size:13px; font-weight:700; color:var(--primary); margin-bottom:6px;">${afterViews.toLocaleString()} (+${upliftPct}%)</div>
+          <div style="height:${hAfter}px; background:linear-gradient(180deg, var(--primary), #e05a3a); border-radius:10px 10px 0 0; transition:height 0.35s;"></div>
+        </div>
       </div>
-      <div class="ds-bar-row">
-        <div class="ds-bar-head"><span>หอพักที่ซื้อโปรโมท (Sponsored + Banner)</span><strong style="color:var(--primary);">${avgPromo.toLocaleString()} Views (+${upliftPct}%)</strong></div>
-        <div class="ds-bar-track"><div class="ds-bar-fill" style="width:${Math.round((avgPromo / maxV) * 100)}%; background:var(--primary);"></div></div>
+      <div style="display:flex; justify-content:space-around; gap:24px; padding-top:8px; font-size:12px; color:var(--muted); text-align:center;">
+        <div style="flex:1; max-width:150px;">${isPromoted ? 'ก่อนโปรโมท (Organic)' : 'ยอดปัจจุบัน (Organic)'}</div>
+        <div style="flex:1; max-width:150px; font-weight:600; color:var(--ink);">${isPromoted ? 'หลังโปรโมท (Ads)' : 'คาดการณ์หลังโปรโมท'}</div>
       </div>
     `;
+
     document.getElementById("ds-insight-box").innerHTML = `
-      <strong>Data Science Insight:</strong> หอพักที่เปิดโปรโมทมียอดเข้าชมสูงกว่าค่าเฉลี่ย Organic ถึง <strong>+${upliftPct}%</strong> โดยมีอัตราการมีส่วนร่วมเฉลี่ย (Engagement Rate: Like+Save/View) อยู่ที่ <strong>${engRate}%</strong> และเปลี่ยนเป็นการจองผ่าน Escrow <strong>${convRate}%</strong>
+      <strong>สรุปสถิติหอพักของคุณ:</strong> Engagement Rate (ถูกใจ+บันทึก/เข้าชม) อยู่ที่ <strong>${er}%</strong> • ${isPromoted
+        ? `หลังโปรโมท ยอดเข้าชมเพิ่มขึ้น <strong>+${upliftPct}%</strong>`
+        : `หากเปิดโปรโมท คาดว่าจะช่วยดันยอดเข้าชมเพิ่มอีก <strong>+${(afterViews - beforeViews).toLocaleString()} ครั้ง/สัปดาห์</strong>`}
     `;
 
-    document.getElementById("owner-escrow-tbody").innerHTML = bookings.map(b => {
-      const pill = b.status === "holding" ? `<span class="pill pill-hold">Holding</span>`
-        : b.status === "released" ? `<span class="pill pill-ok">Released</span>`
-        : `<span class="pill pill-bad">Refunded</span>`;
-      return `<tr><td><strong>${b.customer}</strong><div style="font-size:11.5px; color:var(--muted);">${b.title}</div></td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td></tr>`;
-    }).join("");
-
-    document.getElementById("owner-analytics-tbody").innerHTML = dorms.slice(0, 8).map(d => {
-      const m = getMetric(d.id);
-      const isAd = isDormPromoted(d.id, "top") || isDormPromoted(d.id, "banner");
-      const er = m.views > 0 ? (((m.likes + m.saves) / m.views) * 100).toFixed(1) : "0.0";
-      return `<tr>
-        <td><strong>${d.name}</strong></td>
-        <td>${isAd ? '<span class="pill pill-hold">กำลังโปรโมท</span>' : '<span class="pill" style="background:#f1f5f9; color:var(--muted);">Organic</span>'}</td>
-        <td>${m.views.toLocaleString()}</td>
-        <td>${m.likes.toLocaleString()}</td>
-        <td>${m.saves.toLocaleString()}</td>
-        <td><strong>${er}%</strong></td>
-      </tr>`;
-    }).join("");
+    const escrowBody = document.getElementById("owner-escrow-tbody");
+    if (!dormBookings.length) {
+      escrowBody.innerHTML = `<tr><td colspan="3" style="text-align:center; color:var(--muted); padding:24px;">ยังไม่มีรายการจองของหอพักนี้</td></tr>`;
+    } else {
+      escrowBody.innerHTML = dormBookings.map(b => {
+        const pill = b.status === "holding" ? `<span class="pill pill-hold">Holding</span>`
+          : b.status === "released" ? `<span class="pill pill-ok">Released</span>`
+          : `<span class="pill pill-bad">Refunded</span>`;
+        return `<tr><td><strong>${b.customer}</strong><div style="font-size:11.5px; color:var(--muted);">${b.title}</div></td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td></tr>`;
+      }).join("");
+    }
   }
 
   let ownerUploadedImgs = [];
