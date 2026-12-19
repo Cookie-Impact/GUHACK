@@ -1369,6 +1369,32 @@
         content: ""; position: absolute; top: -4px; left: 22%; right: 22%;
         height: 2.5px; border-radius: 999px; background: var(--primary);
       }
+      /* Mobile horizontal swipe navigation feedback */
+      .swipe-edge-hint {
+        position: fixed; top: 50%; z-index: 120; pointer-events: none;
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 8px 14px; border-radius: 999px;
+        background: rgba(15, 23, 42, 0.86); color: #fff;
+        font-size: 12.5px; font-weight: 700; white-space: nowrap;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+        backdrop-filter: blur(8px);
+        opacity: 0; transform: translateY(-50%) scale(0.9);
+        transition: opacity 0.14s ease, transform 0.14s ease, background 0.14s ease;
+      }
+      .swipe-edge-hint.left { left: 10px; }
+      .swipe-edge-hint.right { right: 10px; }
+      .swipe-edge-hint.show { opacity: 1; transform: translateY(-50%) scale(1); }
+      .swipe-edge-hint.ready { background: var(--primary); transform: translateY(-50%) scale(1.05); }
+      @keyframes swipeInFromRight {
+        from { opacity: 0.45; transform: translateX(26px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes swipeInFromLeft {
+        from { opacity: 0.45; transform: translateX(-26px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .view.swipe-enter-right { animation: swipeInFromRight 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+      .view.swipe-enter-left { animation: swipeInFromLeft 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 
       /* Full-screen exact-fit 100dvh mobile Messenger chat (zero overlap, zero clipping) */
       body.in-chat {
@@ -2224,6 +2250,7 @@
 
 <!-- MOBILE BOTTOM NAVIGATION -->
 <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+<div id="swipe-edge-hint" class="swipe-edge-hint" aria-hidden="true"></div>
 
 <!-- TOAST -->
 <div id="toast" class="toast"></div>
@@ -5415,8 +5442,136 @@
     }
   }
 
+  /* ===== MOBILE HORIZONTAL SWIPE NAVIGATION (SWIPE LEFT/RIGHT BETWEEN TABS) ===== */
+  function initMobileSwipeNav() {
+    const hint = document.getElementById("swipe-edge-hint");
+    let startX = 0, startY = 0, startT = 0;
+    let tracking = false, lockedHorizontal = false;
+    let lastDx = 0;
+
+    function isSwipeBlocked(target) {
+      if (window.innerWidth > 760) return true;
+      if (document.querySelector(".modal-bg.open")) return true;
+      if (!target || !target.closest) return true;
+      // Don't hijack maps, 360/3D canvases, form inputs, or bottom nav itself
+      if (target.closest("input, textarea, select, .leaflet-container, canvas, .pano-viewer, .tour-stage, #mobile-bottom-nav")) {
+        return true;
+      }
+      // Don't hijack horizontally scrollable strips (filter pills, zone chips, tables, quick replies)
+      let el = target;
+      while (el && el !== document.body && el !== document.documentElement) {
+        if (el.scrollWidth > el.clientWidth + 8) {
+          const ox = window.getComputedStyle(el).overflowX;
+          if (ox === "auto" || ox === "scroll") return true;
+        }
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function getNavItems() {
+      return Array.from(document.querySelectorAll("#mobile-bottom-nav .mobile-nav-item"));
+    }
+
+    function hideHint() {
+      if (!hint) return;
+      hint.classList.remove("show", "ready", "left", "right");
+    }
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1 || isSwipeBlocked(e.target)) {
+        tracking = false;
+        return;
+      }
+      const t = e.touches[0];
+      startX = t.clientX;
+      startY = t.clientY;
+      startT = Date.now();
+      lastDx = 0;
+      tracking = true;
+      lockedHorizontal = false;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+      if (!tracking || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+      lastDx = dx;
+
+      if (!lockedHorizontal) {
+        if (Math.abs(dy) > 22 && Math.abs(dy) > Math.abs(dx)) {
+          tracking = false;
+          hideHint();
+          return;
+        }
+        if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          lockedHorizontal = true;
+        } else {
+          return;
+        }
+      }
+
+      const items = getNavItems();
+      const idx = items.findIndex(b => b.classList.contains("active"));
+      if (idx < 0 || !hint) return;
+
+      const targetIdx = dx < 0 ? idx + 1 : idx - 1;
+      if (targetIdx < 0 || targetIdx >= items.length) {
+        hideHint();
+        return;
+      }
+      const targetLabel = (items[targetIdx].querySelector("span")?.textContent || "").trim();
+      hint.textContent = dx < 0 ? `${targetLabel} →` : `← ${targetLabel}`;
+      hint.classList.remove("left", "right");
+      hint.classList.add(dx < 0 ? "right" : "left", "show");
+      hint.classList.toggle("ready", Math.abs(dx) >= 65);
+    }, { passive: true });
+
+    document.addEventListener("touchend", () => {
+      if (!tracking) return;
+      const elapsed = Date.now() - startT;
+      const dx = lastDx;
+      const wasLocked = lockedHorizontal;
+      tracking = false;
+      lockedHorizontal = false;
+      hideHint();
+
+      if (!wasLocked) return;
+      const threshold = elapsed < 450 ? 60 : 90;
+      if (Math.abs(dx) < threshold) return;
+
+      const items = getNavItems();
+      const idx = items.findIndex(b => b.classList.contains("active"));
+      if (idx < 0) return;
+
+      const targetIdx = dx < 0 ? idx + 1 : idx - 1;
+      if (targetIdx < 0 || targetIdx >= items.length) return;
+
+      const targetViewId = items[targetIdx].dataset.view;
+      if (!targetViewId) return;
+
+      switchView(targetViewId);
+      const viewEl = document.getElementById("view-" + targetViewId);
+      if (viewEl) {
+        const cls = dx < 0 ? "swipe-enter-right" : "swipe-enter-left";
+        viewEl.classList.remove("swipe-enter-left", "swipe-enter-right");
+        void viewEl.offsetWidth;
+        viewEl.classList.add(cls);
+        viewEl.addEventListener("animationend", () => viewEl.classList.remove(cls), { once: true });
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => {
+      tracking = false;
+      lockedHorizontal = false;
+      hideHint();
+    }, { passive: true });
+  }
+
   updateKycNavBtn();
   initCookieBanner();
+  initMobileSwipeNav();
   switchRole("student");
   // Deep-link support: open shared property directly via #property-<id>
   (function checkDeepLink() {
