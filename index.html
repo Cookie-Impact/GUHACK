@@ -1345,7 +1345,7 @@
           <div class="step-item"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
         <div class="qr-card">
-          <div style="font-size:12px; font-weight:700; color:#1e3a8a;">🇹🇭 Thai QR Payment • PromptPay Escrow</div>
+          <div style="font-size:12px; font-weight:700; color:#1e3a8a;">Thai QR Payment • PromptPay Escrow</div>
           <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <rect x="4" y="4" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
             <rect x="11" y="11" width="12" height="12" fill="#0f172a"/>
@@ -1363,7 +1363,7 @@
           <div style="font-size:12px; color:var(--muted);">บัญชีกลาง: <strong>บจก. ดอร์มทรัสต์ เอสโครว์ (ธปท.)</strong></div>
           <div style="font-size:17px; font-weight:700; color:var(--primary); margin-top:2px;">฿${total.toLocaleString()}.00</div>
         </div>
-        <button class="btn btn-emerald" style="width:100%; margin-bottom:6px;" onclick="confirmHoldBooking()">✅ ยืนยันโอนสำเร็จ (จำลองสแกนจ่าย)</button>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:6px;" onclick="confirmHoldBooking()">ยืนยันโอนสำเร็จ (จำลองสแกนจ่าย)</button>
         <button class="btn btn-ghost" style="width:100%;" onclick="renderBookingStep(0)">← ย้อนกลับ</button>
       `;
     } else if (step === 1) {
@@ -1374,15 +1374,15 @@
           <div class="step-item"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
         <div style="background:var(--amber-bg); color:var(--amber); padding:10px; border-radius:10px; font-size:12.5px; margin-bottom:10px;">
-          <strong>🔒 สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>เงินจะโอนให้เจ้าของหอเมื่อคุณสแกน QR เช็กอินหน้าหอจริงเท่านั้น
+          <strong>สถานะ: HOLDING (พักเงินปลอดภัยแล้ว)</strong><br/>เงินจะโอนให้เจ้าของหอเมื่อคุณสแกน QR เช็กอินหน้าหอจริงเท่านั้น
         </div>
         <div class="gps-box">
-          📡 GPS CHECK-IN READY<br/>
-          📍 พิกัดหอ: ${currentDorm.gps || '16.4720° N, 102.8239° E'}<br/>
+          GPS CHECK-IN READY<br/>
+          พิกัดหอ: ${currentDorm.gps || '16.4720° N, 102.8239° E'}<br/>
           ✔ ระยะห่างหน้าหอ: 8 เมตร (ตรงตามทะเบียน)
         </div>
-        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="updateBookingStatus(activeBookingId, 'released', true)">📱 สแกน QR เช็กอิน & ปลดเงิน</button>
-        <button class="btn btn-rose" style="width:100%;" onclick="updateBookingStatus(activeBookingId, 'refunded', true)">🚨 ห้องไม่ตรงปก (ขอคืนเงิน 100%)</button>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="updateBookingStatus(activeBookingId, 'released', true)">สแกน QR เช็กอิน & ปลดเงิน</button>
+        <button class="btn btn-rose" style="width:100%;" onclick="updateBookingStatus(activeBookingId, 'refunded', true)">ห้องไม่ตรงปก (ขอคืนเงิน 100%)</button>
       `;
     } else if (step === 2) {
       box.innerHTML = `
@@ -1392,14 +1392,14 @@
           <div class="step-item done"><div class="step-num">3</div>ปลดเงิน</div>
         </div>
         <div style="background:var(--emerald-bg); color:var(--emerald); padding:12px; border-radius:10px; font-size:13px; margin-bottom:12px;">
-          <strong>✅ เช็กอินสำเร็จ & ปลดเงินแล้ว!</strong><br/>ยืนยัน GPS หน้า ${currentDorm.name} โอนเงิน ฿${currentDorm.deposit.toLocaleString()} ให้เจ้าของหอเรียบร้อย
+          <strong>✔ เช็กอินสำเร็จ & ปลดเงินแล้ว</strong><br/>ยืนยัน GPS หน้า ${currentDorm.name} (${tier.name}) โอนเงิน ฿${tier.deposit.toLocaleString()} ให้เจ้าของหอเรียบร้อย
         </div>
         <button class="btn btn-primary" style="width:100%;" onclick="closeModal()">เสร็จสิ้น</button>
       `;
     } else if (step === "refund") {
       box.innerHTML = `
         <div style="background:var(--rose-bg); color:var(--rose); padding:12px; border-radius:10px; font-size:13px; margin-bottom:12px;">
-          <strong>🛡️ ระงับเงิน & คืนเงิน 100%</strong><br/>คืนเงินมัดจำ ฿${currentDorm.deposit.toLocaleString()} กลับเข้าบัญชีผู้จองเรียบร้อย
+          <strong>ระงับเงิน & คืนเงิน 100%</strong><br/>คืนเงินมัดจำ ฿${tier.deposit.toLocaleString()} กลับเข้าบัญชีผู้จองเรียบร้อย
         </div>
         <button class="btn btn-ghost" style="width:100%;" onclick="closeModal()">ปิดหน้าต่าง</button>
       `;
@@ -1430,23 +1430,26 @@
     b.status = newStatus;
     if (newStatus === "refunded") {
       const d = dorms.find(x => x.id === b.dormId);
-      if (d) d.avail++;
+      if (d) {
+        const t = (d.tiers || []).find(x => x.id === b.tierId);
+        if (t) t.avail++; else d.avail++;
+      }
     }
     saveState();
     renderBookings();
     renderOwnerDash();
     renderDorms();
-    if (inModal) renderBookingStep(newStatus === "released" ? 2 : "refund");
-    showToast(newStatus === "released" ? "✅ ยืนยัน GPS & สแกน QR สำเร็จ! ปลดเงินให้เจ้าของหอแล้ว" : "🛡️ ระงับยอดและคืนเงินมัดจำ 100% แล้ว");
+    if (inModal) { renderTiersAndSpecs(); renderBookingStep(newStatus === "released" ? 2 : "refund"); }
+    showToast(newStatus === "released" ? "✔ ยืนยัน GPS & สแกน QR สำเร็จ ปลดเงินให้เจ้าของหอแล้ว" : "ระงับยอดและคืนเงินมัดจำ 100% เรียบร้อย");
   }
 
   function renderBookings() {
     const tbody = document.getElementById("student-bookings-tbody");
     tbody.innerHTML = bookings.map(b => {
-      let pill = `<span class="pill pill-hold">🔒 Holding</span>`;
+      let pill = `<span class="pill pill-hold">Holding</span>`;
       let acts = `
-        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'released')">📱 สแกน QR ปลดเงิน</button>
-        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'refunded')">🚨 ขอคืนเงิน</button>
+        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
+        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
       `;
       if (b.status === "released") { pill = `<span class="pill pill-ok">✅ Released</span>`; acts = `<span style="color:var(--muted); font-size:12px;">เสร็จสิ้น</span>`; }
       if (b.status === "refunded") { pill = `<span class="pill pill-bad">↩️ คืนเงินแล้ว</span>`; acts = `<span style="color:var(--muted); font-size:12px;">คืนเงิน 100%</span>`; }
