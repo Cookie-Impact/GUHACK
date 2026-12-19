@@ -722,6 +722,9 @@
       </div>
       <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
       <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
+      <label class="form-lbl">อัปโหลดรูปภาพห้องพัก / อาคาร (เลือกได้หลายรูป)</label>
+      <input type="file" id="new-dorm-imgs" accept="image/*" multiple onchange="previewOwnerDormImgs(event)" style="margin-bottom:10px; font-size:13px;" />
+      <div id="owner-img-preview" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
       <button class="btn btn-primary" onclick="addDorm()">บันทึกและเปิดรับจอง</button>
     </div>
   </section>
@@ -1412,7 +1415,7 @@
     const firstAvail = currentDorm.tiers.findIndex(t => t.avail > 0);
     selectedTierIdx = firstAvail >= 0 ? firstAvail : 0;
 
-    const photos = [currentDorm.img, ...extraGallery];
+    const photos = currentDorm.gallery && currentDorm.gallery.length ? currentDorm.gallery : [currentDorm.img, ...extraGallery];
     document.getElementById("m-img").src = photos[0];
     document.getElementById("m-thumbs").innerHTML = photos.map((src, i) => `
       <img class="thumb-mini ${i === 0 ? 'active' : ''}" src="${src}" onclick="selectPhoto('${src}', this)" />
@@ -1926,24 +1929,51 @@
     }).join("");
   }
 
+  let ownerUploadedImgs = [];
+  function previewOwnerDormImgs(e) {
+    const files = Array.from(e.target.files || []).slice(0, 5);
+    ownerUploadedImgs = [];
+    const box = document.getElementById("owner-img-preview");
+    box.innerHTML = "";
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        ownerUploadedImgs.push(ev.target.result);
+        box.insertAdjacentHTML("beforeend", `<img src="${ev.target.result}" style="width:76px; height:54px; object-fit:cover; border-radius:8px; border:1px solid var(--line);" />`);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function addDorm() {
     const name = document.getElementById("new-name").value.trim();
-    if (!name) return showToast("⚠️ กรุณากรอกชื่อหอพัก");
+    if (!name) return showToast("กรุณากรอกชื่อหอพัก");
     const zone = document.getElementById("new-zone").value;
+    const price = Number(document.getElementById("new-price").value) || 4000;
+    const deposit = Number(document.getElementById("new-deposit").value) || 2500;
+    const coverImg = ownerUploadedImgs[0] || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80";
+    const gallery = ownerUploadedImgs.length ? [...ownerUploadedImgs] : [coverImg, ...extraGallery];
     dorms.unshift({
-      id: Date.now(), name, zone,
-      price: Number(document.getElementById("new-price").value) || 4000,
-      deposit: Number(document.getElementById("new-deposit").value) || 2500,
+      id: Date.now(), name, zone, price, deposit,
       rating: "5.0", reviews: 1, avail: 4,
       distance: "ใกล้ประตู" + zone + " มข.",
-      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "📶 Wi-Fi", "🔒 Safe Escrow"],
+      img: coverImg,
+      gallery,
+      amens: ["แอร์", "Wi-Fi", "Safe Escrow"],
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4720° N, 102.8239° E",
-      reviewText: "“หอพักใหม่ที่เพิ่งยืนยันตัวตนผ่าน หอชัวร์ @ KKU”"
+      tiers: [
+        { id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบพร้อมอยู่", price, deposit, avail: 4 }
+      ],
+      userReviews: [
+        { name: "นักศึกษา มข.", stay: "เพิ่งเปิดใหม่ • ล่าสุด", stars: 5, text: "หอพักใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับ DormTrust ครับ" }
+      ]
     });
     saveState();
     document.getElementById("new-name").value = "";
-    showToast(`✅ เพิ่ม "${name}" แล้ว! สลับไปหน้านักศึกษาเพื่อดูหอใหม่ได้เลย`);
+    document.getElementById("new-dorm-imgs").value = "";
+    document.getElementById("owner-img-preview").innerHTML = "";
+    ownerUploadedImgs = [];
+    showToast(`เพิ่ม "${name}" พร้อมรูปภาพแล้ว สลับไปหน้าค้นหาหอพักเพื่อดูได้เลย`);
   }
 
   function testSlip(mode) {
