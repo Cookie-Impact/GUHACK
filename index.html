@@ -910,6 +910,19 @@
       font-size: 12.5px;
     }
 
+    .auth-tabs { display: flex; background: #f1f5f9; padding: 4px; border-radius: 12px; gap: 4px; margin-bottom: 16px; }
+    .auth-tab {
+      flex: 1; border: none; background: transparent; color: var(--muted); padding: 9px 12px;
+      border-radius: 9px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: 0.15s;
+    }
+    .auth-tab.active { background: #fff; color: var(--ink); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
+    .role-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .role-pick-card {
+      border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; cursor: pointer; transition: 0.15s; background: #fff;
+    }
+    .role-pick-card:hover { border-color: #cbd5e1; background: var(--bg-soft); }
+    .role-pick-card.active { border-color: var(--primary); background: var(--primary-soft); }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -1375,7 +1388,7 @@
     <div class="sub-tabs" id="sub-tabs"></div>
     <div class="nav-right-actions">
       <button id="plan-nav-btn" class="plan-nav-btn" onclick="openPlanModal()">แพลนสมาชิก</button>
-      <button id="kyc-nav-btn" class="kyc-btn" onclick="openKycModal()">ยืนยันตัวตน (e-KYC)</button>
+      <button id="kyc-nav-btn" class="kyc-btn" onclick="openAuthModal('login')">เข้าสู่ระบบ / สมัครสมาชิก</button>
     </div>
   </div>
 </nav>
@@ -2007,6 +2020,17 @@
       </div>
       <div class="booking-card" id="m-booking-box"></div>
     </div>
+  </div>
+</div>
+
+<!-- AUTH (SIGN UP / LOG IN) MODAL -->
+<div id="auth-modal" class="modal-bg" onclick="if(event.target===this) closeAuthModal()">
+  <div class="kyc-modal-card" style="max-width:460px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 id="auth-modal-title" style="font-size:18px;">เข้าสู่ระบบ TeeYoo</h3>
+      <button class="btn btn-ghost" style="padding:4px 10px; min-height:32px;" onclick="closeAuthModal()">✕</button>
+    </div>
+    <div id="auth-modal-body"></div>
   </div>
 </div>
 
@@ -4287,15 +4311,157 @@
   let kycState = JSON.parse(localStorage.getItem("dormtrust_kyc_v1") || "null") || { verified: false, type: "thaid", name: "", ref: "" };
   let selectedKycType = "thaid";
 
+  // --- AUTH (SIGN UP / LOG IN) + e-KYC INTEGRATION ---
+  const AUTH_KEY = "teeyoo_auth_user_v1";
+  let authUser = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+  let authMode = "login";
+  let signupRole = "student"; // 'student' (ผู้เช่า) | 'owner' (ผู้ปล่อยเช่า)
+
+  function saveAuthUser() {
+    try {
+      if (authUser) localStorage.setItem(AUTH_KEY, JSON.stringify(authUser));
+      else localStorage.removeItem(AUTH_KEY);
+    } catch (e) {}
+  }
+
+  function openAuthModal(mode = "login") {
+    authMode = authUser ? "profile" : mode;
+    renderAuthModal();
+    document.getElementById("auth-modal").classList.add("open");
+  }
+  function closeAuthModal() { document.getElementById("auth-modal")?.classList.remove("open"); }
+
+  function renderAuthModal() {
+    const title = document.getElementById("auth-modal-title");
+    const body = document.getElementById("auth-modal-body");
+    if (!body) return;
+
+    if (authUser && authMode === "profile") {
+      const roleTxt = authUser.role === "owner" ? "ผู้ปล่อยเช่า (Owner)" : "ผู้เช่า (Tenant)";
+      title.textContent = "บัญชีผู้ใช้งาน TeeYoo";
+      body.innerHTML = `
+        <div class="audit-card" style="margin-bottom:14px;">
+          <strong style="font-size:15px; display:block;">${esc(authUser.name)}</strong>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">${esc(authUser.email)} • ${roleTxt}</div>
+          <div style="margin-top:8px;">
+            <span class="pill ${kycState.verified ? 'pill-ok' : 'pill-hold'}">${kycState.verified ? `✔ ยืนยัน e-KYC แล้ว (${kycState.ref})` : 'ยังไม่ยืนยัน e-KYC'}</span>
+          </div>
+        </div>
+        ${!kycState.verified ? `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="closeAuthModal(); openKycModal();">ยืนยันตัวตน e-KYC / KYB ตอนนี้</button>` : `<button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="closeAuthModal(); openKycModal();">ดูข้อมูลใบรับรอง e-KYC</button>`}
+        <button class="btn btn-rose" style="width:100%;" onclick="logoutUser()">ออกจากระบบ (Log Out)</button>
+      `;
+      return;
+    }
+
+    title.textContent = authMode === "signup" ? "สมัครสมาชิก TeeYoo" : "เข้าสู่ระบบ TeeYoo";
+    const tabsHtml = `
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab ${authMode === 'login' ? 'active' : ''}" onclick="authMode='login'; renderAuthModal();">เข้าสู่ระบบ (Log In)</button>
+        <button type="button" class="auth-tab ${authMode === 'signup' ? 'active' : ''}" onclick="authMode='signup'; renderAuthModal();">สมัครสมาชิก (Sign Up)</button>
+      </div>
+    `;
+
+    if (authMode === "login") {
+      body.innerHTML = `
+        ${tabsHtml}
+        <label class="form-lbl">อีเมล หรือ เบอร์โทรศัพท์</label>
+        <input class="form-ctrl" type="text" id="login-email" placeholder="name@example.com หรือ 08x-xxx-xxxx" />
+        <label class="form-lbl">รหัสผ่าน</label>
+        <input class="form-ctrl" type="password" id="login-pass" placeholder="กรอกรหัสผ่าน" />
+        <button class="btn btn-primary" style="width:100%; margin-bottom:12px;" onclick="submitLogin()">เข้าสู่ระบบ</button>
+        <div style="border-top:1px solid var(--line); padding-top:12px;">
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px; text-align:center;">เข้าสู่ระบบด่วนสำหรับทดสอบ Demo</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button type="button" class="btn btn-ghost" style="font-size:12px;" onclick="quickDemoLogin('student')">บัญชีผู้เช่า (Demo)</button>
+            <button type="button" class="btn btn-ghost" style="font-size:12px;" onclick="quickDemoLogin('owner')">บัญชีผู้ปล่อยเช่า (Demo)</button>
+          </div>
+        </div>
+      `;
+    } else {
+      body.innerHTML = `
+        ${tabsHtml}
+        <label class="form-lbl">คุณต้องการสมัครในฐานะใด?</label>
+        <div class="role-pick-grid">
+          <div class="role-pick-card ${signupRole === 'student' ? 'active' : ''}" onclick="signupRole='student'; renderAuthModal();">
+            <strong style="font-size:13.5px; display:block;">ผู้เช่า</strong>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">นศ. / คนทำงาน / ผู้ปกครอง ค้นหาและจองฟรี 0 บ.</div>
+          </div>
+          <div class="role-pick-card ${signupRole === 'owner' ? 'active' : ''}" onclick="signupRole='owner'; renderAuthModal();">
+            <strong style="font-size:13.5px; display:block;">ผู้ปล่อยเช่า</strong>
+            <div style="font-size:11px; color:var(--muted); margin-top:2px;">เจ้าของหอ / คอนโด / บ้านเช่า ลงประกาศ & ดูสถิติ</div>
+          </div>
+        </div>
+        <label class="form-lbl">ชื่อ-นามสกุล หรือ ชื่อโครงการ</label>
+        <input class="form-ctrl" type="text" id="signup-name" placeholder="${signupRole === 'owner' ? 'เช่น บ้านกังสดาล เรสซิเดนซ์' : 'เช่น นายธนกฤต ใจดี'}" />
+        <label class="form-lbl">อีเมล หรือ เบอร์โทรศัพท์</label>
+        <input class="form-ctrl" type="text" id="signup-email" placeholder="name@example.com" />
+        <label class="form-lbl">รหัสผ่าน</label>
+        <input class="form-ctrl" type="password" id="signup-pass" placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" />
+        <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:500; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" id="signup-kyc-now" checked />
+          ยืนยันตัวตน e-KYC / KYB ต่อทันทีเพื่อรับป้าย Verified
+        </label>
+        <button class="btn btn-primary" style="width:100%;" onclick="submitSignup()">สมัครสมาชิกเป็น${signupRole === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'}</button>
+      `;
+    }
+  }
+
+  function submitLogin() {
+    const email = (document.getElementById("login-email")?.value || "").trim();
+    if (!email) return showToast("กรุณากรอกอีเมลหรือเบอร์โทรศัพท์");
+    const isOwner = email.toLowerCase().includes("owner") || email.toLowerCase().includes("dorm") || currentRole === "owner";
+    authUser = { name: email.split("@")[0] || "ผู้ใช้งาน TeeYoo", email, role: isOwner ? "owner" : "student" };
+    saveAuthUser();
+    updateKycNavBtn();
+    closeAuthModal();
+    switchRole(authUser.role);
+    showToast(`เข้าสู่ระบบสำเร็จในฐานะ${authUser.role === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'}`);
+  }
+
+  function quickDemoLogin(role) {
+    authUser = role === "owner"
+      ? { name: "บ้านกังสดาล เรสซิเดนซ์", email: "owner@teeyoo.th", role: "owner" }
+      : { name: "ธนกฤต (ผู้เช่า)", email: "thanakrit@kkumail.com", role: "student" };
+    saveAuthUser();
+    updateKycNavBtn();
+    closeAuthModal();
+    switchRole(role);
+    showToast(`เข้าสู่ระบบ Demo (${authUser.name}) แล้ว`);
+  }
+
+  function submitSignup() {
+    const name = (document.getElementById("signup-name")?.value || "").trim();
+    const email = (document.getElementById("signup-email")?.value || "").trim();
+    if (!name || !email) return showToast("กรุณากรอกชื่อและอีเมลให้ครบถ้วน");
+    const doKyc = document.getElementById("signup-kyc-now")?.checked;
+    authUser = { name, email, role: signupRole };
+    kycState.name = name;
+    saveAuthUser();
+    updateKycNavBtn();
+    closeAuthModal();
+    switchRole(signupRole);
+    showToast(`สมัครสมาชิกสำเร็จ (${signupRole === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'})`);
+    if (doKyc) setTimeout(() => openKycModal(), 250);
+  }
+
+  function logoutUser() {
+    authUser = null;
+    saveAuthUser();
+    updateKycNavBtn();
+    closeAuthModal();
+    showToast("ออกจากระบบเรียบร้อยแล้ว");
+  }
+
   function updateKycNavBtn() {
     const btn = document.getElementById("kyc-nav-btn");
     if (!btn) return;
-    if (kycState.verified) {
-      btn.className = "kyc-btn verified";
-      btn.textContent = `✔ e-KYC Verified (${kycState.ref})`;
+    if (authUser) {
+      btn.className = kycState.verified ? "kyc-btn verified" : "kyc-btn";
+      const roleShort = authUser.role === "owner" ? "ผู้ปล่อยเช่า" : "ผู้เช่า";
+      btn.textContent = `${kycState.verified ? '✔ ' : ''}${authUser.name} (${roleShort})`;
     } else {
       btn.className = "kyc-btn";
-      btn.textContent = "ยืนยันตัวตน (e-KYC)";
+      btn.textContent = "เข้าสู่ระบบ / สมัครสมาชิก";
     }
   }
 
