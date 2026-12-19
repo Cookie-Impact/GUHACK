@@ -2006,6 +2006,10 @@
           <strong style="font-size:13.5px;">ยืนยันสิทธิ์นักศึกษา (รองรับทุกมหาวิทยาลัยทั่วไทย)</strong>
           <div style="font-size:11.5px; color:var(--muted);">เชื่อมอีเมลสถาบัน (@kkumail, @cmu, @psu, @chula ฯลฯ) + บัตร นศ.</div>
         </div>
+        <div class="kyc-option ${selectedKycType === 'tenant' ? 'active' : ''}" onclick="selectedKycType='tenant'; renderKycStep(1);">
+          <strong style="font-size:13.5px;">ผู้เข้าอยู่ปัจจุบัน (Tenant KYC — ขายสัญญา & รีวิวจริง)</strong>
+          <div style="font-size:11.5px; color:var(--muted);">ยืนยันบัตร ปชช. + สัญญาเช่าปัจจุบัน / เลขห้องพัก ป้องกันมิจฉาชีพแอบอ้างขายสัญญา</div>
+        </div>
         <div class="kyc-option ${selectedKycType === 'owner_kyb' ? 'active' : ''}" onclick="selectedKycType='owner_kyb'; renderKycStep(1);">
           <strong style="font-size:13.5px;">เจ้าของหอพัก / นิติบุคคล (KYB Verification)</strong>
           <div style="font-size:11.5px; color:var(--muted);">ยืนยันบัตร ปชช. + ใบอนุญาตประกอบกิจการหอพัก + พิกัด GPS จริง</div>
@@ -2021,19 +2025,26 @@
         <div class="face-scan-box">
           <div class="face-ring">◉</div>
           <strong>กำลังเตรียมสแกนใบหน้า (Face Liveness Check)</strong>
-          <div style="font-size:11.5px; color:#94a3b8; margin-top:4px;">ตรวจสอบเทียบกับฐานข้อมูล ${selectedKycType === 'owner_kyb' ? 'กรมการปกครอง + ใบอนุญาตหอพัก' : 'ThaiD กรมการปกครอง'}</div>
+          <div style="font-size:11.5px; color:#94a3b8; margin-top:4px;">ตรวจสอบเทียบกับฐานข้อมูล ${selectedKycType === 'owner_kyb' ? 'กรมการปกครอง + ใบอนุญาตหอพัก' : selectedKycType === 'tenant' ? 'ThaiD + สัญญาเช่าห้องพักปัจจุบัน' : 'ThaiD กรมการปกครอง'}</div>
         </div>
         <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="completeKyc()">ยืนยันสแกนใบหน้าสำเร็จ (จำลอง e-KYC)</button>
         <button class="btn btn-ghost" style="width:100%;" onclick="renderKycStep(1)">← ย้อนกลับ</button>
       `;
     } else if (step === "done") {
+      const typeLabel = {
+        thaid: "บุคคลทั่วไป / ผู้ปกครอง (ThaiD)",
+        univ: "นักศึกษาทุกสถาบัน (University KYC)",
+        tenant: "ผู้เข้าอยู่ปัจจุบัน (Tenant KYC)",
+        owner_kyb: "เจ้าของหอพัก (KYB)"
+      }[kycState.type] || "e-KYC Verified";
       body.innerHTML = `
         <div style="background:var(--emerald-bg); border:1px solid #a7f3d0; color:var(--emerald); padding:16px; border-radius:14px; margin-bottom:14px;">
           <strong style="font-size:15px;">✔ ยืนยันตัวตน e-KYC สำเร็จแล้ว</strong>
           <div style="font-size:12.5px; color:var(--ink); margin-top:6px;">
+            • ประเภท: <strong>${typeLabel}</strong><br/>
             • ผู้ถือสิทธิ์: <strong>${kycState.name}</strong><br/>
             • รหัสอ้างอิง: <strong>${kycState.ref}</strong><br/>
-            • สิทธิ์การใช้งาน: จองหอ Safe Escrow ทั่วประเทศ, แชท และซื้อ-ขายสัญญา 3 ฝ่าย
+            • สิทธิ์การใช้งาน: จองหอ Safe Escrow ทั่วประเทศ, แชท, รีวิวจริง และซื้อ-ขายสัญญา 3 ฝ่าย
           </div>
         </div>
         <div style="display:flex; gap:8px;">
