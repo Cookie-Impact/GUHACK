@@ -487,11 +487,132 @@
     .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .sum-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12px; color: var(--muted); }
     .sum-box strong { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
-    .ocr-progress { display: none; background: var(--blue-bg); border: 1px solid #bfdbfe; color: var(--blue); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px; }
+    .ocr-progress { display: none; background: var(--blue-bg); border: 1px solid #bfdbfe; color: var(--blue); border-radius: 12px; padding: 11px 14px; font-size: 12.5px; margin-bottom: 12px; }
     .ocr-bar-bg { height: 6px; background: #dbeafe; border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .ocr-bar-fill { height: 100%; width: 0%; background: var(--blue); transition: width 0.2s; }
-    .hl-risk { background: #ffe4e6; color: #9f1239; font-weight: 600; padding: 1px 4px; border-radius: 4px; border-bottom: 2px solid #e11d48; }
-    .nlp-preview { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 12.5px; line-height: 1.7; margin-bottom: 12px; max-height: 150px; overflow-y: auto; }
+    .hl-risk { background: #ffe4e6; color: #9f1239; font-weight: 600; padding: 1px 5px; border-radius: 4px; border-bottom: 2px solid #e11d48; transition: 0.2s; }
+    .hl-risk.hl-focus { background: #e11d48; color: #fff; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.24); }
+    .nlp-preview { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.75; margin-bottom: 14px; max-height: 165px; overflow-y: auto; scroll-behavior: smooth; }
+
+    /* AI Contract Verifier — Split Screen & Polish */
+    .doc-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 58%, #3f1d18 100%);
+      color: #fff; border-radius: 18px; padding: 20px 24px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .doc-hero h2 { font-size: 19px; font-weight: 700; margin-bottom: 4px; color: #fff; }
+    .doc-hero p { font-size: 12.5px; color: #cbd5e1; max-width: 640px; }
+    .doc-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .doc-badge {
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 999px;
+    }
+    .doc-layout {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 20px; align-items: start;
+    }
+    @media (max-width: 920px) { .doc-layout { grid-template-columns: 1fr; } }
+
+    .doc-dropzone {
+      border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 18px 16px;
+      text-align: center; background: var(--bg-soft); cursor: pointer;
+      transition: border-color 0.18s, background 0.18s, transform 0.18s; margin-bottom: 12px;
+    }
+    .doc-dropzone:hover, .doc-dropzone.dragover {
+      border-color: var(--primary); background: var(--primary-soft);
+    }
+    .doc-drop-icon {
+      width: 42px; height: 42px; border-radius: 12px; margin: 0 auto 8px;
+      background: #fff; border: 1px solid var(--line); color: var(--primary);
+      display: grid; place-items: center; font-size: 20px; box-shadow: var(--shadow-sm);
+    }
+    .doc-img-wrap {
+      display: none; position: relative; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--line); margin-bottom: 12px; background: #0f172a; max-height: 180px;
+    }
+    .doc-img-wrap img { width: 100%; max-height: 180px; object-fit: contain; display: block; opacity: 0.94; }
+    .doc-img-remove {
+      position: absolute; top: 8px; right: 8px; border: none; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8); color: #fff; font-family: inherit; font-size: 11px;
+      padding: 4px 10px; cursor: pointer; z-index: 3;
+    }
+    .doc-scan-line {
+      display: none; position: absolute; left: 0; right: 0; height: 3px; z-index: 2;
+      background: linear-gradient(90deg, transparent, #38bdf8, transparent);
+      box-shadow: 0 0 12px #38bdf8; animation: docScanMove 1.4s ease-in-out infinite;
+    }
+    .doc-img-wrap.scanning .doc-scan-line { display: block; }
+    @keyframes docScanMove { 0% { top: 4%; } 50% { top: 94%; } 100% { top: 4%; } }
+
+    .doc-label-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    }
+    .doc-meta-tools { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+    .doc-clear-btn {
+      border: none; background: transparent; color: var(--rose); font-family: inherit;
+      font-size: 11.5px; font-weight: 600; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+    }
+    .doc-clear-btn:hover { background: var(--rose-bg); }
+    .doc-preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .doc-preset-chip {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 6px 11px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .doc-preset-chip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    .doc-empty { text-align: center; padding: 18px 8px; }
+    .doc-empty-icon {
+      width: 54px; height: 54px; border-radius: 16px; margin: 0 auto 12px;
+      background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 24px;
+    }
+    .doc-checklist-preview {
+      text-align: left; margin-top: 16px; display: grid; gap: 8px;
+    }
+    .doc-check-row {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; font-size: 12.5px;
+    }
+    .doc-check-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--primary); flex-shrink: 0;
+    }
+
+    .score-header {
+      display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px;
+      border: 1px solid var(--line); background: var(--bg-soft); margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .score-ring-wrap { position: relative; width: 74px; height: 74px; flex-shrink: 0; }
+    .score-ring-wrap svg { transform: rotate(-90deg); width: 74px; height: 74px; }
+    .score-ring-val {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; line-height: 1.05;
+    }
+    .score-ring-val strong { font-size: 19px; font-weight: 700; }
+    .score-ring-val span { font-size: 10px; color: var(--muted); }
+
+    .audit-item.clickable { cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .audit-item.clickable:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(225, 29, 72, 0.12); }
+    .law-chip {
+      display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600;
+      padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .doc-action-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .doc-script-box {
+      margin-top: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 13px; font-size: 12px; color: var(--ink); line-height: 1.65; white-space: pre-line;
+    }
+
+    @media print {
+      body * { visibility: hidden !important; }
+      #doc-result-inline, #doc-result-inline * { visibility: visible !important; }
+      #doc-result-inline {
+        position: fixed; left: 0; top: 0; width: 100%; padding: 18px; background: #fff;
+      }
+      .no-print { display: none !important; }
+    }
 
     /* Sponsored Badge & Dismissible Side Banners */
     .badge-ad {
@@ -883,26 +1004,82 @@
   </section>
   <!-- VIEW 7: AI DOCUMENT & CONTRACT VERIFIER -->
   <section id="view-doccheck" class="view">
-    <h2 style="margin-bottom:6px;">ตรวจสอบและสรุปเอกสารสัญญาเช่า (AI Contract Verifier)</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">วางข้อความสัญญาเช่าหรืออัปโหลดรูปถ่ายเอกสาร — ระบบใช้ Thai OCR + Thai Legal NLP สรุปสาระสำคัญและตรวจข้อสัญญาเอาเปรียบตามประกาศ สคบ.</p>
+    <div class="doc-hero">
+      <div>
+        <h2>ตรวจสอบสัญญาเช่าหอพักด้วย AI (Contract Verifier)</h2>
+        <p>อัปโหลดรูปถ่าย แคปหน้าจอ (กด Ctrl+V วางได้เลย) หรือวางข้อความสัญญา — ระบบใช้ Thai OCR + Legal NLP ตรวจจุดเอาเปรียบตามประกาศ สคบ. แบบเรียลไทม์</p>
+      </div>
+      <div class="doc-badges">
+        <span class="doc-badge">Thai OCR</span>
+        <span class="doc-badge">ตรวจ 5 เกณฑ์ สคบ.</span>
+        <span class="doc-badge">ร่างข้อความต่อรองอัตโนมัติ</span>
+      </div>
+    </div>
 
-    <div class="surface" style="max-width:680px; margin:0 auto;">
-      <label class="form-lbl">วางเนื้อหาสัญญาเช่าหอพัก / เอกสารที่ต้องการตรวจ</label>
-      <textarea id="doc-input" class="form-ctrl" rows="7" placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มโหลดตัวอย่างด้านล่างเพื่อทดสอบ..."></textarea>
+    <div class="doc-layout">
+      <!-- LEFT: INPUT & UPLOAD -->
+      <div class="surface">
+        <div id="doc-dropzone" class="doc-dropzone"
+             onclick="document.getElementById('doc-file').click()"
+             ondragover="event.preventDefault(); this.classList.add('dragover');"
+             ondragleave="this.classList.remove('dragover');"
+             ondrop="handleDocDrop(event)">
+          <div class="doc-drop-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+          </div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--ink);">ลากรูปสัญญาเช่ามาวางที่นี่ หรือคลิกเลือกไฟล์</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">รองรับ JPG, PNG, TXT • หรือกด <strong>Ctrl+V</strong> เพื่อวางรูปแคปหน้าจอจาก LINE ได้ทันที</div>
+          <input type="file" id="doc-file" accept="image/*,.txt" onchange="handleDocFile(event)" style="display:none;" />
+        </div>
 
-      <label class="form-lbl">หรืออัปโหลดรูปถ่ายสัญญาภาษาไทย (สแกนด้วย Thai OCR จริง)</label>
-      <input type="file" id="doc-file" accept="image/*,.txt" onchange="handleDocFile(event)" style="margin-bottom:10px; font-size:13px;" />
-      <div id="ocr-progress" class="ocr-progress">
-        <div id="ocr-status">กำลังเตรียมระบบ Thai OCR (tha+eng)...</div>
-        <div class="ocr-bar-bg"><div id="ocr-bar" class="ocr-bar-fill"></div></div>
+        <div id="doc-img-wrap" class="doc-img-wrap">
+          <img id="doc-img-preview" alt="ตัวอย่างเอกสารสัญญาเช่า" />
+          <div class="doc-scan-line"></div>
+          <button type="button" class="doc-img-remove" onclick="clearDocImage()">✕ ลบรูป</button>
+        </div>
+
+        <div id="ocr-progress" class="ocr-progress">
+          <div id="ocr-status">กำลังเตรียมระบบ Thai OCR (tha+eng)...</div>
+          <div class="ocr-bar-bg"><div id="ocr-bar" class="ocr-bar-fill"></div></div>
+        </div>
+
+        <div class="doc-label-row">
+          <label class="form-lbl" for="doc-input" style="margin-bottom:0;">เนื้อหาสัญญาเช่าหอพัก</label>
+          <div class="doc-meta-tools">
+            <span id="doc-char-count">0 ตัวอักษร</span>
+            <button type="button" class="doc-clear-btn" onclick="clearDocInput()">ล้างข้อความ</button>
+          </div>
+        </div>
+        <textarea id="doc-input" class="form-ctrl" rows="8"
+                  oninput="updateDocCharCount()"
+                  placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มตัวอย่างด้านล่างเพื่อลองทดสอบระบบ..."></textarea>
+
+        <div class="doc-preset-row">
+          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('risky')">ลองสัญญามีจุดเสี่ยง (ผิด สคบ.)</button>
+          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('fair')">ลองสัญญามาตรฐานเป็นธรรม</button>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" onclick="analyzeContractDoc()">วิเคราะห์สัญญาเช่าด้วย AI</button>
       </div>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('risky')">ตัวอย่าง: สัญญามีจุดเสี่ยง (ผิดเกณฑ์ สคบ.)</button>
-        <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('fair')">ตัวอย่าง: สัญญามาตรฐานเป็นธรรม</button>
+      <!-- RIGHT: LIVE AI ANALYSIS RESULT -->
+      <div id="doc-result-panel" class="surface">
+        <div id="doc-empty" class="doc-empty">
+          <div class="doc-empty-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <h3 style="font-size:16px; margin-bottom:4px;">พร้อมช่วยตรวจสัญญาเช่าก่อนเซ็น</h3>
+          <p style="font-size:12.5px; color:var(--muted);">เลือกอัปโหลดรูปสัญญาหรือกดปุ่มตัวอย่างฝั่งซ้าย ผลวิเคราะห์จะแสดงที่นี่ทันที</p>
+          <div class="doc-checklist-preview">
+            <div class="doc-check-row"><span class="doc-check-dot">1</span><div><strong>อัตราค่าไฟฟ้า–ค่าน้ำ</strong> <span style="color:var(--muted);">เช็คว่าบวกเกินอัตราการไฟฟ้า/ประปาหรือไม่</span></div></div>
+            <div class="doc-check-row"><span class="doc-check-dot">2</span><div><strong>เงินประกัน &amp; ค่าเช่าล่วงหน้า</strong> <span style="color:var(--muted);">ตาม สคบ. รวมกันต้องไม่เกิน 1 เดือน</span></div></div>
+            <div class="doc-check-row"><span class="doc-check-dot">3</span><div><strong>สิทธิ์ล็อกห้อง / ตัดน้ำตัดไฟ</strong> <span style="color:var(--muted);">ห้ามเขียนข้อสัญญาล็อกห้องโดยพลการ</span></div></div>
+            <div class="doc-check-row"><span class="doc-check-dot">4</span><div><strong>ระยะเวลาคืนเงินประกัน</strong> <span style="color:var(--muted);">ต้องคืนภายใน 7 วันหลังย้ายออก</span></div></div>
+            <div class="doc-check-row"><span class="doc-check-dot">5</span><div><strong>ความปลอดภัยข้อมูล (PDPA)</strong> <span style="color:var(--muted);">ห้ามยึดหรือฝากบัตรประชาชนตัวจริง</span></div></div>
+          </div>
+        </div>
+        <div id="doc-result-inline" style="display:none;"></div>
       </div>
-
-      <button class="btn btn-primary" style="width:100%;" onclick="analyzeContractDoc()">วิเคราะห์และสรุปเอกสารด้วย AI</button>
     </div>
   </section>
   <!-- VIEW 8: OWNER PROMOTE / ADS MANAGER -->
@@ -2745,23 +2922,96 @@
   }
 
   // --- REAL THAI OCR (Tesseract.js) + THAI LEGAL NLP CONTRACT VERIFIER ---
+  let lastNegotiationText = "";
+
+  function updateDocCharCount() {
+    const val = document.getElementById("doc-input")?.value || "";
+    const el = document.getElementById("doc-char-count");
+    if (el) el.textContent = `${val.length.toLocaleString()} ตัวอักษร`;
+  }
+
+  function clearDocImage() {
+    const wrap = document.getElementById("doc-img-wrap");
+    const img = document.getElementById("doc-img-preview");
+    const fileInput = document.getElementById("doc-file");
+    if (wrap) { wrap.style.display = "none"; wrap.classList.remove("scanning"); }
+    if (img) img.removeAttribute("src");
+    if (fileInput) fileInput.value = "";
+  }
+
+  function clearDocInput() {
+    const input = document.getElementById("doc-input");
+    if (input) input.value = "";
+    updateDocCharCount();
+    clearDocImage();
+    const empty = document.getElementById("doc-empty");
+    const inline = document.getElementById("doc-result-inline");
+    if (empty) empty.style.display = "block";
+    if (inline) { inline.style.display = "none"; inline.innerHTML = ""; }
+  }
+
+  function showDocImagePreview(file) {
+    const wrap = document.getElementById("doc-img-wrap");
+    const img = document.getElementById("doc-img-preview");
+    if (!wrap || !img) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      img.src = ev.target.result;
+      wrap.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleDocDrop(e) {
+    e.preventDefault();
+    document.getElementById("doc-dropzone")?.classList.remove("dragover");
+    const file = e.dataTransfer?.files?.[0];
+    if (file) processDocFile(file);
+  }
+
+  document.addEventListener("paste", e => {
+    const view = document.getElementById("view-doccheck");
+    if (!view || !view.classList.contains("active")) return;
+    const items = e.clipboardData?.items || [];
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          showToast("รับรูปจากคลิปบอร์ดแล้ว กำลังสแกน Thai OCR...");
+          processDocFile(file);
+          return;
+        }
+      }
+    }
+  });
+
   async function handleDocFile(e) {
-    const f = e.target.files[0];
-    if (!f) return;
+    const f = e.target.files?.[0];
+    if (f) await processDocFile(f);
+  }
+
+  async function processDocFile(f) {
     if (f.type === "text/plain" || f.name.endsWith(".txt")) {
+      clearDocImage();
       const txt = await f.text();
       document.getElementById("doc-input").value = txt;
+      updateDocCharCount();
       analyzeContractDoc();
       return;
     }
+    showDocImagePreview(f);
+    const wrap = document.getElementById("doc-img-wrap");
     const prog = document.getElementById("ocr-progress");
     const status = document.getElementById("ocr-status");
     const bar = document.getElementById("ocr-bar");
+    if (wrap) wrap.classList.add("scanning");
     prog.style.display = "block";
     bar.style.width = "10%";
-    status.textContent = `กำลังอ่านตัวอักษรภาษาไทยจาก "${f.name}" ด้วย Thai OCR...`;
+    status.textContent = `กำลังอ่านตัวอักษรภาษาไทยจาก "${f.name || 'ภาพจากคลิปบอร์ด'}" ด้วย Thai OCR...`;
 
     if (typeof Tesseract === "undefined") {
+      if (wrap) wrap.classList.remove("scanning");
       prog.style.display = "none";
       showToast("ไม่พบเอนจิน OCR (กรุณาเชื่อมต่ออินเทอร์เน็ต) — ใช้ข้อความตัวอย่างแทนได้");
       return;
@@ -2779,33 +3029,73 @@
         }
       });
       const extracted = (result.data.text || "").replace(/\s+\n/g, "\n").trim();
+      if (wrap) wrap.classList.remove("scanning");
       prog.style.display = "none";
       if (!extracted) {
         showToast("ไม่พบข้อความในภาพ กรุณาลองภาพที่คมชัดขึ้น");
         return;
       }
       document.getElementById("doc-input").value = extracted;
+      updateDocCharCount();
       showToast("สแกน Thai OCR สำเร็จ กำลังวิเคราะห์ข้อสัญญาด้วย NLP");
       analyzeContractDoc();
     } catch (err) {
+      if (wrap) wrap.classList.remove("scanning");
       prog.style.display = "none";
       showToast("สแกน OCR ไม่สำเร็จ กรุณาลองไฟล์รูปภาพที่ชัดเจนกว่านี้");
     }
   }
 
   function loadDocPreset(type) {
+    clearDocImage();
     const el = document.getElementById("doc-input");
     if (type === "risky") {
       el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 12,600 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย และต้องฝากบัตรประชาชนตัวจริงไว้กับหอพัก หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมด ตัดน้ำตัดไฟ และเข้าล็อกห้องได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
     } else {
       el.value = "สัญญาเช่าหอพักมาตรฐาน สคบ. อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 6 เดือน เก็บเงินประกัน 1 เดือน (4,200 บาท) อัตราค่าไฟฟ้าตามมิเตอร์การไฟฟ้า (ไม่เกินอัตราจริง) ค่าน้ำประปา 22 บาท/หน่วย ผู้เช่าสามารถบอกเลิกสัญญาก่อนกำหนดได้โดยแจ้งล่วงหน้า 30 วัน ผู้ให้เช่าจะตรวจสอบสภาพห้องเทียบกับหลักฐานวันเข้าอยู่และคืนเงินประกันภายใน 7 วัน";
     }
+    updateDocCharCount();
     analyzeContractDoc();
+  }
+
+  function focusClause(ruleId) {
+    const preview = document.getElementById("nlp-preview-box");
+    if (!preview) return;
+    preview.querySelectorAll(".hl-risk").forEach(el => el.classList.remove("hl-focus"));
+    const matches = preview.querySelectorAll(`.hl-risk[data-rule="${ruleId}"]`);
+    if (matches.length) {
+      matches.forEach(el => el.classList.add("hl-focus"));
+      matches[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function copyNegotiationScript() {
+    if (!lastNegotiationText) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastNegotiationText).then(() => {
+        showToast("คัดลอกข้อความขอต่อรองแล้ว นำไปส่งให้เจ้าของหอได้เลย");
+      }).catch(() => {
+        showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกจากกล่องข้อความ");
+      });
+    } else {
+      showToast("คัดลอกข้อความจากกล่องด้านล่างได้เลย");
+    }
+  }
+
+  function toggleScriptBox() {
+    const box = document.getElementById("doc-script-box");
+    if (!box) return;
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  }
+
+  function printDocReport() {
+    window.print();
   }
 
   function analyzeContractDoc() {
     const text = (document.getElementById("doc-input").value || "").trim();
-    const out = document.getElementById("doc-result");
+    const out = document.getElementById("doc-result-inline");
+    const empty = document.getElementById("doc-empty");
     if (!text) return showToast("กรุณาวางข้อความสัญญาหรืออัปโหลดรูปภาพก่อนวิเคราะห์");
 
     // Thai Legal NLP Entity Extraction
@@ -2814,44 +3104,59 @@
     const elecMatch = text.match(/ค่าไฟ(?:ฟ้า)?\s*(\d+(?:\.\d+)?)\s*บาท/);
     const waterMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*(\d+(?:\.\d+)?)\s*บาท/);
 
-    // 6-Dimension OCPB Unfair Clause NLP Rules
+    // 5-Dimension OCPB Unfair Clause NLP Rules
     const rules = [
       {
+        id: "util",
         title: "อัตราค่าไฟฟ้า–ค่าน้ำ (ประกาศ สคบ.)",
         hit: (elecMatch && parseFloat(elecMatch[1]) > 7.5) || (waterMatch && parseFloat(waterMatch[1]) > 25),
         weight: 22,
+        lawRef: "เกณฑ์ สคบ.: คิดตามอัตราจริงของการไฟฟ้า/ประปา",
+        negotiate: "ขอปรับอัตราค่าน้ำ-ค่าไฟให้เป็นไปตามมิเตอร์และอัตราจริงตามประกาศ สคบ.",
         regex: /(ค่าไฟ(?:ฟ้า)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย|ค่าน้ำ(?:ประปา)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย)/g,
         badMsg: `พบอัตรา${elecMatch && parseFloat(elecMatch[1]) > 7.5 ? 'ค่าไฟ ' + elecMatch[1] + ' บ.' : ''} ${waterMatch && parseFloat(waterMatch[1]) > 25 ? 'ค่าน้ำ ' + waterMatch[1] + ' บ.' : ''} สูงเกินอัตราการไฟฟ้า/ประปา (ขัดประกาศ สคบ.)`,
         okMsg: "อัตราค่าน้ำ-ค่าไฟอยู่ในเกณฑ์เหมาะสมตามประกาศ สคบ."
       },
       {
+        id: "deposit",
         title: "เงินประกัน & ค่าเช่าล่วงหน้า",
         hit: /(เงินประกัน\s*[2-9]\s*เดือน|ล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*3\s*เดือน|12,600)/.test(text),
         weight: 20,
+        lawRef: "เกณฑ์ สคบ.: เงินประกัน + ล่วงหน้ารวมไม่เกิน 1 เดือน",
+        negotiate: "ขอปรับยอดเงินประกันและค่าเช่าล่วงหน้าให้รวมกันไม่เกิน 1 เดือนตามเกณฑ์ สคบ.",
         regex: /(เงินประกัน\s*[2-9]\s*เดือน|ค่าเช่าล่วงหน้า\s*[1-9]\s*เดือน|รวม\s*12,600\s*บาท)/g,
         badMsg: "เรียกเก็บเงินประกัน + ล่วงหน้ารวมเกิน 1 เดือน (ขัดประกาศ สคบ. ธุรกิจให้เช่าอาคาร)",
         okMsg: "เรียกเก็บเงินประกันไม่เกินเกณฑ์กฎหมาย"
       },
       {
+        id: "lockout",
         title: "สิทธิ์ล็อกห้อง / ตัดน้ำตัดไฟโดยพลการ",
         hit: /(ล็อกห้อง|ตัดน้ำ|ตัดไฟ|ไม่ต้องแจ้งล่วงหน้า|ขนย้ายทรัพย์สิน)/.test(text),
         weight: 22,
+        lawRef: "เกณฑ์ สคบ.: ห้ามตัดน้ำไฟหรือล็อกห้องโดยไม่แจ้งล่วงหน้า",
+        negotiate: "ขอตัดเงื่อนไขการตัดน้ำ-ตัดไฟหรือเข้าล็อกห้องโดยไม่แจ้งล่วงหน้าออก",
         regex: /(ตัดน้ำตัดไฟ|เข้าล็อกห้องได้ทันที|ล็อกห้อง|ไม่ต้องแจ้งล่วงหน้า|ขนย้ายทรัพย์สิน)/g,
         badMsg: "พบข้อสัญญาให้สิทธิ์ตัดน้ำ-ตัดไฟหรือล็อกห้องโดยไม่แจ้งล่วงหน้า (ผิดกฎหมาย สคบ.)",
         okMsg: "ไม่พบข้อสัญญาตัดน้ำ-ตัดไฟหรือล็อกห้องโดยพลการ"
       },
       {
+        id: "refund",
         title: "การยึดเงินประกัน & ระยะเวลาคืนเงิน",
         hit: /(ยึดเงินประกันทั้งหมด|ไม่คืนเงินประกัน|คืนเงินประกันภายใน\s*(15|30|45|60)\s*วัน)/.test(text),
         weight: 18,
+        lawRef: "เกณฑ์ สคบ.: คืนเงินประกันภายใน 7 วันหลังย้ายออก",
+        negotiate: "ขอระบุระยะเวลาคืนเงินประกันภายใน 7 วันหลังตรวจรับห้องเรียบร้อย",
         regex: /(ยึดเงินประกันทั้งหมด|ไม่คืนเงินประกัน|คืนเงินประกันภายใน\s*(?:15|30|45|60)\s*วัน)/g,
         badMsg: "พบเงื่อนไขยึดประกันทั้งหมด หรือคืนเงินเกิน 7 วันหลังย้ายออก (สคบ. กำหนดคืนภายใน 7 วัน)",
         okMsg: "คืนเงินประกันภายใน 7 วันอย่างเป็นธรรม"
       },
       {
+        id: "pdpa",
         title: "การเก็บเอกสารส่วนบุคคลเกินจำเป็น (PDPA)",
         hit: /(บัตรประชาชนตัวจริง|ยึดบัตรประชาชน|ฝากบัตรประชาชน)/.test(text),
         weight: 18,
+        lawRef: "เกณฑ์ PDPA: ใช้สำเนาขีดคร่อมเท่านั้น ห้ามยึดตัวจริง",
+        negotiate: "ขอใช้สำเนาบัตรประชาชนพร้อมเซ็นรับรองสำเนาแทนการฝากบัตรตัวจริง",
         regex: /(ฝากบัตรประชาชนตัวจริง|ยึดบัตรประชาชนตัวจริง|บัตรประชาชนตัวจริง)/g,
         badMsg: "ห้ามยึดหรือฝากบัตรประชาชนตัวจริงไว้กับหอพัก เสี่ยงละเมิด PDPA และถูกสวมสิทธิ์",
         okMsg: "ไม่พบเงื่อนไขยึดบัตรประชาชนตัวจริง"
@@ -2863,19 +3168,43 @@
     rules.forEach(r => {
       if (r.hit) {
         penalty += r.weight;
-        highlighted = highlighted.replace(r.regex, m => `<span class="hl-risk">${m}</span>`);
+        highlighted = highlighted.replace(r.regex, m => `<span class="hl-risk" data-rule="${r.id}">${m}</span>`);
       }
     });
     const fairnessScore = Math.max(0, 100 - penalty);
-    const issueCount = rules.filter(r => r.hit).length;
+    const badRules = rules.filter(r => r.hit);
+    const issueCount = badRules.length;
+    const scoreColor = fairnessScore >= 80 ? "var(--emerald)" : fairnessScore >= 50 ? "var(--amber)" : "var(--rose)";
+    const scoreLabel = fairnessScore >= 80 ? "สัญญาเป็นธรรม ปลอดภัย" : fairnessScore >= 50 ? "ควรเจรจาปรับแก้บางข้อ" : "ความเสี่ยงสูง ผิดเกณฑ์ สคบ.";
+    const circ = 2 * Math.PI * 30;
+    const dashOffset = circ * (1 - fairnessScore / 100);
+
+    lastNegotiationText = issueCount > 0
+      ? `สวัสดีครับ/ค่ะ สนใจเช่าห้องพักและได้อ่านร่างสัญญาเช่าแล้วครับ อยากรบกวนสอบถามว่าสามารถปรับเงื่อนไขบางข้อให้ตรงตามประกาศ สคบ. ได้ไหมครับ:\n` +
+        badRules.map((r, i) => `${i + 1}. ${r.negotiate}`).join("\n") +
+        `\nหากตกลงกันได้ พร้อมดำเนินการจองผ่านระบบ Safe Escrow ของหอชัวร์ได้เลยครับ ขอบคุณครับ`
+      : "";
 
     out.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-        <div>
-          <h3 style="font-size:16px;">ผลวิเคราะห์ด้วย Thai Legal NLP</h3>
-          <span style="font-size:12px; color:var(--muted);">คะแนนความเป็นธรรมของสัญญา: <strong style="color:${fairnessScore >= 80 ? 'var(--emerald)' : 'var(--rose)'};">${fairnessScore}/100</strong></span>
+      <div class="score-header">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 74 74">
+            <circle cx="37" cy="37" r="30" fill="none" stroke="#e2e8f0" stroke-width="7"></circle>
+            <circle cx="37" cy="37" r="30" fill="none" stroke="${scoreColor}" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"></circle>
+          </svg>
+          <div class="score-ring-val">
+            <strong style="color:${scoreColor};">${fairnessScore}</strong>
+            <span>/ 100</span>
+          </div>
         </div>
-        <span class="pill ${issueCount === 0 ? 'pill-ok' : 'pill-bad'}">${issueCount === 0 ? '✔ ผ่านเกณฑ์มาตรฐาน สคบ.' : `พบข้อเอาเปรียบ ${issueCount} จุด`}</span>
+        <div style="flex:1; min-width:180px;">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <h3 style="font-size:15.5px; margin:0;">${scoreLabel}</h3>
+            <span class="pill ${issueCount === 0 ? 'pill-ok' : 'pill-bad'}">${issueCount === 0 ? '✔ ผ่านเกณฑ์ สคบ.' : `พบจุดเสี่ยง ${issueCount} ข้อ`}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted);">วิเคราะห์ด้วย Thai Legal NLP ครอบคลุม 5 หมวดประกาศ สคบ. ${issueCount > 0 ? '• คลิกที่จุดเสี่ยงด้านล่างเพื่อเน้นข้อความในสัญญา' : ''}</div>
+        </div>
       </div>
 
       <div class="summary-grid">
@@ -2886,12 +3215,15 @@
       </div>
 
       <div style="font-size:12px; font-weight:600; margin-bottom:5px;">ข้อความสัญญาที่ตรวจพบจุดเสี่ยง (NLP Highlight):</div>
-      <div class="nlp-preview">${highlighted}</div>
+      <div id="nlp-preview-box" class="nlp-preview">${highlighted}</div>
 
       <div style="margin-bottom:12px;">
         ${rules.map(r => `
-          <div class="audit-item ${r.hit ? 'audit-bad' : 'audit-ok'}">
-            <div><strong>${r.hit ? '✕' : '✔'} ${r.title}:</strong> ${r.hit ? r.badMsg : r.okMsg}</div>
+          <div class="audit-item ${r.hit ? 'audit-bad clickable' : 'audit-ok'}" ${r.hit ? `onclick="focusClause('${r.id}')" title="คลิกเพื่อไฮไลต์ข้อความจุดเสี่ยงในสัญญา"` : ''}>
+            <div style="flex:1;">
+              <div><strong>${r.hit ? '✕' : '✔'} ${r.title}:</strong> ${r.hit ? r.badMsg : r.okMsg}</div>
+              <span class="law-chip">${r.lawRef}</span>
+            </div>
           </div>
         `).join("")}
       </div>
@@ -2900,9 +3232,20 @@
         <strong>คำแนะนำจาก AI:</strong> ${issueCount > 0
           ? "ตรวจพบข้อสัญญาที่อาจเอาเปรียบผู้เช่าตามประกาศ สคบ. แนะนำให้เจรจาขอปรับแก้จุดที่ไฮไลต์สีแดงก่อนลงนาม และจองผ่าน Safe Escrow"
           : "สัญญาฉบับนี้มีเงื่อนไขเป็นธรรมและสอดคล้องกับประกาศ สคบ. สามารถลงนามได้อย่างมั่นใจ"}
+        <div class="doc-action-bar no-print">
+          ${issueCount > 0 ? `<button type="button" class="btn btn-primary" style="font-size:12px; padding:7px 12px;" onclick="copyNegotiationScript()">คัดลอกข้อความขอต่อรองเจ้าของหอ</button>` : ''}
+          ${issueCount > 0 ? `<button type="button" class="btn btn-ghost" style="font-size:12px; padding:7px 12px;" onclick="toggleScriptBox()">ดูข้อความต่อรอง</button>` : ''}
+          <button type="button" class="btn btn-ghost" style="font-size:12px; padding:7px 12px;" onclick="printDocReport()">พิมพ์ / บันทึก PDF</button>
+        </div>
+        ${issueCount > 0 ? `<div id="doc-script-box" class="doc-script-box" style="display:none;">${lastNegotiationText}</div>` : ''}
       </div>
     `;
-    document.getElementById("doc-modal").classList.add("open");
+
+    if (empty) empty.style.display = "none";
+    out.style.display = "block";
+    if (window.innerWidth <= 920) {
+      document.getElementById("doc-result-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
   function closeDocModal() { document.getElementById("doc-modal").classList.remove("open"); }
 
