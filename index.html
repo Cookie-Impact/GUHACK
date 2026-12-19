@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>หอชัวร์ @ KKU (DormTrust) — เว็บหาหอพักรอบ มข. ปลอดภัยด้วย Safe Escrow</title>
+  <title>ปวดคอ — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร ปลอดภัยด้วย Safe Escrow</title>
+  <meta name="description" content="ปวดคอ แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร หอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม โฮมออฟฟิศ ปลอดภัยด้วย e-KYC, Safe Escrow และ AI ตรวจสัญญาเช่า" />
+  <meta name="theme-color" content="#a73b24" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ปวดคอ — แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร" />
+  <meta property="og:description" content="เช่าหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และโฮมออฟฟิศ ปลอดภัยด้วย Safe Escrow และ AI ตรวจสัญญา" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a73b24'/%3E%3Cstop offset='1' stop-color='%23e05a3a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='26' font-weight='700'%3Eปค%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -514,12 +520,12 @@
       main { margin: 18px auto 30px; padding: 0 14px; }
       .section-head { flex-direction: column; align-items: flex-start; gap: 10px; }
       .section-head h2 { font-size: 18px; }
-      .zone-pills {
+      .zone-pills, .prop-type-bar {
         width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
         -webkit-overflow-scrolling: touch; scrollbar-width: none;
       }
-      .zone-pills::-webkit-scrollbar { display: none; }
-      .zone-pill { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; }
+      .zone-pills::-webkit-scrollbar, .prop-type-bar::-webkit-scrollbar { display: none; }
+      .zone-pill, .ptype-pill { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; }
 
       .dorm-grid { grid-template-columns: 1fr; gap: 16px; }
       .surface { padding: 16px; }
@@ -745,6 +751,29 @@
       background: #f59e0b; color: #fff; font-size: 11px; font-weight: 700;
       padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
+    .badge-type {
+      background: rgba(15, 23, 42, 0.82); color: #fff; font-size: 10.5px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px; backdrop-filter: blur(4px);
+    }
+    .prop-type-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .ptype-pill {
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: 0.16s;
+    }
+    .ptype-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .ptype-pill.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .doc-mode-tabs {
+      display: flex; gap: 6px; background: #f1f5f9; padding: 4px; border-radius: 12px; margin-bottom: 12px;
+    }
+    .doc-mode-btn {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      padding: 7px 10px; border-radius: 9px; font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.15s;
+    }
+    .doc-mode-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.08); }
     .badge-stack { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; align-items: center; }
     .side-ad {
       position: fixed; bottom: 22px; right: 22px; width: 288px; z-index: 60;
@@ -946,6 +975,158 @@
       font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px;
       border: 2px solid #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); white-space: nowrap;
     }
+
+    /* =====================================================================
+       COMPREHENSIVE RESPONSIVE SYSTEM (Tablet <=1024px, Mobile <=760px, XS <=480px)
+       ===================================================================== */
+    html, body { overflow-x: hidden; max-width: 100%; }
+    button, a, .dorm-card, .tool-card, .qfilter-chip, .zone-pill { touch-action: manipulation; }
+    body.has-compare .side-ad-right { bottom: 86px; }
+
+    @media (max-width: 1024px) {
+      .nav-inner { padding: 10px 16px; gap: 10px; }
+      .sub-tabs { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .sub-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { white-space: nowrap; padding: 7px 11px; font-size: 12.5px; }
+      .trust-strip { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .doc-layout { grid-template-columns: 1fr; }
+      .chat-layout { grid-template-columns: 260px minmax(0, 1fr); height: 560px; }
+      .chat-info-pane { display: none !important; }
+    }
+
+    @media (max-width: 760px) {
+      body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+      .mobile-bottom-nav {
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+        overflow-x: auto; scrollbar-width: none;
+      }
+      .mobile-bottom-nav::-webkit-scrollbar { display: none; }
+      .mobile-nav-item { min-width: 64px; flex-shrink: 0; white-space: nowrap; font-size: 10.5px; padding: 7px 4px; }
+
+      /* Role Bar & Navbar */
+      .role-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; }
+      .role-btn { padding: 6px 8px; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nav-inner { flex-wrap: nowrap; padding: 10px 12px; gap: 8px; }
+      .brand { min-width: 0; }
+      .brand-icon { width: 34px; height: 34px; flex-shrink: 0; }
+      .brand-text strong { font-size: 15.5px; white-space: nowrap; }
+      .brand-text span { font-size: 10.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+      .kyc-btn { font-size: 11px; padding: 6px 10px; flex-shrink: 0; }
+
+      /* Home Page: Trust Strip, Zone Insight, Toolbar, Map */
+      .trust-strip {
+        display: flex; overflow-x: auto; gap: 10px; padding-bottom: 4px; margin-bottom: 14px;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .trust-strip::-webkit-scrollbar { display: none; }
+      .trust-step { min-width: 260px; flex: 0 0 82%; scroll-snap-align: start; padding: 11px 13px; }
+
+      .zone-insight { padding: 11px 13px; gap: 8px; }
+      .zone-insight-meta { gap: 8px; font-size: 11.5px; }
+
+      .browse-toolbar { padding: 10px 12px; gap: 10px; flex-direction: column; align-items: stretch; }
+      .toolbar-left {
+        flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .toolbar-left::-webkit-scrollbar { display: none; }
+      .toolbar-left .result-count, .toolbar-left .qfilter-chip { white-space: nowrap; flex-shrink: 0; }
+      .toolbar-right { width: 100%; justify-content: space-between; }
+      .sort-select { flex: 1; min-width: 0; font-size: 12.5px; padding: 7px 10px; }
+      .view-toggle { flex-shrink: 0; }
+      #kku-map { height: 380px; }
+
+      /* Dorm Cards */
+      .card-actions { gap: 6px; }
+      .mini-act { padding: 7px 6px; font-size: 11.5px; }
+      .card-footer { gap: 10px; }
+
+      /* AI Contract Verifier */
+      .doc-hero { padding: 16px; border-radius: 14px; gap: 10px; }
+      .doc-hero h2 { font-size: 16.5px; }
+      .doc-hero p { font-size: 12px; }
+      .doc-dropzone { padding: 14px 12px; }
+      .doc-preset-row { gap: 6px; }
+      .doc-preset-chip { flex: 1 1 auto; justify-content: center; font-size: 11.5px; padding: 7px 10px; }
+      .score-header { padding: 12px; gap: 12px; }
+      .doc-action-bar { flex-direction: column; }
+      .doc-action-bar .btn { width: 100%; justify-content: center; }
+
+      /* Facebook Messenger Chat (Full-height Mobile Master-Detail) */
+      .chat-layout {
+        grid-template-columns: 1fr !important;
+        height: calc(100dvh - 180px); min-height: 440px; max-height: 640px;
+        border-radius: 14px;
+      }
+      .chat-list-head { padding: 12px 14px 8px; font-size: 18px; }
+      .chat-messages { max-height: none; flex: 1; padding: 12px; }
+      .msg-row { max-width: 88%; }
+      .msg { font-size: 13px; padding: 8px 12px; }
+      .quick-replies {
+        flex-wrap: nowrap; overflow-x: auto; padding: 7px 10px 4px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .quick-replies::-webkit-scrollbar { display: none; }
+      .qr-chip { white-space: nowrap; flex-shrink: 0; }
+      .chat-input-bar { padding: 8px 10px 10px; gap: 6px; }
+      .chat-input-bar input[type="text"] { font-size: 14px; padding: 9px 13px; }
+
+      /* Modals as Smooth Mobile Bottom Sheets */
+      .kyc-modal-card {
+        border-radius: 22px 22px 0 0; max-width: 100% !important;
+        max-height: 90dvh; overflow-y: auto;
+        padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+      .modal-lg { max-height: 92dvh; }
+      #room-3d-stage, #pano-stage { height: 230px !important; }
+
+      /* Floating Compare Bar & Sponsored Ad (Zero Overlap) */
+      .compare-bar {
+        left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between; border-radius: 14px; padding: 9px 12px; font-size: 12px;
+      }
+      .side-ad-right {
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        left: 12px; right: 12px; width: auto;
+      }
+      body.has-compare .side-ad-right { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+      .toast { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+    @media (max-width: 440px) {
+      .brand-text span { display: none; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .utility-grid { grid-template-columns: repeat(2, 1fr); }
+      .kpi-row { grid-template-columns: 1fr 1fr; }
+      .search-hero h1 { font-size: 19px; }
+      .form-ctrl, .bar-field input, .bar-field select { font-size: 16px; }
+    }
+
+    /* Production Site Footer */
+    .site-footer {
+      background: #0f172a; color: #cbd5e1; margin-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto; padding: 36px 20px 24px;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px;
+    }
+    @media (max-width: 820px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .footer-inner { grid-template-columns: 1fr; padding: 28px 16px 20px; } }
+    .footer-col h4 { color: #fff; font-size: 13.5px; margin-bottom: 10px; }
+    .footer-col p { font-size: 12.5px; color: #94a3b8; line-height: 1.6; }
+    .footer-links { list-style: none; display: grid; gap: 6px; }
+    .footer-links button, .footer-links a {
+      background: none; border: none; padding: 0; color: #94a3b8; font-family: inherit;
+      font-size: 12.5px; cursor: pointer; text-align: left; text-decoration: none; transition: color 0.15s;
+    }
+    .footer-links button:hover, .footer-links a:hover { color: #fff; }
+    .footer-bottom {
+      max-width: 1180px; margin: 0 auto; padding: 14px 20px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      font-size: 12px; color: #64748b;
+    }
   </style>
 </head>
 <body>
@@ -953,12 +1134,12 @@
 <!-- TOP ROLE SWITCHER -->
 <div class="role-bar">
   <div class="role-bar-inner">
-    <span><strong>สลับบทบาทผู้ใช้งาน (Demo):</strong></span>
+    <span><strong>โหมดการใช้งาน:</strong></span>
     <div class="role-pills">
-      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">นักศึกษา / ผู้เช่า</button>
-      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / บุคคลทั่วไป</button>
-      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของหอพัก (KYB)</button>
-      <button class="role-btn" onclick="resetDemoData()" title="ล้างข้อมูลกลับค่าเริ่มต้น" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">↺ รีเซ็ต Demo</button>
+      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">ผู้เช่า (นศ. / คนทำงาน)</button>
+      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / องค์กร</button>
+      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของทรัพย์ / นายหน้า (KYB)</button>
+      <button class="role-btn" onclick="resetDemoData()" title="คืนค่าข้อมูลเริ่มต้น" style="border-color:rgba(248,113,113,0.35); color:#fca5a5;">รีเซ็ตข้อมูล</button>
     </div>
   </div>
 </div>
@@ -967,10 +1148,10 @@
 <nav class="navbar">
   <div class="nav-inner">
     <a class="brand" href="#">
-      <div class="brand-icon" style="font-size:15px; font-weight:700;">DT</div>
+      <div class="brand-icon" style="font-size:15px; font-weight:700;">ปค</div>
       <div class="brand-text">
-        <strong>DormTrust (หอชัวร์)</strong>
-        <span>ที่พักปลอดภัยด้วย e-KYC & Safe Escrow</span>
+        <strong>ปวดคอ</strong>
+        <span>เช่าอสังหาครบวงจรด้วย e-KYC & Safe Escrow</span>
       </div>
     </a>
     <div class="sub-tabs" id="sub-tabs"></div>
@@ -981,21 +1162,22 @@
 <!-- HERO SEARCH -->
 <div id="search-hero" class="search-hero">
   <div class="search-hero-inner">
-    <h1 id="hero-title">ค้นหาหอพักรอบ มข. ที่ผ่านการยืนยันตัวตนจริง</h1>
-    <p>จองอย่างมั่นใจด้วยระบบ <strong>Safe Escrow (Hold เงินมัดจำ)</strong> โอนให้เจ้าของหอเมื่อสแกน QR เช็กอินหน้าหอจริงเท่านั้น</p>
+    <h1 id="hero-title">ค้นหาอสังหาให้เช่าที่ผ่านการยืนยันตัวตนจริง</h1>
+    <p>เช่าหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และโฮมออฟฟิศ ด้วยระบบ <strong>Safe Escrow (Hold เงินมัดจำ)</strong> โอนให้เจ้าของทรัพย์เมื่อสแกน QR ตรวจรับหน้างานจริงเท่านั้น</p>
 
     <div class="booking-bar">
       <div class="bar-field">
-        <label>ค้นหาชื่อหอพัก / ทำเล</label>
-        <input type="text" id="q-search" placeholder="เช่น กังสดาล, หลังมอ, สามเหลี่ยม..." oninput="renderDorms()" />
+        <label>ค้นหาชื่อโครงการ / ทำเล / ประเภททรัพย์</label>
+        <input type="text" id="q-search" placeholder="เช่น คอนโด กังสดาล, บ้านเดี่ยว, ทาวน์โฮม, โฮมออฟฟิศ..." oninput="renderDorms()" />
       </div>
       <div class="bar-field">
-        <label>งบประมาณ / เดือน</label>
+        <label>งบประมาณค่าเช่า / เดือน</label>
         <select id="q-price" onchange="renderDorms()">
-          <option value="all">ทุกราคา</option>
-          <option value="3800">ไม่เกิน 3,800 บ.</option>
-          <option value="4500">ไม่เกิน 4,500 บ.</option>
-          <option value="5000">4,500 บ. ขึ้นไป</option>
+          <option value="all">ทุกราคาเช่า</option>
+          <option value="5000">ไม่เกิน 5,000 บ.</option>
+          <option value="10000">ไม่เกิน 10,000 บ.</option>
+          <option value="20000">ไม่เกิน 20,000 บ.</option>
+          <option value="20001">20,000 บ. ขึ้นไป</option>
         </select>
       </div>
       <button class="btn btn-primary" style="border-radius:12px; padding:0 22px;" onclick="renderDorms()">ค้นหา</button>
@@ -1004,37 +1186,22 @@
 </div>
 
 <main>
-  <!-- VIEW 1: BROWSE DORMS -->
+  <!-- VIEW 1: BROWSE RENTAL PROPERTIES -->
   <section id="view-browse" class="view active">
-    <!-- Safe Escrow 3-Step Trust Strip -->
-    <div class="trust-strip">
-      <div class="trust-step">
-        <div class="trust-num">1</div>
-        <div>
-          <strong>หอพักผ่านการยืนยันตัวตนจริง (KYB)</strong>
-          <span>ตรวจเอกสารเจ้าของหอและพิกัดหน้างานจริงรอบ มข. ป้องกันหอปลอมและบัญชีม้า</span>
-        </div>
-      </div>
-      <div class="trust-step">
-        <div class="trust-num">2</div>
-        <div>
-          <strong>Hold เงินมัดจำด้วย Safe Escrow</strong>
-          <span>เงินจองถูกพักไว้ในระบบกลาง ไม่โอนตรงเข้าบัญชีส่วนตัวก่อนเห็นห้องจริง</span>
-        </div>
-      </div>
-      <div class="trust-step">
-        <div class="trust-num">3</div>
-        <div>
-          <strong>สแกน QR หน้าหอจริงจึงปล่อยเงิน</strong>
-          <span>เช็กสภาพห้องตรงปกแล้วค่อยยืนยันรับห้อง หากไม่ตรงปกขอคืนเงินได้ 100%</span>
-        </div>
-      </div>
+    <!-- Property Type Filter Bar (Rental Only) -->
+    <div class="prop-type-bar" role="group" aria-label="ประเภทอสังหาริมทรัพย์ให้เช่า">
+      <button type="button" class="ptype-pill active" onclick="filterPropType('ทั้งหมด', this)">เช่าทั้งหมด</button>
+      <button type="button" class="ptype-pill" onclick="filterPropType('หอพัก', this)">หอพัก / อพาร์ตเมนต์</button>
+      <button type="button" class="ptype-pill" onclick="filterPropType('คอนโด', this)">คอนโดมิเนียม</button>
+      <button type="button" class="ptype-pill" onclick="filterPropType('บ้านเดี่ยว', this)">บ้านเดี่ยว</button>
+      <button type="button" class="ptype-pill" onclick="filterPropType('ทาวน์โฮม', this)">ทาวน์โฮม</button>
+      <button type="button" class="ptype-pill" onclick="filterPropType('อาคารพาณิชย์', this)">อาคารพาณิชย์ / โฮมออฟฟิศ</button>
     </div>
 
     <div class="section-head">
-      <h2>หอพักแนะนำรอบ มข. (Verified)</h2>
+      <h2>อสังหาให้เช่าแนะนำ (Verified)</h2>
       <div class="zone-pills">
-        <button class="zone-pill active" onclick="filterZone('ทั้งหมด', this)">ทั้งหมด</button>
+        <button class="zone-pill active" onclick="filterZone('ทั้งหมด', this)">ทุกทำเล</button>
         <button class="zone-pill" onclick="filterZone('หลังมอ', this)">หลังมอ</button>
         <button class="zone-pill" onclick="filterZone('กังสดาล', this)">กังสดาล</button>
         <button class="zone-pill" onclick="filterZone('โนนม่วง', this)">โนนม่วง</button>
@@ -1049,26 +1216,25 @@
     <!-- Sort, Quick Filters & View Toggle -->
     <div class="browse-toolbar">
       <div class="toolbar-left">
-        <span id="dorm-result-count" class="result-count">พบ 0 ที่พัก</span>
-        <button type="button" class="qfilter-chip" id="qf-avail" onclick="toggleQuickFilter('avail', this)">มีห้องว่าง</button>
+        <span id="dorm-result-count" class="result-count">พบ 0 รายการ</span>
+        <button type="button" class="qfilter-chip" id="qf-avail" onclick="toggleQuickFilter('avail', this)">ว่างพร้อมเข้าอยู่</button>
         <button type="button" class="qfilter-chip" id="qf-topRated" onclick="toggleQuickFilter('topRated', this)">รีวิว 4.8+</button>
         <button type="button" class="qfilter-chip" id="qf-parking" onclick="toggleQuickFilter('parking', this)">มีที่จอดรถ</button>
         <button type="button" class="qfilter-chip" id="qf-elevator" onclick="toggleQuickFilter('elevator', this)">มีลิฟต์</button>
         <button type="button" class="qfilter-chip" id="qf-pet" onclick="toggleQuickFilter('pet', this)">เลี้ยงสัตว์ได้</button>
-        <button type="button" class="qfilter-chip" id="qf-condo" onclick="toggleQuickFilter('condo', this)">คอนโด/ลอฟท์</button>
         <button type="button" class="qfilter-chip" id="qf-saved" onclick="toggleQuickFilter('saved', this)">ที่บันทึกไว้</button>
         <button type="button" class="qfilter-chip" onclick="resetFilters()" style="color:var(--primary); border-color:#fecaca;">ล้างตัวกรอง</button>
       </div>
       <div class="toolbar-right">
         <select id="q-sort" class="sort-select" onchange="activeSort = this.value; renderDorms();">
           <option value="recommended">เรียงตาม: แนะนำ</option>
-          <option value="price-asc">ราคา: ต่ำ - สูง</option>
-          <option value="price-desc">ราคา: สูง - ต่ำ</option>
+          <option value="price-asc">ค่าเช่า: ต่ำ - สูง</option>
+          <option value="price-desc">ค่าเช่า: สูง - ต่ำ</option>
           <option value="rating-desc">คะแนนรีวิวสูงสุด</option>
         </select>
         <div class="view-toggle" role="group" aria-label="สลับมุมมอง">
           <button type="button" id="mode-grid-btn" class="active" onclick="setBrowseMode('grid')">รายการ</button>
-          <button type="button" id="mode-map-btn" onclick="setBrowseMode('map')">แผนที่ มข.</button>
+          <button type="button" id="mode-map-btn" onclick="setBrowseMode('map')">แผนที่</button>
         </div>
       </div>
     </div>
@@ -1081,13 +1247,13 @@
 
   <!-- VIEW 2: MY BOOKINGS -->
   <section id="view-bookings" class="view">
-    <h2 style="margin-bottom:6px;">รายการจองห้อง & สัญญาที่ Hold เงินไว้</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">สแกน QR เช็กอินหน้าหอเพื่อปลดเงินให้เจ้าของหอ หรือแจ้งห้องไม่ตรงปกเพื่อขอคืนเงิน 100%</p>
+    <h2 style="margin-bottom:6px;">รายการจองเช่า &amp; สัญญาที่ Hold เงินไว้</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">สแกน QR ตรวจรับทรัพย์หน้างานจริงเพื่อปลดเงินให้เจ้าของทรัพย์ หรือแจ้งไม่ตรงปกเพื่อขอคืนเงิน 100%</p>
     <div class="surface">
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>รายการ / หอพัก</th><th>ประเภท</th><th>ยอด Hold</th><th>สถานะ</th><th>ดำเนินการ</th></tr>
+            <tr><th>รายการ / อสังหาให้เช่า</th><th>ประเภท</th><th>ยอด Hold</th><th>สถานะ</th><th>ดำเนินการ</th></tr>
           </thead>
           <tbody id="student-bookings-tbody"></tbody>
         </table>
@@ -1099,21 +1265,21 @@
   <section id="view-contracts" class="view">
     <div class="section-head">
       <div>
-        <h2>ตลาดขายสัญญาหอพัก (Safe 3-Party Transfer)</h2>
-        <p style="font-size:13px; color:var(--muted);">ซื้อ-ขายสัญญาหอพักแบบ <strong>Hold เงินกลาง</strong> เงินจะโอนให้ผู้ขายเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อสัญญาเท่านั้น</p>
+        <h2>ตลาดโอนสิทธิ์สัญญาเช่า (Safe 3-Party Lease Transfer)</h2>
+        <p style="font-size:13px; color:var(--muted);">โอนสิทธิ์สัญญาเช่าหอพัก คอนโด บ้านเช่า และโฮมออฟฟิศแบบ <strong>Hold เงินกลาง</strong> เงินจะโอนเมื่อเจ้าของทรัพย์อนุมัติเปลี่ยนชื่อสัญญาเท่านั้น</p>
       </div>
-      <button id="btn-open-sell" class="btn btn-primary" onclick="toggleSellForm()">+ ลงขายสัญญาหอของฉัน</button>
+      <button id="btn-open-sell" class="btn btn-primary" onclick="toggleSellForm()">+ ลงประกาศโอนสิทธิ์สัญญาเช่า</button>
     </div>
 
     <div id="sell-contract-form" class="surface" style="display:none; margin-bottom:20px; border-color:var(--primary);">
-      <h3 style="margin-bottom:10px;">ลงประกาศขายสัญญาหอพัก (สำหรับผู้เข้าอยู่ปัจจุบัน)</h3>
+      <h3 style="margin-bottom:10px;">ลงประกาศโอนสิทธิ์สัญญาเช่า (สำหรับผู้เช่าปัจจุบัน)</h3>
       <div class="grid-2">
         <div>
-          <label class="form-lbl">ชื่อหอพัก & เลขห้อง</label>
-          <input class="form-ctrl" type="text" id="sc-dorm" placeholder="เช่น บ้านกังสดาล เรสซิเดนซ์ ห้อง B-402" />
+          <label class="form-lbl">ชื่อโครงการ / ทรัพย์ &amp; เลขห้อง/บ้าน</label>
+          <input class="form-ctrl" type="text" id="sc-dorm" placeholder="เช่น คอนโด เดอะ เบส กังสดาล ห้อง B-402" />
         </div>
         <div>
-          <label class="form-lbl">โซนรอบ มข.</label>
+          <label class="form-lbl">ทำเล / โซน</label>
           <select class="form-ctrl" id="sc-zone">
             <option value="หลังมอ">หลังมอ</option>
             <option value="กังสดาล">กังสดาล</option>
@@ -1124,20 +1290,20 @@
         </div>
         <div>
           <label class="form-lbl">ค่าเช่า/เดือน (บาท)</label>
-          <input class="form-ctrl" type="number" id="sc-rent" value="4000" />
+          <input class="form-ctrl" type="number" id="sc-rent" value="6500" />
         </div>
         <div>
-          <label class="form-lbl">ราคาขายสัญญา / ค่าประกัน (บาท)</label>
-          <input class="form-ctrl" type="number" id="sc-price" value="3500" />
+          <label class="form-lbl">ยอดเงินประกันที่โอนสิทธิ์ (บาท)</label>
+          <input class="form-ctrl" type="number" id="sc-price" value="5000" />
         </div>
       </div>
-      <label class="form-lbl">เหตุผลที่ปล่อย & สัญญาคงเหลือ</label>
-      <input class="form-ctrl" type="text" id="sc-note" placeholder="เช่น ไปสหกิจศึกษา 4 เดือน สัญญาเหลือ 6 เดือน พร้อมย้ายเข้าทันที" />
-      <label class="form-lbl">อัปโหลดรูปห้องพัก (ไม่บังคับ)</label>
+      <label class="form-lbl">เหตุผลที่โอนสิทธิ์ &amp; สัญญาเช่าคงเหลือ</label>
+      <input class="form-ctrl" type="text" id="sc-note" placeholder="เช่น ย้ายที่ทำงาน สัญญาเหลือ 6 เดือน พร้อมย้ายเข้าทันที" />
+      <label class="form-lbl">อัปโหลดรูปทรัพย์ให้เช่า (ไม่บังคับ)</label>
       <input type="file" id="sc-img" accept="image/*" style="margin-bottom:14px; font-size:13px;" />
-      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">* ค่าธรรมเนียมบริการโอนสิทธิ์สัญญา 3 ฝ่าย <strong>150 บาท</strong> (หักจากยอดเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อและปลดเงินสำเร็จ — ผู้ซื้อไม่เสียค่าธรรมเนียม)</p>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">* ค่าธรรมเนียมบริการโอนสิทธิ์สัญญา 3 ฝ่าย <strong>150 บาท</strong> (หักจากยอดเมื่อเจ้าของทรัพย์อนุมัติเปลี่ยนชื่อและปลดเงินสำเร็จ — ผู้รับโอนไม่เสียค่าธรรมเนียม)</p>
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-primary" onclick="postContract()">บันทึกประกาศขายสัญญา</button>
+        <button class="btn btn-primary" onclick="postContract()">บันทึกประกาศโอนสิทธิ์สัญญา</button>
         <button class="btn btn-ghost" onclick="toggleSellForm()">ยกเลิก</button>
       </div>
     </div>
@@ -1145,12 +1311,12 @@
     <div id="contract-grid" class="dorm-grid"></div>
   </section>
 
-  <!-- VIEW 4: OWNER DASHBOARD (PER-DORM ANALYTICS + BEFORE/AFTER PROMO CHART) -->
+  <!-- VIEW 4: OWNER DASHBOARD (PER-PROPERTY ANALYTICS + BEFORE/AFTER PROMO CHART) -->
   <section id="view-owner-dash" class="view">
     <div class="section-head" style="margin-bottom:14px;">
       <div>
-        <h2>Owner Portal — สถิติหอพักของคุณ</h2>
-        <p style="font-size:13px; color:var(--muted);">ดูข้อมูลสถิติเฉพาะหอพักของคุณเอง (สลับดูแต่ละหอเพื่อ Demo ได้)</p>
+        <h2>Owner / Agent Portal — สถิติทรัพย์ให้เช่าของคุณ</h2>
+        <p style="font-size:13px; color:var(--muted);">ติดตามยอดเข้าชม การบันทึก และรายการ Hold เงินจองของทรัพย์แต่ละรายการแบบเรียลไทม์</p>
       </div>
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <select id="owner-dorm-select" class="form-ctrl" style="margin:0; width:auto; min-width:230px; font-weight:600;" onchange="renderOwnerDash()"></select>
@@ -1197,15 +1363,29 @@
     </div>
   </section>
 
-  <!-- VIEW 5: OWNER ADD DORM -->
+  <!-- VIEW 5: OWNER ADD RENTAL PROPERTY -->
   <section id="view-owner-add" class="view">
-    <h2 style="margin-bottom:14px;">ลงประกาศหอพักใหม่ (Verified Listing)</h2>
-    <div class="surface" style="max-width:580px;">
-      <label class="form-lbl">ชื่อหอพัก</label>
-      <input class="form-ctrl" type="text" id="new-name" placeholder="เช่น มอดินแดง เรสซิเดนซ์" />
+    <h2 style="margin-bottom:14px;">ลงประกาศอสังหาให้เช่าใหม่ (Verified Listing)</h2>
+    <div class="surface" style="max-width:600px;">
       <div class="grid-2">
         <div>
-          <label class="form-lbl">โซนรอบ มข.</label>
+          <label class="form-lbl">ชื่อโครงการ / ทรัพย์ให้เช่า</label>
+          <input class="form-ctrl" type="text" id="new-name" placeholder="เช่น บ้านเดี่ยว เดอะ ปาร์ค กังสดาล" />
+        </div>
+        <div>
+          <label class="form-lbl">ประเภทอสังหาริมทรัพย์</label>
+          <select class="form-ctrl" id="new-prop-type">
+            <option value="หอพัก">หอพัก / อพาร์ตเมนต์</option>
+            <option value="คอนโด">คอนโดมิเนียม</option>
+            <option value="บ้านเดี่ยว">บ้านเดี่ยว</option>
+            <option value="ทาวน์โฮม">ทาวน์โฮม</option>
+            <option value="อาคารพาณิชย์">อาคารพาณิชย์ / โฮมออฟฟิศ</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label class="form-lbl">ทำเล / โซน</label>
           <select class="form-ctrl" id="new-zone">
             <option value="หลังมอ">หลังมอ</option>
             <option value="กังสดาล">กังสดาล</option>
@@ -1215,12 +1395,20 @@
           </select>
         </div>
         <div>
-          <label class="form-lbl">ค่าเช่า (บาท/เดือน)</label>
-          <input class="form-ctrl" type="number" id="new-price" value="4000" />
+          <label class="form-lbl">พื้นที่ใช้สอย / ขนาดห้อง</label>
+          <input class="form-ctrl" type="text" id="new-size" value="32 ตร.ม." placeholder="เช่น 32 ตร.ม. หรือ 140 ตร.ม. (3 นอน 2 น้ำ)" />
         </div>
       </div>
-      <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
-      <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
+      <div class="grid-2">
+        <div>
+          <label class="form-lbl">ค่าเช่า (บาท/เดือน)</label>
+          <input class="form-ctrl" type="number" id="new-price" value="8500" />
+        </div>
+        <div>
+          <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
+          <input class="form-ctrl" type="number" id="new-deposit" value="8500" />
+        </div>
+      </div>
       <div class="grid-2">
         <div>
           <label class="form-lbl">ค่าน้ำ (บาท/หน่วย)</label>
@@ -1319,12 +1507,12 @@
   <section id="view-doccheck" class="view">
     <div class="doc-hero">
       <div>
-        <h2>ตรวจสอบสัญญาเช่าหอพักด้วย AI (Contract Verifier)</h2>
-        <p>อัปโหลดรูปถ่าย แคปหน้าจอ (กด Ctrl+V วางได้เลย) หรือวางข้อความสัญญา — ระบบใช้ Thai OCR + Legal NLP ตรวจจุดเอาเปรียบตามประกาศ สคบ. แบบเรียลไทม์</p>
+        <h2>ตรวจสอบสัญญาเช่าอสังหาด้วย AI (Contract Verifier)</h2>
+        <p>รองรับทั้งสัญญาเช่าหอพัก/อพาร์ตเมนต์ (เกณฑ์ สคบ.) และสัญญาเช่าคอนโด บ้านเดี่ยว ทาวน์โฮม โฮมออฟฟิศ — อัปโหลดรูป กด Ctrl+V วางภาพ หรือวางข้อความได้เลย</p>
       </div>
       <div class="doc-badges">
         <span class="doc-badge">Thai OCR</span>
-        <span class="doc-badge">ตรวจ 5 เกณฑ์ สคบ.</span>
+        <span class="doc-badge">2 โหมดสัญญาเช่า</span>
         <span class="doc-badge">ร่างข้อความต่อรองอัตโนมัติ</span>
       </div>
     </div>
@@ -1332,6 +1520,11 @@
     <div class="doc-layout">
       <!-- LEFT: INPUT & UPLOAD -->
       <div class="surface">
+        <div class="doc-mode-tabs" role="tablist">
+          <button type="button" class="doc-mode-btn active" id="doc-mode-dorm" onclick="setDocMode('dorm')">หอพัก / อพาร์ตเมนต์ (สคบ.)</button>
+          <button type="button" class="doc-mode-btn" id="doc-mode-prop" onclick="setDocMode('prop')">คอนโด / บ้าน / อาคารพาณิชย์</button>
+        </div>
+
         <div id="doc-dropzone" class="doc-dropzone"
              onclick="document.getElementById('doc-file').click()"
              ondragover="event.preventDefault(); this.classList.add('dragover');"
@@ -1357,7 +1550,7 @@
         </div>
 
         <div class="doc-label-row">
-          <label class="form-lbl" for="doc-input" style="margin-bottom:0;">เนื้อหาสัญญาเช่าหอพัก</label>
+          <label class="form-lbl" for="doc-input" style="margin-bottom:0;">เนื้อหาสัญญาเช่าอสังหาริมทรัพย์</label>
           <div class="doc-meta-tools">
             <span id="doc-char-count">0 ตัวอักษร</span>
             <button type="button" class="doc-clear-btn" onclick="clearDocInput()">ล้างข้อความ</button>
@@ -1368,8 +1561,9 @@
                   placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มตัวอย่างด้านล่างเพื่อลองทดสอบระบบ..."></textarea>
 
         <div class="doc-preset-row">
-          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('risky')">ลองสัญญามีจุดเสี่ยง (ผิด สคบ.)</button>
-          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('fair')">ลองสัญญามาตรฐานเป็นธรรม</button>
+          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('risky')">ตัวอย่าง: สัญญาหอพักมีจุดเสี่ยง</button>
+          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('propRisky')">ตัวอย่าง: สัญญาเช่าบ้าน/คอนโดมีจุดเสี่ยง</button>
+          <button type="button" class="doc-preset-chip" onclick="loadDocPreset('fair')">ตัวอย่าง: สัญญาเช่ามาตรฐานเป็นธรรม</button>
         </div>
 
         <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" onclick="analyzeContractDoc()">วิเคราะห์สัญญาเช่าด้วย AI</button>
@@ -1397,7 +1591,7 @@
   </section>
   <!-- VIEW 8: OWNER PROMOTE / ADS MANAGER -->
   <section id="view-owner-promo" class="view">
-    <h2 style="margin-bottom:6px;">โปรโมทหอพัก (DormTrust Ads)</h2>
+    <h2 style="margin-bottom:6px;">โปรโมททรัพย์ให้เช่า (ปวดคอ Ads)</h2>
     <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">เพิ่มการมองเห็นและยอดจองเร็วขึ้น เลือกรูปแบบและระยะเวลาโปรโมทได้ตามต้องการ</p>
 
     <div class="grid-2">
@@ -1443,6 +1637,45 @@
     </div>
   </section>
 </main>
+
+<!-- PRODUCTION FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div class="brand-icon" style="width:34px; height:34px; font-size:14px; font-weight:700;">ปค</div>
+        <strong style="color:#fff; font-size:16px;">ปวดคอ</strong>
+      </div>
+      <p>แพลตฟอร์มเช่าอสังหาริมทรัพย์ครบวงจร ทั้งหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และอาคารพาณิชย์ คุ้มครองเงินมัดจำทุกดีลด้วยระบบ Safe Escrow และ AI ตรวจสัญญาเช่า</p>
+    </div>
+    <div class="footer-col">
+      <h4>บริการหลัก</h4>
+      <ul class="footer-links">
+        <li><button type="button" onclick="switchView('browse')">ค้นหาอสังหาให้เช่า</button></li>
+        <li><button type="button" onclick="switchView('contracts')">โอนสิทธิ์สัญญาเช่า 3 ฝ่าย</button></li>
+        <li><button type="button" onclick="switchView('doccheck')">ตรวจสัญญาเช่าด้วย AI</button></li>
+        <li><button type="button" onclick="switchView('chat')">Safe Chat</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ความปลอดภัย &amp; นโยบาย</h4>
+      <ul class="footer-links">
+        <li><button type="button" onclick="openKycModal()">การยืนยันตัวตน e-KYC / KYB</button></li>
+        <li><button type="button" onclick="showToast('เงินมัดจำทุกดีลถูก Hold ไว้ในระบบกลางและคืนเงิน 100% หากทรัพย์ไม่ตรงปก')">นโยบายคุ้มครอง Safe Escrow</button></li>
+        <li><button type="button" onclick="showToast('ข้อมูลส่วนบุคคลได้รับการคุ้มครองตาม พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)')">นโยบายความเป็นส่วนตัว (PDPA)</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>ศูนย์ช่วยเหลือ</h4>
+      <p>แจ้งปัญหาประกาศไม่ตรงปก หรือสอบถามการใช้งานระบบได้ทุกวัน 08:00 - 22:00 น.</p>
+      <p style="margin-top:6px; color:#cbd5e1;">support@puadkor.th</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 ปวดคอ (Puadkor Rental Platform). สงวนลิขสิทธิ์.</span>
+    <span>e-KYC Verified • Safe Escrow Protection • PDPA Compliant</span>
+  </div>
+</footer>
 
 <!-- DISMISSIBLE SIDE AD BANNERS (LEFT & RIGHT) -->
 <div id="side-ad-left" class="side-ad side-ad-left"></div>
@@ -1490,9 +1723,12 @@
 
     <div class="modal-content">
       <div>
-        <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-          <span class="pill pill-ok">✔ Verified</span>
-          <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="pill pill-ok">✔ Verified</span>
+            <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
+          </div>
+          <button type="button" class="btn btn-ghost" style="padding:4px 11px; min-height:30px; font-size:12px;" onclick="copyPropertyLink()">แชร์ลิงก์ทรัพย์นี้</button>
         </div>
         <h2 id="m-name" style="font-size:20px; margin-bottom:4px;"></h2>
         <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:8px;"></p>
@@ -1585,6 +1821,10 @@
 <div id="toast" class="toast"></div>
 
 <script>
+  const FALLBACK_PROP_IMG = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80";
+  function esc(str) {
+    return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
   let currentRole = "student";
   let activeZone = "ทั้งหมด";
   let currentDorm = null;
@@ -1613,7 +1853,7 @@
   function saveMetrics() { try { localStorage.setItem(METRICS_KEY, JSON.stringify(dormMetrics)); } catch (e) {} }
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "dormtrust_kku_demo_v6";
+  const STORAGE_KEY = "puadkor_rental_demo_v7";
   const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 3600, deposit: 2500, rating: "4.9", reviews: 42, avail: 6,
@@ -1876,6 +2116,84 @@
       userReviews: [
         { name: "บอส (บริหารฯ ปี 3)", stay: "อยู่มา 1 ปี • พ.ย. 68", stars: 5, text: "ติดถนนมิตรภาพ เดินทางไปทั้ง มข. และเซ็นทรัลไม่ถึง 5 นาที คอนโดใหม่สะอาดมากครับ" }
       ]
+    },
+    {
+      id: 19, name: "บ้านเดี่ยว เดอะ ปาร์ค กังสดาล", propType: "บ้านเดี่ยว", zone: "กังสดาล", price: 18500, deposit: 18500, rating: "4.9", reviews: 18, avail: 1,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4648° N, 102.8342° E",
+      distance: "600 ม. จาก รพ.ศรีนครินทร์ • 3 นอน 3 น้ำ • 165 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
+      amens: ["บ้านเดี่ยว", "3 นอน 3 น้ำ", "ที่จอดรถ 2 คัน", "เลี้ยงสัตว์ได้", "รปภ. 24 ชม."],
+      tiers: [
+        { id: "t1", name: "บ้านเดี่ยว 2 ชั้น เฟอร์ครบ", size: "165 ตร.ม. (58 ตร.ว.)", desc: "3 ห้องนอน • 3 ห้องน้ำ • ครัวบิวท์อิน • สนามหญ้ารอบบ้าน", price: 18500, deposit: 18500, avail: 1 }
+      ],
+      userReviews: [
+        { name: "นพ.ธนพล (แพทย์ประจำบ้าน)", stay: "เช่ามา 1 ปี • ม.ค. 69", stars: 5, text: "บ้านกว้าง เงียบสงบ จอดรถได้ 2 คัน ขับไป รพ.ศรีนครินทร์แค่ 3 นาทีครับ" }
+      ]
+    },
+    {
+      id: 20, name: "บ้านเดี่ยว พฤกษาวิลล์ โนนม่วง", propType: "บ้านเดี่ยว", zone: "โนนม่วง", price: 14500, deposit: 14500, rating: "4.8", reviews: 14, avail: 1,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4865° N, 102.8290° E",
+      distance: "900 ม. จากประตูโนนม่วง • 3 นอน 2 น้ำ • 140 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=900&q=80",
+      amens: ["บ้านเดี่ยว", "3 นอน 2 น้ำ", "ที่จอดรถ", "เลี้ยงสัตว์ได้", "แอร์ครบทุกห้อง"],
+      tiers: [
+        { id: "t1", name: "บ้านเดี่ยวชั้นเดียว รีโนเวทใหม่", size: "140 ตร.ม. (52 ตร.ว.)", desc: "3 ห้องนอน • 2 ห้องน้ำ • แอร์ 4 เครื่อง • เครื่องซักผ้า", price: 14500, deposit: 14500, avail: 1 }
+      ],
+      userReviews: [
+        { name: "คุณเมย์ (ครอบครัว)", stay: "เช่ามา 8 เดือน • ธ.ค. 68", stars: 5, text: "เจ้าของบ้านใจดี ตรวจรับบ้านผ่าน Safe Escrow สบายใจมากค่ะ" }
+      ]
+    },
+    {
+      id: 21, name: "ทาวน์โฮม โมเดิร์น โคลัมโบ", propType: "ทาวน์โฮม", zone: "โคลัมโบ", price: 11500, deposit: 11500, rating: "4.8", reviews: 21, avail: 2,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4730° N, 102.8082° E",
+      distance: "500 ม. จากอุทยานเกษตร • 2 นอน 2 น้ำ • 115 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=900&q=80",
+      amens: ["ทาวน์โฮม", "2 นอน 2 น้ำ", "ที่จอดรถ", "เลี้ยงสัตว์ได้", "Wi-Fi ไฟเบอร์"],
+      tiers: [
+        { id: "t1", name: "ทาวน์โฮม 2 ชั้น หน้ากว้าง 5.5 ม.", size: "115 ตร.ม.", desc: "2 ห้องนอน • 2 ห้องน้ำ • โซนทำงานชั้นล่าง • จอดรถในบ้านได้", price: 11500, deposit: 11500, avail: 2 }
+      ],
+      userReviews: [
+        { name: "ทีมสตาร์ทอัพ KKU", stay: "เช่ามา 1 ปี • ก.พ. 69", stars: 5, text: "หารกับเพื่อน 3 คนตกคนละไม่ถึง 4 พัน ได้บ้านทั้งหลังพร้อมที่จอดรถ คุ้มมาก" }
+      ]
+    },
+    {
+      id: 22, name: "ทาวน์โฮม ออริจิน หลังมอ", propType: "ทาวน์โฮม", zone: "หลังมอ", price: 9800, deposit: 9800, rating: "4.7", reviews: 16, avail: 2,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "6 เดือน", gps: "16.4804° N, 102.8130° E",
+      distance: "400 ม. จากประตูหลังมอ • 2 นอน 2 น้ำ • 105 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
+      amens: ["ทาวน์โฮม", "2 นอน 2 น้ำ", "ที่จอดรถ", "ใกล้ของกิน"],
+      tiers: [
+        { id: "t1", name: "ทาวน์โฮม 2 ชั้น พร้อมอยู่", size: "105 ตร.ม.", desc: "2 ห้องนอน • 2 ห้องน้ำ • เฟอร์นิเจอร์ครบ • เข้า-ออก 24 ชม.", price: 9800, deposit: 9800, avail: 2 }
+      ],
+      userReviews: [
+        { name: "พีท (วิศวะ ปี 4)", stay: "เช่ามา 6 เดือน • ม.ค. 69", stars: 5, text: "เช่าอยู่กับเพื่อน 3 คน ใกล้ตลาดหลังมอ ของกินเพียบเลยครับ" }
+      ]
+    },
+    {
+      id: 23, name: "โฮมออฟฟิศ บิซทาวน์ สามเหลี่ยม", propType: "อาคารพาณิชย์", zone: "สามเหลี่ยม", price: 24000, deposit: 24000, rating: "4.9", reviews: 11, avail: 1,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4572° N, 102.8318° E",
+      distance: "ติดถนนมิตรภาพ แยกสามเหลี่ยม • 3.5 ชั้น • 210 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
+      amens: ["โฮมออฟฟิศ", "จดทะเบียนบริษัทได้", "ที่จอดรถ", "ติดถนนใหญ่"],
+      tiers: [
+        { id: "t1", name: "อาคารพาณิชย์ 3.5 ชั้น หน้ากว้าง", size: "210 ตร.ม.", desc: "ชั้นล่างเปิดหน้าร้าน/ออฟฟิศ • ชั้นบนพักอาศัยได้ • จดบริษัทได้", price: 24000, deposit: 24000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "บจก.ขอนแก่น ดิจิทัล", stay: "เช่ามา 1 ปี • ก.พ. 69", stars: 5, text: "ทำเลดีมาก ติดถนนมิตรภาพ ลูกค้ามาหาง่าย จดทะเบียนบริษัทได้เรียบร้อยครับ" }
+      ]
+    },
+    {
+      id: 24, name: "อาคารพาณิชย์ กังสดาล สแควร์", propType: "อาคารพาณิชย์", zone: "กังสดาล", price: 22000, deposit: 22000, rating: "4.8", reviews: 9, avail: 1,
+      water: "ตามการประปา", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4694° N, 102.8336° E",
+      distance: "ใจกลางโซนกังสดาล • เหมาะทำคลินิก/คาเฟ่ • 190 ตร.ม.",
+      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80",
+      amens: ["อาคารพาณิชย์", "จดทะเบียนบริษัทได้", "ที่จอดรถ", "ทำเลค้าขาย"],
+      tiers: [
+        { id: "t1", name: "ตึกแถว 3 ชั้น ตกแต่งกระจกหน้าร้าน", size: "190 ตร.ม.", desc: "เหมาะทำคลินิก คาเฟ่ หรือสำนักงาน • ระบบไฟ 3 เฟส", price: 22000, deposit: 22000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "คลินิกทันตกรรมยิ้มสวย", stay: "เช่ามา 10 เดือน • ม.ค. 69", stars: 5, text: "คนเดินผ่านเยอะมาก ที่จอดรถหน้าร้านสะดวก คุ้มค่าเช่าครับ" }
+      ]
     }
   ];
 
@@ -1942,8 +2260,8 @@
   const roleConfig = {
     student: {
       tabs: [
-        { id: "browse", label: "จองหอพัก" },
-        { id: "contracts", label: "ขายสัญญาหอพัก" },
+        { id: "browse", label: "ค้นหาทรัพย์เช่า" },
+        { id: "contracts", label: "โอนสิทธิ์สัญญา" },
         { id: "doccheck", label: "ตรวจสัญญา AI" },
         { id: "chat", label: "แชท" },
         { id: "bookings", label: "การจองของฉัน" }
@@ -1951,8 +2269,8 @@
     },
     guest: {
       tabs: [
-        { id: "browse", label: "ค้นหาหอพัก" },
-        { id: "contracts", label: "ซื้อสัญญาหอพัก" },
+        { id: "browse", label: "ค้นหาทรัพย์เช่า" },
+        { id: "contracts", label: "โอนสิทธิ์สัญญา" },
         { id: "doccheck", label: "ตรวจสัญญา AI" },
         { id: "chat", label: "แชทสอบถาม" },
         { id: "bookings", label: "รายการที่จองไว้" }
@@ -1961,11 +2279,11 @@
     owner: {
       tabs: [
         { id: "owner-dash", label: "แดชบอร์ด" },
-        { id: "owner-promo", label: "โปรโมทหอพัก" },
-        { id: "contracts", label: "อนุมัติเปลี่ยนสัญญา" },
-        { id: "doccheck", label: "ตรวจสัญญา สคบ." },
+        { id: "owner-promo", label: "โปรโมททรัพย์" },
+        { id: "contracts", label: "อนุมัติโอนสัญญา" },
+        { id: "doccheck", label: "ตรวจสัญญาเช่า" },
         { id: "chat", label: "แชทผู้สนใจ" },
-        { id: "owner-add", label: "ลงประกาศหอพัก" }
+        { id: "owner-add", label: "ลงประกาศให้เช่า" }
       ], defaultView: "owner-dash"
     }
   };
@@ -2004,8 +2322,8 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (viewId === "browse") {
       document.getElementById("hero-title").textContent = currentRole === "guest"
-        ? "หาหอพักรอบ มข. ให้ลูกหลานอย่างอุ่นใจ ปลอดภัยทุกขั้นตอน"
-        : "ค้นหาหอพักรอบ มข. ที่ผ่านการยืนยันตัวตนจริง";
+        ? "ค้นหาอสังหาให้เช่าสำหรับครอบครัวและองค์กร ปลอดภัยทุกขั้นตอน"
+        : "ค้นหาอสังหาให้เช่าที่ผ่านการยืนยันตัวตนจริง";
       renderDorms();
     }
     if (viewId === "bookings") renderBookings();
@@ -2022,9 +2340,27 @@
     btn.classList.add("active");
     renderDorms();
   }
+  let activePropType = "ทั้งหมด";
   let activeSort = "recommended";
   let browseMode = "grid";
-  const quickFilters = { avail: false, topRated: false, parking: false, elevator: false, pet: false, condo: false, saved: false };
+  const quickFilters = { avail: false, topRated: false, parking: false, elevator: false, pet: false, saved: false };
+
+  function inferPropType(d) {
+    if (d.propType) return d.propType;
+    const txt = (d.name + " " + (d.amens || []).join(" ")).toLowerCase();
+    if (txt.includes("บ้านเดี่ยว")) return "บ้านเดี่ยว";
+    if (txt.includes("ทาวน์โฮม")) return "ทาวน์โฮม";
+    if (txt.includes("อาคารพาณิชย์") || txt.includes("โฮมออฟฟิศ")) return "อาคารพาณิชย์";
+    if (txt.includes("คอนโด") || txt.includes("ลอฟท์")) return "คอนโด";
+    return "หอพัก";
+  }
+
+  function filterPropType(type, btn) {
+    activePropType = type;
+    document.querySelectorAll(".ptype-pill").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    renderDorms();
+  }
   let kkuMap = null;
   let kkuMarkersLayer = null;
 
@@ -2175,9 +2511,11 @@
     if (sortEl) sortEl.value = "recommended";
     activeSort = "recommended";
     activeZone = "ทั้งหมด";
+    activePropType = "ทั้งหมด";
     Object.keys(quickFilters).forEach(k => quickFilters[k] = false);
     document.querySelectorAll(".qfilter-chip").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".zone-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+    document.querySelectorAll(".ptype-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
     renderDorms();
   }
 
@@ -2188,17 +2526,18 @@
       const tiers = d.tiers || [{ price: d.price, deposit: d.deposit, avail: d.avail }];
       const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
       const minPrice = Math.min(...tiers.map(t => t.price));
+      const pType = inferPropType(d);
+      const mType = activePropType === "ทั้งหมด" || pType === activePropType;
       const mZone = activeZone === "ทั้งหมด" || d.zone === activeZone;
-      const mText = d.name.toLowerCase().includes(q) || d.zone.toLowerCase().includes(q) || d.distance.toLowerCase().includes(q);
-      const mPrice = p === "all" || (p === "3800" && minPrice <= 3800) || (p === "4500" && minPrice <= 4500) || (p === "5000" && minPrice >= 4500);
+      const mText = d.name.toLowerCase().includes(q) || d.zone.toLowerCase().includes(q) || d.distance.toLowerCase().includes(q) || pType.toLowerCase().includes(q);
+      const mPrice = p === "all" || (p === "5000" && minPrice <= 5000) || (p === "10000" && minPrice <= 10000) || (p === "20000" && minPrice <= 20000) || (p === "20001" && minPrice >= 20000);
       const mAvail = !quickFilters.avail || totalAvail > 0;
       const mRating = !quickFilters.topRated || parseFloat(d.rating) >= 4.8;
       const mPark = !quickFilters.parking || (d.amens || []).some(a => a.includes("ที่จอดรถ"));
       const mElev = !quickFilters.elevator || (d.amens || []).some(a => a.includes("ลิฟต์"));
       const mPet = !quickFilters.pet || (d.amens || []).some(a => a.includes("เลี้ยงสัตว์")) || (d.rules || []).some(r => r.includes("เลี้ยงสัตว์ขนาดเล็กได้"));
-      const mCondo = !quickFilters.condo || (d.amens || []).some(a => a.includes("คอนโด")) || d.name.includes("คอนโด") || d.name.includes("ลอฟท์");
       const mSaved = !quickFilters.saved || savedDorms.has(d.id);
-      return mZone && mText && mPrice && mAvail && mRating && mPark && mElev && mPet && mCondo && mSaved;
+      return mType && mZone && mText && mPrice && mAvail && mRating && mPark && mElev && mPet && mSaved;
     }).sort((a, b) => {
       const aMin = Math.min(...(a.tiers || [a]).map(t => t.price));
       const bMin = Math.min(...(b.tiers || [b]).map(t => t.price));
@@ -2211,7 +2550,7 @@
     });
 
     const countEl = document.getElementById("dorm-result-count");
-    if (countEl) countEl.textContent = `พบ ${list.length} หอพัก`;
+    if (countEl) countEl.textContent = `พบ ${list.length} รายการ`;
     renderZoneInsight(list);
 
     if (browseMode === "map") {
@@ -2221,7 +2560,7 @@
     if (!list.length) {
       document.getElementById("dorm-grid").innerHTML = `
         <div class="surface" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
-          <p style="color:var(--muted); margin-bottom:14px;">ไม่พบหอพักที่ตรงกับเงื่อนไขการค้นหา</p>
+          <p style="color:var(--muted); margin-bottom:14px;">ไม่พบอสังหาให้เช่าที่ตรงกับเงื่อนไขการค้นหา</p>
           <button class="btn btn-primary" onclick="resetFilters()">ล้างตัวกรองทั้งหมด</button>
         </div>`;
       return;
@@ -2231,6 +2570,7 @@
       const tiers = d.tiers || [{ price: d.price, deposit: d.deposit, avail: d.avail }];
       const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
       const minPrice = Math.min(...tiers.map(t => t.price));
+      const pType = inferPropType(d);
       const isAd = isDormPromoted(d.id, "top");
       const m = getMetric(d.id);
       const isLiked = favs.has(d.id);
@@ -2239,19 +2579,20 @@
       return `
       <div class="dorm-card" style="${isAd ? 'border-color:#f59e0b; box-shadow:0 4px 18px rgba(245,158,11,0.16);' : ''}" onclick="openDetail(${d.id})">
         <div class="photo-wrap">
-          <img src="${d.img}" alt="${d.name}" />
+          <img src="${d.img}" alt="${esc(d.name)}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_PROP_IMG;" />
           <div class="badge-stack">
             ${isAd ? '<span class="badge-ad">โฆษณา</span>' : ''}
+            <span class="badge-type">${esc(pType)}</span>
             <span class="badge-tl" style="position:static;">✔ Verified</span>
           </div>
-          <span class="avail-tag">${totalAvail > 0 ? `${tiers.length} ประเภทห้อง • ว่าง ${totalAvail} ห้อง` : 'เต็มแล้ว'}</span>
+          <span class="avail-tag">${totalAvail > 0 ? `${tiers.length} แบบ • ว่าง ${totalAvail}` : 'เต็มแล้ว'}</span>
         </div>
         <div class="card-body">
           <div class="card-top-row">
-            <div class="dorm-name">${d.name}</div>
-            <div class="rating">★ ${d.rating}</div>
+            <div class="dorm-name">${esc(d.name)}</div>
+            <div class="rating">★ ${esc(d.rating)}</div>
           </div>
-          <div class="loc-text">โซน${d.zone} • ${d.distance}</div>
+          <div class="loc-text">โซน${esc(d.zone)} • ${esc(d.distance)}</div>
           <div class="amenities">${d.amens.map(a => `<span class="amen">${a}</span>`).join("")}</div>
           <div class="card-actions" onclick="event.stopPropagation()">
             <button type="button" class="mini-act ${isLiked ? 'liked' : ''}" onclick="toggleLikeDorm(${d.id})">${isLiked ? '♥' : '♡'} ${m.likes}</button>
@@ -2371,6 +2712,8 @@
     renderModalReviews();
     renderBookingStep(0);
     document.getElementById("detail-modal").classList.add("open");
+    document.body.style.overflow = "hidden";
+    history.replaceState(null, "", `#property-${id}`);
   }
 
   function renderModalReviews() {
@@ -2690,7 +3033,28 @@
     window.addEventListener("touchend", () => { isDragging = false; });
   })();
 
-  function closeModal() { stopAutoPan(); document.getElementById("detail-modal").classList.remove("open"); }
+  function copyPropertyLink() {
+    if (!currentDorm) return;
+    const url = `${location.origin}${location.pathname}#property-${currentDorm.id}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast("คัดลอกลิงก์ทรัพย์แล้ว ส่งให้เพื่อนหรือครอบครัวเปิดดูได้ทันที")).catch(() => showToast(url));
+    } else {
+      showToast(url);
+    }
+  }
+  function closeModal() {
+    stopAutoPan();
+    document.getElementById("detail-modal").classList.remove("open");
+    document.body.style.overflow = "";
+    if (location.hash.startsWith("#property-")) history.replaceState(null, "", location.pathname + location.search);
+  }
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    closeModal();
+    closeKycModal();
+    closeDocModal();
+    closeCompareModal();
+  });
 
   function renderBookingStep(step) {
     const box = document.getElementById("m-booking-box");
@@ -2864,7 +3228,9 @@
   function updateCompareBar() {
     const bar = document.getElementById("compare-bar");
     document.getElementById("compare-count").textContent = `เทียบ ${compareIds.length} หอพัก`;
-    bar.classList.toggle("show", compareIds.length >= 2 && currentRole !== "owner");
+    const show = compareIds.length >= 2 && currentRole !== "owner";
+    bar.classList.toggle("show", show);
+    document.body.classList.toggle("has-compare", show);
   }
   function openCompareModal() {
     if (compareIds.length < 2) return showToast("กรุณาเลือกอย่างน้อย 2 หอพักเพื่อเปรียบเทียบ");
@@ -2960,7 +3326,7 @@
       ? `กราฟเปรียบเทียบ ก่อน vs หลังโปรโมท (${dorm.name})`
       : `กราฟยอดเข้าชมปัจจุบัน vs คาดการณ์หากเปิดโปรโมท`;
     document.getElementById("ds-chart-sub").textContent = isPromoted
-      ? "เปรียบเทียบยอดเข้าชมจริงของหอพักคุณก่อนและหลังเปิดโฆษณา DormTrust Ads"
+      ? "เปรียบเทียบยอดเข้าชมจริงของทรัพย์คุณก่อนและหลังเปิดโฆษณา ปวดคอ Ads"
       : "อ้างอิงจากค่าเฉลี่ยการเติบโต (+165%) ของหอพักที่เปิดโปรโมทในโซนเดียวกัน";
 
     const maxV = Math.max(beforeViews, afterViews, 1);
@@ -3064,7 +3430,9 @@
 
   function addDorm() {
     const name = document.getElementById("new-name").value.trim();
-    if (!name) return showToast("กรุณากรอกชื่อหอพัก");
+    if (!name) return showToast("กรุณากรอกชื่อโครงการหรือทรัพย์ให้เช่า");
+    const propType = document.getElementById("new-prop-type")?.value || "หอพัก";
+    const size = (document.getElementById("new-size")?.value || "32 ตร.ม.").trim();
     const zone = document.getElementById("new-zone").value;
     const price = Number(document.getElementById("new-price").value) || 4000;
     const deposit = Number(document.getElementById("new-deposit").value) || 2500;
@@ -3077,20 +3445,20 @@
     const coverImg = ownerUploadedImgs[0] || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80";
     const gallery = ownerUploadedImgs.length ? [...ownerUploadedImgs] : [coverImg, ...extraGallery];
     dorms.unshift({
-      id: Date.now(), name, zone, price, deposit,
-      rating: "5.0", reviews: 1, avail: 4,
-      distance: "ใกล้ประตู" + zone + " มข.",
+      id: Date.now(), name, propType, zone, price, deposit,
+      rating: "5.0", reviews: 1, avail: 2,
+      distance: `โซน${zone} • ${size}`,
       img: coverImg,
       gallery,
       description,
       rules,
-      amens: ["แอร์", "Wi-Fi", "Safe Escrow"],
-      water, elec, minTerm: "6 เดือน", gps: "16.4720° N, 102.8239° E",
+      amens: [propType, "แอร์", "ที่จอดรถ", "Safe Escrow"],
+      water, elec, minTerm: propType === "หอพัก" ? "6 เดือน" : "12 เดือน", gps: "16.4720° N, 102.8239° E",
       tiers: [
-        { id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบพร้อมอยู่", price, deposit, avail: 4 }
+        { id: "t1", name: `${propType} พร้อมเข้าอยู่`, size, desc: "เฟอร์นิเจอร์ครบพร้อมอยู่ ตรวจสิทธิ์ KYB แล้ว", price, deposit, avail: 2 }
       ],
       userReviews: [
-        { name: "นักศึกษา มข.", stay: "เพิ่งเปิดใหม่ • ล่าสุด", stars: 5, text: "หอพักใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับ DormTrust ครับ" }
+        { name: "ผู้เช่าปวดคอ", stay: "เพิ่งลงประกาศ • ล่าสุด", stars: 5, text: "ทรัพย์ให้เช่าใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับแพลตฟอร์มปวดคอครับ" }
       ]
     });
     saveState();
@@ -3100,7 +3468,7 @@
     document.getElementById("new-dorm-imgs").value = "";
     document.getElementById("owner-img-preview").innerHTML = "";
     ownerUploadedImgs = [];
-    showToast(`เพิ่ม "${name}" พร้อมรายละเอียดและกฎหอพักแล้ว สลับไปหน้าค้นหาหอพักเพื่อดูได้เลย`);
+    showToast(`เพิ่ม "${name}" (${propType}) แล้ว สลับไปหน้าค้นหาทรัพย์เช่าเพื่อดูได้เลย`);
   }
 
   function testSlip(mode) {
@@ -3283,8 +3651,8 @@
       html += `
         <div class="msg-row ${isMe ? 'me' : 'other'}">
           ${!isMe ? (showAv ? `<div class="chat-avatar xs ${isOwner ? '' : 'dorm-av'}">${activeTitle.charAt(0)}</div>` : `<div style="width:26px; flex-shrink:0;"></div>`) : ''}
-          <div class="msg ${isMe ? 'msg-me' : 'msg-other'}" title="${m.time}">
-            ${m.text ? `<div>${m.text}</div>` : ''}
+          <div class="msg ${isMe ? 'msg-me' : 'msg-other'}" title="${esc(m.time)}">
+            ${m.text ? `<div>${esc(m.text)}</div>` : ''}
             ${m.img ? `<img class="msg-img" src="${m.img}" alt="รูปภาพในแชท" />` : ''}
           </div>
         </div>
@@ -3456,7 +3824,7 @@
         <button class="btn btn-primary" style="width:100%;" onclick="renderKycStep(2)">ถัดไป: สแกนใบหน้ายืนยันตัวตน (Liveness) →</button>
       `;
     } else if (step === 2) {
-      const nm = (document.getElementById("kyc-name-input")?.value || "").trim() || "ผู้ใช้งาน DormTrust";
+      const nm = (document.getElementById("kyc-name-input")?.value || "").trim() || "ผู้ใช้งาน ปวดคอ";
       kycState.name = nm;
       body.innerHTML = `
         <div class="face-scan-box">
@@ -3497,130 +3865,7 @@
     kycState.type = selectedKycType;
     kycState.ref = "KYC-" + Math.floor(1000 + Math.random() * 9000);
     localStorage.setItem("dormtrust_kyc_v1", JSON.stringify(kycState));
-    // --- PROMOTE / ADS MANAGER (Sponsored Top + Dismissible Left/Right Side Banners) ---
-  const PROMO_KEY = "dormtrust_promos_v1";
-  let promos = JSON.parse(localStorage.getItem(PROMO_KEY) || "null") || [
-    { id: 1, dormId: 7, top: true, banner: true, days: 7, cost: 1280 }
-  ];
-  let promoSel = { top: true, banner: true };
-  let sideBannerClosed = { left: false, right: false };
-
-  function savePromos() { try { localStorage.setItem(PROMO_KEY, JSON.stringify(promos)); } catch (e) {} }
-  function isDormPromoted(dormId, type) { return promos.some(p => p.dormId === dormId && p[type]); }
-
-  function togglePromoType(type) {
-    promoSel[type] = !promoSel[type];
-    document.getElementById("opt-top").classList.toggle("active", promoSel.top);
-    document.getElementById("opt-banner").classList.toggle("active", promoSel.banner);
-    updatePromoPrice();
-  }
-
-  function calcPromoCost(top, banner, days) {
-    const mult = days === 1 ? 1 : days === 7 ? 5.2 : 16.5;
-    let total = 0;
-    if (top) total += Math.round(99 * mult);
-    if (banner) total += Math.round(149 * mult);
-    return total;
-  }
-
-  function updatePromoPrice() {
-    const days = Number(document.getElementById("promo-duration")?.value || 7);
-    const total = calcPromoCost(promoSel.top, promoSel.banner, days);
-    const el = document.getElementById("promo-total-price");
-    if (el) el.textContent = `฿${total.toLocaleString()}`;
-  }
-
-  function activatePromo() {
-    if (!promoSel.top && !promoSel.banner) return showToast("กรุณาเลือกรูปแบบการโปรโมทอย่างน้อย 1 แบบ");
-    const dormId = Number(document.getElementById("promo-dorm-select").value);
-    const days = Number(document.getElementById("promo-duration").value);
-    const cost = calcPromoCost(promoSel.top, promoSel.banner, days);
-    promos = promos.filter(p => p.dormId !== dormId);
-    promos.unshift({ id: Date.now(), dormId, top: promoSel.top, banner: promoSel.banner, days, cost });
-    sideBannerClosed = { left: false, right: false };
-    savePromos();
-    renderPromoManager();
-    showToast(`เปิดใช้งานโปรโมทเรียบร้อย (฿${cost.toLocaleString()} / ${days} วัน) สลับไปหน้าค้นหาหอพักเพื่อดูผลได้เลย`);
-  }
-
-  function removePromo(id) {
-    promos = promos.filter(p => p.id !== id);
-    savePromos();
-    renderPromoManager();
-    showToast("ปิดแคมเปญโปรโมทแล้ว");
-  }
-
-  function renderPromoManager() {
-    const sel = document.getElementById("promo-dorm-select");
-    if (sel) sel.innerHTML = dorms.map(d => `<option value="${d.id}">${d.name} (โซน${d.zone})</option>`).join("");
-    updatePromoPrice();
-
-    const listEl = document.getElementById("active-promos-list");
-    if (!promos.length) {
-      listEl.innerHTML = `<p style="font-size:13px; color:var(--muted);">ยังไม่มีแคมเปญโปรโมทที่เปิดใช้งาน</p>`;
-      return;
-    }
-    listEl.innerHTML = promos.map(p => {
-      const d = dorms.find(x => x.id === p.dormId);
-      if (!d) return "";
-      const tags = [p.top ? "อันดับแรก (ป้ายโฆษณา)" : "", p.banner ? "แบนเนอร์ ซ้าย–ขวา" : ""].filter(Boolean).join(" + ");
-      return `
-        <div class="audit-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-          <div>
-            <strong style="font-size:13.5px;">${d.name}</strong>
-            <div style="font-size:12px; color:var(--muted);">${tags} • ระยะเวลา ${p.days} วัน (฿${p.cost.toLocaleString()})</div>
-          </div>
-          <button class="btn btn-rose" style="padding:5px 10px; min-height:32px; font-size:11.5px;" onclick="removePromo(${p.id})">ปิดโฆษณา</button>
-        </div>
-      `;
-    }).join("");
-  }
-
-  function closeSideAd(e, side) {
-    e.stopPropagation();
-    sideBannerClosed[side] = true;
-    renderSideBanners("browse");
-  }
-
-  function renderSideBanners(viewId) {
-    const leftEl = document.getElementById("side-ad-left");
-    const rightEl = document.getElementById("side-ad-right");
-    const bannerPromo = promos.find(p => p.banner);
-    const shouldShow = viewId === "browse" && currentRole !== "owner" && bannerPromo;
-    if (!shouldShow) {
-      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
-      rightEl.style.display = "none";
-      return;
-    }
-    const d = dorms.find(x => x.id === bannerPromo.dormId);
-    if (!d) return;
-    const html = (side) => `
-      <button class="side-ad-close" onclick="closeSideAd(event, '${side}')" title="ปิดโฆษณา">✕</button>
-      <img src="${d.img}" alt="${d.name}" />
-      <div class="side-ad-body">
-        <span class="badge-ad" style="font-size:9.5px; padding:2px 7px;">โฆษณา</span>
-        <div style="font-size:12px; font-weight:700; margin-top:4px; line-height:1.25;">${d.name}</div>
-        <div style="font-size:11px; color:var(--primary); font-weight:600; margin-top:2px;">เริ่ม ฿${d.price.toLocaleString()}/ด.</div>
-      </div>
-    `;
-    if (!sideBannerClosed.left) {
-      leftEl.innerHTML = html("left");
-      leftEl.onclick = () => openDetail(d.id);
-      leftEl.style.display = "block";
-      leftEl.classList.add("mobile-bar");
-    } else {
-      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
-    }
-    if (!sideBannerClosed.right) {
-      rightEl.innerHTML = html("right");
-      rightEl.onclick = () => openDetail(d.id);
-      rightEl.style.display = "block";
-    } else {
-      rightEl.style.display = "none";
-    }
-  }
-
-  updateKycNavBtn();
+    updateKycNavBtn();
     renderKycStep("done");
     showToast(`✔ ยืนยันตัวตน e-KYC สำเร็จ (${kycState.ref})`);
   }
@@ -3750,13 +3995,29 @@
     }
   }
 
+  let docVerifyMode = "dorm";
+
+  function setDocMode(mode) {
+    docVerifyMode = mode;
+    document.getElementById("doc-mode-dorm")?.classList.toggle("active", mode === "dorm");
+    document.getElementById("doc-mode-prop")?.classList.toggle("active", mode === "prop");
+    const text = (document.getElementById("doc-input")?.value || "").trim();
+    if (text) analyzeContractDoc();
+  }
+
   function loadDocPreset(type) {
     clearDocImage();
     const el = document.getElementById("doc-input");
     if (type === "risky") {
+      setDocMode("dorm");
       el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 12,600 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย และต้องฝากบัตรประชาชนตัวจริงไว้กับหอพัก หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมด ตัดน้ำตัดไฟ และเข้าล็อกห้องได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
+    } else if (type === "propRisky") {
+      setDocMode("prop");
+      el.value = "สัญญาเช่าบ้านเดี่ยวและคอนโด อัตราค่าเช่า 18,500 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 4 เดือน และผู้เช่าต้องรับผิดชอบค่าส่วนกลางและค่าซ่อมแซมโครงสร้างทั้งหมด (หลังคารั่ว ท่อน้ำแตก) เอง รวมถึงต้องฝากบัตรประชาชนตัวจริงไว้กับเจ้าของทรัพย์ หากย้ายออกจะคืนเงินประกันภายใน 60 วัน และเจ้าของมีสิทธิ์เข้าล็อกบ้านได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า";
     } else {
-      el.value = "สัญญาเช่าหอพักมาตรฐาน สคบ. อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 6 เดือน เก็บเงินประกัน 1 เดือน (4,200 บาท) อัตราค่าไฟฟ้าตามมิเตอร์การไฟฟ้า (ไม่เกินอัตราจริง) ค่าน้ำประปา 22 บาท/หน่วย ผู้เช่าสามารถบอกเลิกสัญญาก่อนกำหนดได้โดยแจ้งล่วงหน้า 30 วัน ผู้ให้เช่าจะตรวจสอบสภาพห้องเทียบกับหลักฐานวันเข้าอยู่และคืนเงินประกันภายใน 7 วัน";
+      el.value = docVerifyMode === "prop"
+        ? "สัญญาเช่าคอนโด/บ้านมาตรฐาน อัตราค่าเช่า 14,500 บาท/เดือน ระยะเวลาสัญญา 12 เดือน วางเงินประกัน 2 เดือน และล่วงหน้า 1 เดือน อัตราค่าน้ำ-ค่าไฟตามการไฟฟ้าและการประปาจริง เจ้าของทรัพย์รับผิดชอบค่าส่วนกลางและซ่อมแซมโครงสร้างหลัก คืนเงินประกันภายใน 14 วันหลังตรวจรับสภาพทรัพย์"
+        : "สัญญาเช่าหอพักมาตรฐาน สคบ. อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 6 เดือน เก็บเงินประกัน 1 เดือน (4,200 บาท) อัตราค่าไฟฟ้าตามมิเตอร์การไฟฟ้า (ไม่เกินอัตราจริง) ค่าน้ำประปา 22 บาท/หน่วย ผู้เช่าสามารถบอกเลิกสัญญาก่อนกำหนดได้โดยแจ้งล่วงหน้า 30 วัน ผู้ให้เช่าจะตรวจสอบสภาพห้องเทียบกับหลักฐานวันเข้าอยู่และคืนเงินประกันภายใน 7 วัน";
     }
     updateDocCharCount();
     analyzeContractDoc();
@@ -3808,8 +4069,64 @@
     const elecMatch = text.match(/ค่าไฟ(?:ฟ้า)?\s*(\d+(?:\.\d+)?)\s*บาท/);
     const waterMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*(\d+(?:\.\d+)?)\s*บาท/);
 
-    // 5-Dimension OCPB Unfair Clause NLP Rules
-    const rules = [
+    // 5-Dimension Rental Legal NLP Rules (Dorm OCPB vs Residential/Commercial Lease)
+    const rules = docVerifyMode === "prop" ? [
+      {
+        id: "commonfee",
+        title: "ภาระค่าส่วนกลาง (คอนโด/หมู่บ้าน)",
+        hit: /(ผู้เช่าต้องรับผิดชอบค่าส่วนกลาง|ผู้เช่าจ่ายค่าส่วนกลาง)/.test(text),
+        weight: 20,
+        lawRef: "มาตรฐานเช่าอสังหา: เจ้าของทรัพย์ควรเป็นผู้รับผิดชอบค่าส่วนกลาง",
+        negotiate: "ขอให้ระบุชัดเจนว่าเจ้าของทรัพย์เป็นผู้รับผิดชอบค่าส่วนกลางของโครงการ",
+        regex: /(ผู้เช่าต้องรับผิดชอบค่าส่วนกลาง|ผู้เช่าจ่ายค่าส่วนกลาง)/g,
+        badMsg: "ผลักภาระค่าส่วนกลางให้ผู้เช่า ซึ่งโดยมาตรฐานเจ้าของทรัพย์ควรเป็นผู้จ่าย",
+        okMsg: "ไม่พบการผลักภาระค่าส่วนกลางที่ไม่เป็นธรรม"
+      },
+      {
+        id: "structrepair",
+        title: "ภาระซ่อมแซมโครงสร้างหลัก",
+        hit: /(ค่าซ่อมแซมโครงสร้างทั้งหมด|หลังคารั่ว|ท่อน้ำแตก|ซ่อมโครงสร้างเอง)/.test(text),
+        weight: 22,
+        lawRef: "ป.พ.พ. มาตรา 547: เจ้าของต้องซ่อมแซมความชำรุดของโครงสร้างหลัก",
+        negotiate: "ขอแยกภาระซ่อมแซมให้เจ้าของรับผิดชอบโครงสร้างหลัก (หลังคา/ท่อ/ระบบไฟหลัก)",
+        regex: /(ค่าซ่อมแซมโครงสร้างทั้งหมด|หลังคารั่ว|ท่อน้ำแตก|ซ่อมโครงสร้างเอง)/g,
+        badMsg: "กำหนดให้ผู้เช่าซ่อมแซมโครงสร้างหลักเอง ซึ่งควรเป็นความรับผิดชอบของเจ้าของทรัพย์",
+        okMsg: "การแบ่งภาระซ่อมแซมอยู่ในเกณฑ์เป็นธรรม"
+      },
+      {
+        id: "depositprop",
+        title: "เงินประกันเช่าเกินมาตรฐานตลาด",
+        hit: /(เงินประกัน\s*[3-9]\s*เดือน)/.test(text),
+        weight: 18,
+        lawRef: "มาตรฐานเช่าบ้าน/คอนโด: เงินประกันทั่วไป 1–2 เดือน",
+        negotiate: "ขอปรับเงินประกันให้อยู่ที่มาตรฐานตลาดไม่เกิน 2 เดือน",
+        regex: /(เงินประกัน\s*[3-9]\s*เดือน)/g,
+        badMsg: "เรียกเก็บเงินประกันสูงเกินมาตรฐานตลาด (ปกติเช่าบ้าน/คอนโดเก็บ 2 เดือน)",
+        okMsg: "อัตราเงินประกันอยู่ในเกณฑ์มาตรฐานตลาด"
+      },
+      {
+        id: "lockoutprop",
+        title: "สิทธิ์เข้าล็อกทรัพย์ / คืนประกันล่าช้า",
+        hit: /(ล็อกบ้าน|ล็อกห้อง|ไม่ต้องแจ้งล่วงหน้า|คืนเงินประกันภายใน\s*(45|60|90)\s*วัน)/.test(text),
+        weight: 22,
+        lawRef: "แนวปฏิบัติที่เป็นธรรม: แจ้งล่วงหน้าเป็นลายลักษณ์อักษร และคืนประกันภายใน 14–30 วัน",
+        negotiate: "ขอตัดสิทธิ์เข้าล็อกทรัพย์โดยไม่แจ้งล่วงหน้า และกำหนดคืนเงินประกันภายใน 14 วัน",
+        regex: /(เข้าล็อกบ้านได้ทันที|ล็อกบ้าน|ล็อกห้อง|ไม่ต้องแจ้งล่วงหน้า|คืนเงินประกันภายใน\s*(?:45|60|90)\s*วัน)/g,
+        badMsg: "พบข้อสัญญาเข้าล็อกทรัพย์โดยพลการ หรือระยะเวลาคืนเงินประกันนานเกินสมควร",
+        okMsg: "ไม่พบเงื่อนไขล็อกทรัพย์โดยพลการหรือคืนประกันล่าช้าเกินไป"
+      },
+      {
+        id: "pdpaprop",
+        title: "การเก็บเอกสารส่วนบุคคลเกินจำเป็น (PDPA)",
+        hit: /(บัตรประชาชนตัวจริง|ยึดบัตรประชาชน|ฝากบัตรประชาชน)/.test(text),
+        weight: 18,
+        lawRef: "เกณฑ์ PDPA: ใช้สำเนาขีดคร่อมเท่านั้น ห้ามยึดตัวจริง",
+        negotiate: "ขอใช้สำเนาบัตรประชาชนพร้อมเซ็นรับรองสำเนาแทนการฝากบัตรตัวจริง",
+        regex: /(ฝากบัตรประชาชนตัวจริง|ยึดบัตรประชาชนตัวจริง|บัตรประชาชนตัวจริง)/g,
+        badMsg: "ห้ามยึดหรือฝากบัตรประชาชนตัวจริง เสี่ยงละเมิด PDPA",
+        okMsg: "ไม่พบเงื่อนไขยึดบัตรประชาชนตัวจริง"
+      }
+    ] : [
       {
         id: "util",
         title: "อัตราค่าไฟฟ้า–ค่าน้ำ (ประกาศ สคบ.)",
@@ -3886,7 +4203,7 @@
     lastNegotiationText = issueCount > 0
       ? `สวัสดีครับ/ค่ะ สนใจเช่าห้องพักและได้อ่านร่างสัญญาเช่าแล้วครับ อยากรบกวนสอบถามว่าสามารถปรับเงื่อนไขบางข้อให้ตรงตามประกาศ สคบ. ได้ไหมครับ:\n` +
         badRules.map((r, i) => `${i + 1}. ${r.negotiate}`).join("\n") +
-        `\nหากตกลงกันได้ พร้อมดำเนินการจองผ่านระบบ Safe Escrow ของหอชัวร์ได้เลยครับ ขอบคุณครับ`
+        `\nหากตกลงกันได้ พร้อมดำเนินการจองผ่านระบบ Safe Escrow ของ ปวดคอ ได้เลยครับ ขอบคุณครับ`
       : "";
 
     out.innerHTML = `
@@ -4070,6 +4387,14 @@
 
   updateKycNavBtn();
   switchRole("student");
+  // Deep-link support: open shared property directly via #property-<id>
+  (function checkDeepLink() {
+    const m = location.hash.match(/^#property-(\d+)$/);
+    if (m) {
+      const targetId = Number(m[1]);
+      if (dorms.some(d => d.id === targetId)) openDetail(targetId);
+    }
+  })();
 </script>
 </body>
 </html>
