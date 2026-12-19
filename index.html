@@ -549,6 +549,13 @@
       font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600;
     }
 
+    .rule-pick {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-family: inherit; font-size: 12px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .rule-pick.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -741,6 +748,31 @@
       </div>
       <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
       <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
+      <div class="grid-2">
+        <div>
+          <label class="form-lbl">ค่าน้ำ (บาท/หน่วย)</label>
+          <input class="form-ctrl" type="text" id="new-water" value="25 บ./หน่วย" />
+        </div>
+        <div>
+          <label class="form-lbl">ค่าไฟ (บาท/หน่วย)</label>
+          <input class="form-ctrl" type="text" id="new-elec" value="7 บ./หน่วย" />
+        </div>
+      </div>
+      <label class="form-lbl">คำอธิบายรายละเอียดหอพัก</label>
+      <textarea class="form-ctrl" id="new-desc" rows="3" placeholder="เช่น หอพักสร้างใหม่เงียบสงบ ใกล้ตลาดหลังมอ เดินเข้าประตู มข. ได้ มีแม่บ้านทำความสะอาดส่วนกลางทุกวัน..."></textarea>
+
+      <label class="form-lbl">กฎหอพัก (คลิกเลือกได้หลายข้อ)</label>
+      <div id="owner-rule-picks" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="rule-pick active" onclick="this.classList.toggle('active')">เข้า-ออก 24 ชม.</button>
+        <button type="button" class="rule-pick active" onclick="this.classList.toggle('active')">ห้ามสูบบุหรี่ในห้อง</button>
+        <button type="button" class="rule-pick active" onclick="this.classList.toggle('active')">งดเลี้ยงสัตว์</button>
+        <button type="button" class="rule-pick active" onclick="this.classList.toggle('active')">งดเสียงดังหลัง 22.00 น.</button>
+        <button type="button" class="rule-pick" onclick="this.classList.toggle('active')">ห้ามทำอาหารกลิ่นแรง</button>
+        <button type="button" class="rule-pick" onclick="this.classList.toggle('active')">หอพักแยกชาย-หญิง</button>
+        <button type="button" class="rule-pick" onclick="this.classList.toggle('active')">เลี้ยงสัตว์ขนาดเล็กได้</button>
+      </div>
+      <input class="form-ctrl" type="text" id="new-extra-rules" placeholder="เขียนกฎเพิ่มเติมเองได้ (คั่นด้วย , เช่น ห้ามเจาะผนัง, จอดรถได้ห้องละ 1 คัน)" />
+
       <label class="form-lbl">รูปภาพห้องพัก / อาคาร (เพิ่มได้สูงสุด 6 รูป)</label>
       <div class="upload-drop" onclick="document.getElementById('new-dorm-imgs').click()" ondragover="event.preventDefault()" ondrop="handleOwnerDrop(event)">
         <div style="font-size:13.5px; font-weight:600; color:var(--ink);">+ คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่</div>
@@ -914,7 +946,8 @@
           <span id="m-rating" style="font-size:12.5px; font-weight:600; color:var(--muted);"></span>
         </div>
         <h2 id="m-name" style="font-size:20px; margin-bottom:4px;"></h2>
-        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
+        <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:8px;"></p>
+        <p id="m-desc" style="font-size:13px; color:#334155; background:var(--bg-soft); padding:10px 12px; border-radius:10px; margin-bottom:12px; display:none;"></p>
 
         <div class="detail-block">
           <div class="detail-title">เลือกประเภทห้องว่าง (Room Tiers)</div>
@@ -1457,6 +1490,9 @@
     document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
     document.getElementById("m-loc").textContent = `โซน${currentDorm.zone} • ${currentDorm.distance}`;
+    const descEl = document.getElementById("m-desc");
+    if (currentDorm.description) { descEl.textContent = currentDorm.description; descEl.style.display = "block"; }
+    else { descEl.style.display = "none"; }
     renderTiersAndSpecs();
     const fullAmens = [...new Set([...currentDorm.amens, "เตียง 5 ฟุต", "เครื่องทำน้ำอุ่น", "โต๊ะอ่านหนังสือ", "CCTV 24 ชม."])];
     document.getElementById("m-amens").innerHTML = fullAmens.map(a => `<span class="amen">${a}</span>`).join("");
@@ -1471,7 +1507,7 @@
     const nearby = nearbyMap[currentDorm.zone] || ["• มหาวิทยาลัยขอนแก่น (500 ม.)", "• 7-Eleven (100 ม.)"];
     document.getElementById("m-nearby").innerHTML = nearby.map(n => `<div>${n}</div>`).join("");
 
-    const rules = ["เข้า-ออก 24 ชม.", "ห้ามสูบบุหรี่ในห้อง", "งดเลี้ยงสัตว์", "งดเสียงดังหลัง 22.00 น."];
+    const rules = (currentDorm.rules && currentDorm.rules.length) ? currentDorm.rules : ["เข้า-ออก 24 ชม.", "ห้ามสูบบุหรี่ในห้อง", "งดเลี้ยงสัตว์", "งดเสียงดังหลัง 22.00 น."];
     document.getElementById("m-rules").innerHTML = rules.map(r => `<span class="amen" style="background:var(--bg-soft); border:1px solid var(--line);">${r}</span>`).join("");
 
     renderModalReviews();
@@ -2024,6 +2060,12 @@
     const zone = document.getElementById("new-zone").value;
     const price = Number(document.getElementById("new-price").value) || 4000;
     const deposit = Number(document.getElementById("new-deposit").value) || 2500;
+    const water = (document.getElementById("new-water")?.value || "25 บ./หน่วย").trim();
+    const elec = (document.getElementById("new-elec")?.value || "7 บ./หน่วย").trim();
+    const description = (document.getElementById("new-desc")?.value || "").trim();
+    const pickedRules = Array.from(document.querySelectorAll("#owner-rule-picks .rule-pick.active")).map(b => b.textContent.trim());
+    const extraRules = (document.getElementById("new-extra-rules")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
+    const rules = [...new Set([...pickedRules, ...extraRules])];
     const coverImg = ownerUploadedImgs[0] || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80";
     const gallery = ownerUploadedImgs.length ? [...ownerUploadedImgs] : [coverImg, ...extraGallery];
     dorms.unshift({
@@ -2032,8 +2074,10 @@
       distance: "ใกล้ประตู" + zone + " มข.",
       img: coverImg,
       gallery,
+      description,
+      rules,
       amens: ["แอร์", "Wi-Fi", "Safe Escrow"],
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4720° N, 102.8239° E",
+      water, elec, minTerm: "6 เดือน", gps: "16.4720° N, 102.8239° E",
       tiers: [
         { id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบพร้อมอยู่", price, deposit, avail: 4 }
       ],
@@ -2043,10 +2087,12 @@
     });
     saveState();
     document.getElementById("new-name").value = "";
+    document.getElementById("new-desc").value = "";
+    document.getElementById("new-extra-rules").value = "";
     document.getElementById("new-dorm-imgs").value = "";
     document.getElementById("owner-img-preview").innerHTML = "";
     ownerUploadedImgs = [];
-    showToast(`เพิ่ม "${name}" พร้อมรูปภาพแล้ว สลับไปหน้าค้นหาหอพักเพื่อดูได้เลย`);
+    showToast(`เพิ่ม "${name}" พร้อมรายละเอียดและกฎหอพักแล้ว สลับไปหน้าค้นหาหอพักเพื่อดูได้เลย`);
   }
 
   function testSlip(mode) {
