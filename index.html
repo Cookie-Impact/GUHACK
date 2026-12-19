@@ -4591,9 +4591,9 @@
 
     if (empty) empty.style.display = "none";
     out.style.display = "block";
-    if (window.innerWidth <= 920) {
-      document.getElementById("doc-result-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const modalResult = document.getElementById("doc-result");
+    if (modalResult) modalResult.innerHTML = out.innerHTML;
+    document.getElementById("doc-modal")?.classList.add("open");
   }
   function closeDocModal() { document.getElementById("doc-modal").classList.remove("open"); }
 
