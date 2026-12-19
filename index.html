@@ -556,6 +556,33 @@
     }
     .rule-pick.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
 
+    /* Like, Save & Compare Controls */
+    .card-actions { display: flex; gap: 6px; padding-top: 8px; border-top: 1px dashed #f1f5f9; }
+    .mini-act {
+      flex: 1; border: 1px solid var(--line); background: #fff; color: var(--muted);
+      border-radius: 8px; padding: 5px 6px; font-family: inherit; font-size: 11.5px; font-weight: 500;
+      cursor: pointer; transition: 0.15s; text-align: center;
+    }
+    .mini-act:hover { border-color: #cbd5e1; color: var(--ink); background: var(--bg-soft); }
+    .mini-act.liked { background: var(--rose-bg); color: var(--rose); border-color: #fecdd3; font-weight: 600; }
+    .mini-act.saved { background: var(--blue-bg); color: var(--blue); border-color: #bfdbfe; font-weight: 600; }
+    .mini-act.compared { background: var(--emerald-bg); color: var(--emerald); border-color: #a7f3d0; font-weight: 600; }
+
+    .compare-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 70;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px;
+      display: none; align-items: center; gap: 12px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32);
+      font-size: 13px; max-width: 94vw;
+    }
+    .compare-bar.show { display: flex; }
+    @media (max-width: 760px) { .compare-bar { bottom: 74px; } }
+
+    /* Owner Data Science Bars */
+    .ds-bar-row { margin-bottom: 12px; }
+    .ds-bar-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+    .ds-bar-track { height: 12px; background: #f1f5f9; border-radius: 999px; overflow: hidden; }
+    .ds-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -704,21 +731,47 @@
     <div id="contract-grid" class="dorm-grid"></div>
   </section>
 
-  <!-- VIEW 4: OWNER DASHBOARD -->
+  <!-- VIEW 4: OWNER DASHBOARD (DATA SCIENCE ANALYTICS + ESCROW) -->
   <section id="view-owner-dash" class="view">
-    <h2 style="margin-bottom:6px;">Owner Portal — ระบบจัดการหอพัก</h2>
-    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามยอดเงิน Hold และสถานะการจองแบบ Real-time</p>
+    <h2 style="margin-bottom:6px;">Owner Portal — แดชบอร์ดสถิติและรายได้ (Analytics)</h2>
+    <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามยอดเข้าชม การกดถูกใจ/บันทึก ผลลัพธ์การโปรโมท (Promo Uplift) และยอด Hold เงินจองแบบ Real-time</p>
+
     <div class="kpi-row">
+      <div class="kpi-card"><span>ยอดเข้าชมหอพักรวม (Views)</span><strong id="kpi-views" style="color:var(--ink);">0</strong></div>
+      <div class="kpi-card"><span>ถูกใจ (Likes) / บันทึก (Saves)</span><strong id="kpi-engage" style="color:var(--rose);">0 / 0</strong></div>
+      <div class="kpi-card"><span>อัตราเปลี่ยนเป็นจอง (CR)</span><strong id="kpi-cr" style="color:var(--blue);">0%</strong></div>
+      <div class="kpi-card"><span>ผลเพิ่มจากการโปรโมท (Uplift)</span><strong id="kpi-uplift" style="color:var(--emerald);">+0%</strong></div>
       <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong id="kpi-hold" style="color:var(--amber);">0 บ.</strong></div>
       <div class="kpi-card"><span>ยอดปลดเงินเข้าบัญชีแล้ว</span><strong id="kpi-released" style="color:var(--emerald);">0 บ.</strong></div>
-      <div class="kpi-card"><span>รออนุมัติเปลี่ยนสัญญา</span><strong id="kpi-contracts" style="color:var(--blue);">0 รายการ</strong></div>
     </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="surface">
+        <h3 style="font-size:15.5px; margin-bottom:6px;">ผลลัพธ์ก่อน vs หลังโปรโมท (A/B Promo Uplift)</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">เปรียบเทียบค่าเฉลี่ยยอดเข้าชมต่อสัปดาห์ระหว่างหอพักทั่วไปกับหอพักที่ซื้อโฆษณา</p>
+        <div id="ds-uplift-chart"></div>
+        <div id="ds-insight-box" class="audit-card" style="margin-bottom:0; margin-top:12px; font-size:12.5px;"></div>
+      </div>
+
+      <div class="surface">
+        <h3 style="font-size:15.5px; margin-bottom:10px;">รายการ Hold เงินจองล่าสุด</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
+            <tbody id="owner-escrow-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div class="surface">
-      <h3 style="margin-bottom:10px;">รายการ Hold เงินจองล่าสุด</h3>
+      <h3 style="font-size:15.5px; margin-bottom:10px;">ตารางสถิติรายหอพัก (Data Science Funnel)</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
-          <tbody id="owner-escrow-tbody"></tbody>
+          <thead>
+            <tr><th>ชื่อหอพัก</th><th>สถานะโฆษณา</th><th>เข้าชม (Views)</th><th>ถูกใจ (Likes)</th><th>บันทึก (Saves)</th><th>Engagement Rate</th></tr>
+          </thead>
+          <tbody id="owner-analytics-tbody"></tbody>
         </table>
       </div>
     </div>
@@ -1012,6 +1065,23 @@
   </div>
 </div>
 
+<!-- COMPARE FLOATING BAR & MODAL -->
+<div id="compare-bar" class="compare-bar">
+  <span id="compare-count">เลือกเปรียบเทียบ 0 หอพัก</span>
+  <button class="btn btn-primary" style="padding:6px 14px; min-height:34px; border-radius:999px; font-size:12px;" onclick="openCompareModal()">เปรียบเทียบเลย</button>
+  <button class="btn btn-ghost" style="padding:4px 10px; min-height:30px; border-radius:999px; font-size:11.5px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="clearCompare()">ล้าง</button>
+</div>
+
+<div id="compare-modal" class="modal-bg" onclick="if(event.target===this) closeCompareModal()">
+  <div class="kyc-modal-card" style="max-width:860px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="font-size:18px;">เปรียบเทียบหอพักที่เลือก</h3>
+      <button class="btn btn-ghost" style="padding:4px 10px; min-height:32px;" onclick="closeCompareModal()">✕</button>
+    </div>
+    <div id="compare-table-wrap" class="table-wrap"></div>
+  </div>
+</div>
+
 <!-- MOBILE BOTTOM NAVIGATION -->
 <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
 
@@ -1023,6 +1093,28 @@
   let activeZone = "ทั้งหมด";
   let currentDorm = null;
   const favs = new Set();
+  const savedDorms = new Set();
+  let compareIds = [];
+  const METRICS_KEY = "dormtrust_metrics_v1";
+  let dormMetrics = JSON.parse(localStorage.getItem(METRICS_KEY) || "null") || {
+    1: { views: 342, likes: 48, saves: 31 },
+    2: { views: 418, likes: 62, saves: 44 },
+    3: { views: 215, likes: 29, saves: 19 },
+    4: { views: 389, likes: 71, saves: 52 },
+    5: { views: 294, likes: 41, saves: 28 },
+    6: { views: 267, likes: 35, saves: 22 },
+    7: { views: 892, likes: 134, saves: 96 },
+    8: { views: 248, likes: 33, saves: 25 },
+    9: { views: 196, likes: 28, saves: 17 },
+    10: { views: 310, likes: 45, saves: 34 },
+    11: { views: 224, likes: 31, saves: 21 },
+    12: { views: 276, likes: 39, saves: 26 }
+  };
+  function getMetric(id) {
+    if (!dormMetrics[id]) dormMetrics[id] = { views: 120, likes: 12, saves: 8 };
+    return dormMetrics[id];
+  }
+  function saveMetrics() { try { localStorage.setItem(METRICS_KEY, JSON.stringify(dormMetrics)); } catch (e) {} }
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
   const STORAGE_KEY = "dormtrust_kku_demo_v5";
@@ -1385,6 +1477,10 @@
       const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
       const minPrice = Math.min(...tiers.map(t => t.price));
       const isAd = isDormPromoted(d.id, "top");
+      const m = getMetric(d.id);
+      const isLiked = favs.has(d.id);
+      const isSaved = savedDorms.has(d.id);
+      const isCmp = compareIds.includes(d.id);
       return `
       <div class="dorm-card" style="${isAd ? 'border-color:#f59e0b; box-shadow:0 4px 18px rgba(245,158,11,0.16);' : ''}" onclick="openDetail(${d.id})">
         <div class="photo-wrap">
@@ -1402,6 +1498,11 @@
           </div>
           <div class="loc-text">โซน${d.zone} • ${d.distance}</div>
           <div class="amenities">${d.amens.map(a => `<span class="amen">${a}</span>`).join("")}</div>
+          <div class="card-actions" onclick="event.stopPropagation()">
+            <button type="button" class="mini-act ${isLiked ? 'liked' : ''}" onclick="toggleLikeDorm(${d.id})">${isLiked ? '♥' : '♡'} ${m.likes}</button>
+            <button type="button" class="mini-act ${isSaved ? 'saved' : ''}" onclick="toggleSaveDorm(${d.id})">${isSaved ? 'บันทึกแล้ว' : 'บันทึก'} (${m.saves})</button>
+            <button type="button" class="mini-act ${isCmp ? 'compared' : ''}" onclick="toggleCompareDorm(${d.id})">${isCmp ? '✔ เลือกแล้ว' : '+ เทียบ'}</button>
+          </div>
           <div class="card-footer">
             <div class="price-main">
               <span style="font-size:11px; display:block;">เริ่มต้น</span>
@@ -1471,6 +1572,8 @@
 
   function openDetail(id) {
     currentDorm = dorms.find(d => d.id === id);
+    getMetric(id).views++;
+    saveMetrics();
     if (!currentDorm.tiers) {
       currentDorm.tiers = [{ id: "t1", name: "Standard แอร์", size: "24 ตร.ม.", desc: "เฟอร์นิเจอร์ครบ", price: currentDorm.price, deposit: currentDorm.deposit, avail: currentDorm.avail }];
     }
@@ -1977,20 +2080,130 @@
     }).join("");
   }
 
-  // --- OWNER DASHBOARD & ADD DORM ---
+  // --- LIKE, SAVE & COMPARE DORMS ---
+  function toggleLikeDorm(id) {
+    const m = getMetric(id);
+    if (favs.has(id)) { favs.delete(id); m.likes = Math.max(0, m.likes - 1); }
+    else { favs.add(id); m.likes++; showToast("กดถูกใจหอพักแล้ว (อัปเดตสถิติฝั่งเจ้าของหอทันที)"); }
+    saveMetrics();
+    renderDorms();
+  }
+  function toggleSaveDorm(id) {
+    const m = getMetric(id);
+    if (savedDorms.has(id)) { savedDorms.delete(id); m.saves = Math.max(0, m.saves - 1); }
+    else { savedDorms.add(id); m.saves++; showToast("บันทึกหอพักไว้ดูภายหลังแล้ว"); }
+    saveMetrics();
+    renderDorms();
+  }
+  function toggleCompareDorm(id) {
+    if (compareIds.includes(id)) { compareIds = compareIds.filter(x => x !== id); }
+    else {
+      if (compareIds.length >= 3) return showToast("เปรียบเทียบได้สูงสุดครั้งละ 3 หอพัก");
+      compareIds.push(id);
+    }
+    updateCompareBar();
+    renderDorms();
+  }
+  function clearCompare() { compareIds = []; updateCompareBar(); renderDorms(); }
+  function updateCompareBar() {
+    const bar = document.getElementById("compare-bar");
+    document.getElementById("compare-count").textContent = `เลือกเปรียบเทียบ ${compareIds.length} หอพัก`;
+    bar.classList.toggle("show", compareIds.length > 0 && currentRole !== "owner");
+  }
+  function openCompareModal() {
+    if (compareIds.length < 2) return showToast("กรุณาเลือกอย่างน้อย 2 หอพักเพื่อเปรียบเทียบ");
+    const list = compareIds.map(id => dorms.find(d => d.id === id)).filter(Boolean);
+    const rows = [
+      ["โซน / ทำเล", d => `โซน${d.zone} (${d.distance})`],
+      ["ราคาเริ่มต้น", d => `<strong style="color:var(--primary);">฿${Math.min(...(d.tiers || [d]).map(t => t.price)).toLocaleString()}/ด.</strong>`],
+      ["มัดจำ Hold (ขั้นต่ำ)", d => `฿${Math.min(...(d.tiers || [d]).map(t => t.deposit)).toLocaleString()}`],
+      ["ค่าน้ำ / ค่าไฟ", d => `${d.water || '25 บ.'} / ${d.elec || '7 บ.'}`],
+      ["สัญญาขั้นต่ำ", d => d.minTerm || "6 เดือน"],
+      ["คะแนนรีวิวจริง", d => `★ ${d.rating} (${d.reviews} รีวิว)`],
+      ["ห้องว่างรวม", d => `${(d.tiers || [d]).reduce((s, t) => s + t.avail, 0)} ห้อง`],
+      ["สิ่งอำนวยความสะดวก", d => d.amens.join(", ")]
+    ];
+    document.getElementById("compare-table-wrap").innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th style="width:140px;">หัวข้อเปรียบเทียบ</th>
+            ${list.map(d => `<th><img src="${d.img}" style="width:100%; height:88px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" /><strong>${d.name}</strong></th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(([label, fn]) => `<tr><td><strong>${label}</strong></td>${list.map(d => `<td>${fn(d)}</td>`).join("")}</tr>`).join("")}
+          <tr>
+            <td><strong>ดำเนินการ</strong></td>
+            ${list.map(d => `<td><button class="btn btn-primary" style="width:100%; padding:7px; font-size:12px;" onclick="closeCompareModal(); openDetail(${d.id})">ดูห้อง & จอง</button></td>`).join("")}
+          </tr>
+        </tbody>
+      </table>
+    `;
+    document.getElementById("compare-modal").classList.add("open");
+  }
+  function closeCompareModal() { document.getElementById("compare-modal").classList.remove("open"); }
+
+  // --- OWNER DASHBOARD (DATA SCIENCE ANALYTICS) ---
   function renderOwnerDash() {
     const holdSum = bookings.filter(b => b.status === "holding").reduce((s, b) => s + b.amount, 0);
     const relSum = bookings.filter(b => b.status === "released").reduce((s, b) => s + b.amount, 0);
-    const pendingContracts = contracts.filter(c => c.status === "holding").length;
+
+    let totalViews = 0, totalLikes = 0, totalSaves = 0;
+    let promoViews = [], orgViews = [];
+    dorms.forEach(d => {
+      const m = getMetric(d.id);
+      totalViews += m.views; totalLikes += m.likes; totalSaves += m.saves;
+      if (isDormPromoted(d.id, "top") || isDormPromoted(d.id, "banner")) promoViews.push(m.views);
+      else orgViews.push(m.views);
+    });
+    const avgOrg = orgViews.length ? Math.round(orgViews.reduce((a, b) => a + b, 0) / orgViews.length) : 280;
+    const avgPromo = promoViews.length ? Math.round(promoViews.reduce((a, b) => a + b, 0) / promoViews.length) : Math.round(avgOrg * 2.6);
+    const upliftPct = avgOrg > 0 ? Math.round(((avgPromo - avgOrg) / avgOrg) * 100) : 0;
+    const convRate = totalViews > 0 ? ((bookings.length / totalViews) * 100).toFixed(2) : "0.00";
+    const engRate = totalViews > 0 ? (((totalLikes + totalSaves) / totalViews) * 100).toFixed(1) : "0.0";
+
+    document.getElementById("kpi-views").textContent = totalViews.toLocaleString();
+    document.getElementById("kpi-engage").textContent = `${totalLikes.toLocaleString()} / ${totalSaves.toLocaleString()}`;
+    document.getElementById("kpi-cr").textContent = `${convRate}%`;
+    document.getElementById("kpi-uplift").textContent = `+${upliftPct}%`;
     document.getElementById("kpi-hold").textContent = `฿${holdSum.toLocaleString()}`;
     document.getElementById("kpi-released").textContent = `฿${relSum.toLocaleString()}`;
-    document.getElementById("kpi-contracts").textContent = `${pendingContracts} รายการ`;
+
+    const maxV = Math.max(avgOrg, avgPromo, 1);
+    document.getElementById("ds-uplift-chart").innerHTML = `
+      <div class="ds-bar-row">
+        <div class="ds-bar-head"><span>หอพักทั่วไป (Organic เฉลี่ย/หอ)</span><strong>${avgOrg.toLocaleString()} Views</strong></div>
+        <div class="ds-bar-track"><div class="ds-bar-fill" style="width:${Math.round((avgOrg / maxV) * 100)}%; background:#94a3b8;"></div></div>
+      </div>
+      <div class="ds-bar-row">
+        <div class="ds-bar-head"><span>หอพักที่ซื้อโปรโมท (Sponsored + Banner)</span><strong style="color:var(--primary);">${avgPromo.toLocaleString()} Views (+${upliftPct}%)</strong></div>
+        <div class="ds-bar-track"><div class="ds-bar-fill" style="width:${Math.round((avgPromo / maxV) * 100)}%; background:var(--primary);"></div></div>
+      </div>
+    `;
+    document.getElementById("ds-insight-box").innerHTML = `
+      <strong>Data Science Insight:</strong> หอพักที่เปิดโปรโมทมียอดเข้าชมสูงกว่าค่าเฉลี่ย Organic ถึง <strong>+${upliftPct}%</strong> โดยมีอัตราการมีส่วนร่วมเฉลี่ย (Engagement Rate: Like+Save/View) อยู่ที่ <strong>${engRate}%</strong> และเปลี่ยนเป็นการจองผ่าน Escrow <strong>${convRate}%</strong>
+    `;
 
     document.getElementById("owner-escrow-tbody").innerHTML = bookings.map(b => {
-      const pill = b.status === "holding" ? `<span class="pill pill-hold">🔒 Holding</span>`
-        : b.status === "released" ? `<span class="pill pill-ok">✅ Released</span>`
-        : `<span class="pill pill-bad">↩️ Refunded</span>`;
+      const pill = b.status === "holding" ? `<span class="pill pill-hold">Holding</span>`
+        : b.status === "released" ? `<span class="pill pill-ok">Released</span>`
+        : `<span class="pill pill-bad">Refunded</span>`;
       return `<tr><td><strong>${b.customer}</strong><div style="font-size:11.5px; color:var(--muted);">${b.title}</div></td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td></tr>`;
+    }).join("");
+
+    document.getElementById("owner-analytics-tbody").innerHTML = dorms.slice(0, 8).map(d => {
+      const m = getMetric(d.id);
+      const isAd = isDormPromoted(d.id, "top") || isDormPromoted(d.id, "banner");
+      const er = m.views > 0 ? (((m.likes + m.saves) / m.views) * 100).toFixed(1) : "0.0";
+      return `<tr>
+        <td><strong>${d.name}</strong></td>
+        <td>${isAd ? '<span class="pill pill-hold">กำลังโปรโมท</span>' : '<span class="pill" style="background:#f1f5f9; color:var(--muted);">Organic</span>'}</td>
+        <td>${m.views.toLocaleString()}</td>
+        <td>${m.likes.toLocaleString()}</td>
+        <td>${m.saves.toLocaleString()}</td>
+        <td><strong>${er}%</strong></td>
+      </tr>`;
     }).join("");
   }
 
