@@ -453,6 +453,32 @@
     .tier-price strong { display: block; font-size: 15px; color: var(--primary); }
     .tier-price span { font-size: 11px; color: var(--emerald); font-weight: 600; }
 
+    .kyc-btn {
+      border: 1px solid #fecaca; background: var(--primary-soft); color: var(--primary);
+      padding: 6px 13px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: 0.18s; white-space: nowrap;
+    }
+    .kyc-btn:hover { background: #ffe4de; }
+    .kyc-btn.verified { background: var(--emerald-bg); color: var(--emerald); border-color: #a7f3d0; }
+    .kyc-modal-card {
+      background: #fff; border-radius: 22px; max-width: 480px; width: 100%;
+      padding: 24px; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+    }
+    .kyc-option {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 14px;
+      margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+    }
+    .kyc-option:hover { border-color: #cbd5e1; background: var(--bg-soft); }
+    .kyc-option.active { border-color: var(--primary); background: var(--primary-soft); }
+    .face-scan-box {
+      background: #0f172a; color: #34d399; border-radius: 14px; padding: 20px;
+      text-align: center; margin: 12px 0; font-size: 13px;
+    }
+    .face-ring {
+      width: 78px; height: 78px; border-radius: 50%; border: 3px dashed #34d399;
+      margin: 0 auto 10px; display: grid; place-items: center; font-size: 26px; color: #fff;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -470,9 +496,9 @@
   <div class="role-bar-inner">
     <span><strong>สลับบทบาทผู้ใช้งาน (Demo):</strong></span>
     <div class="role-pills">
-      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">นักศึกษา มข.</button>
-      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / Guest</button>
-      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของหอพัก</button>
+      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">นักศึกษา / ผู้เช่า</button>
+      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / บุคคลทั่วไป</button>
+      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของหอพัก (KYB)</button>
       <button class="role-btn" onclick="resetDemoData()" title="ล้างข้อมูลกลับค่าเริ่มต้น" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">↺ รีเซ็ต Demo</button>
     </div>
   </div>
@@ -484,11 +510,12 @@
     <a class="brand" href="#">
       <div class="brand-icon" style="font-size:15px; font-weight:700;">DT</div>
       <div class="brand-text">
-        <strong>หอชัวร์ @ KKU</strong>
-        <span>DormTrust • ที่พักรอบ มข.</span>
+        <strong>DormTrust (หอชัวร์)</strong>
+        <span>ที่พักปลอดภัยด้วย e-KYC & Safe Escrow</span>
       </div>
     </a>
     <div class="sub-tabs" id="sub-tabs"></div>
+    <button id="kyc-nav-btn" class="kyc-btn" onclick="openKycModal()">ยืนยันตัวตน (e-KYC)</button>
   </div>
 </nav>
 
@@ -770,6 +797,18 @@
       </div>
       <div class="booking-card" id="m-booking-box"></div>
     </div>
+  </div>
+</div>
+
+<!-- e-KYC VERIFICATION MODAL -->
+<div id="kyc-modal" class="modal-bg">
+  <div class="kyc-modal-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <h3 style="font-size:18px;">ยืนยันตัวตนดิจิทัล (e-KYC / KYB)</h3>
+      <button class="btn btn-ghost" style="padding:4px 10px; min-height:32px;" onclick="closeKycModal()">✕</button>
+    </div>
+    <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">รองรับผู้ใช้งานทุกกลุ่มทั่วประเทศ (นักศึกษาทุกมหาวิทยาลัย, บุคคลทั่วไป, ผู้ปกครอง และเจ้าของหอพัก) เพื่อป้องกันบัญชีม้า 100%</p>
+    <div id="kyc-body"></div>
   </div>
 </div>
 
@@ -1931,6 +1970,91 @@
     renderChat();
   }
 
+  // --- e-KYC / KYB SYSTEM (Universal Identity — Not Limited to KKU) ---
+  let kycState = JSON.parse(localStorage.getItem("dormtrust_kyc_v1") || "null") || { verified: false, type: "thaid", name: "", ref: "" };
+  let selectedKycType = "thaid";
+
+  function updateKycNavBtn() {
+    const btn = document.getElementById("kyc-nav-btn");
+    if (!btn) return;
+    if (kycState.verified) {
+      btn.className = "kyc-btn verified";
+      btn.textContent = `✔ e-KYC Verified (${kycState.ref})`;
+    } else {
+      btn.className = "kyc-btn";
+      btn.textContent = "ยืนยันตัวตน (e-KYC)";
+    }
+  }
+
+  function openKycModal() {
+    selectedKycType = currentRole === "owner" ? "owner_kyb" : "thaid";
+    renderKycStep(kycState.verified ? "done" : 1);
+    document.getElementById("kyc-modal").classList.add("open");
+  }
+  function closeKycModal() { document.getElementById("kyc-modal").classList.remove("open"); }
+
+  function renderKycStep(step) {
+    const body = document.getElementById("kyc-body");
+    if (step === 1) {
+      body.innerHTML = `
+        <label class="form-lbl">1. เลือกประเภทการยืนยันตัวตน</label>
+        <div class="kyc-option ${selectedKycType === 'thaid' ? 'active' : ''}" onclick="selectedKycType='thaid'; renderKycStep(1);">
+          <strong style="font-size:13.5px;">บุคคลทั่วไป / ผู้ปกครอง / นักศึกษาทุกสถาบัน (ThaiD)</strong>
+          <div style="font-size:11.5px; color:var(--muted);">ยืนยันด้วยบัตรประชาชน + สแกนใบหน้า (Liveness Check)</div>
+        </div>
+        <div class="kyc-option ${selectedKycType === 'univ' ? 'active' : ''}" onclick="selectedKycType='univ'; renderKycStep(1);">
+          <strong style="font-size:13.5px;">ยืนยันสิทธิ์นักศึกษา (รองรับทุกมหาวิทยาลัยทั่วไทย)</strong>
+          <div style="font-size:11.5px; color:var(--muted);">เชื่อมอีเมลสถาบัน (@kkumail, @cmu, @psu, @chula ฯลฯ) + บัตร นศ.</div>
+        </div>
+        <div class="kyc-option ${selectedKycType === 'owner_kyb' ? 'active' : ''}" onclick="selectedKycType='owner_kyb'; renderKycStep(1);">
+          <strong style="font-size:13.5px;">เจ้าของหอพัก / นิติบุคคล (KYB Verification)</strong>
+          <div style="font-size:11.5px; color:var(--muted);">ยืนยันบัตร ปชช. + ใบอนุญาตประกอบกิจการหอพัก + พิกัด GPS จริง</div>
+        </div>
+        <label class="form-lbl" style="margin-top:10px;">2. ชื่อ-นามสกุล (หรือชื่อหอพัก)</label>
+        <input class="form-ctrl" type="text" id="kyc-name-input" placeholder="เช่น นายธนกฤต ใจดี" value="${kycState.name || ''}" />
+        <button class="btn btn-primary" style="width:100%;" onclick="renderKycStep(2)">ถัดไป: สแกนใบหน้ายืนยันตัวตน (Liveness) →</button>
+      `;
+    } else if (step === 2) {
+      const nm = (document.getElementById("kyc-name-input")?.value || "").trim() || "ผู้ใช้งาน DormTrust";
+      kycState.name = nm;
+      body.innerHTML = `
+        <div class="face-scan-box">
+          <div class="face-ring">◉</div>
+          <strong>กำลังเตรียมสแกนใบหน้า (Face Liveness Check)</strong>
+          <div style="font-size:11.5px; color:#94a3b8; margin-top:4px;">ตรวจสอบเทียบกับฐานข้อมูล ${selectedKycType === 'owner_kyb' ? 'กรมการปกครอง + ใบอนุญาตหอพัก' : 'ThaiD กรมการปกครอง'}</div>
+        </div>
+        <button class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="completeKyc()">ยืนยันสแกนใบหน้าสำเร็จ (จำลอง e-KYC)</button>
+        <button class="btn btn-ghost" style="width:100%;" onclick="renderKycStep(1)">← ย้อนกลับ</button>
+      `;
+    } else if (step === "done") {
+      body.innerHTML = `
+        <div style="background:var(--emerald-bg); border:1px solid #a7f3d0; color:var(--emerald); padding:16px; border-radius:14px; margin-bottom:14px;">
+          <strong style="font-size:15px;">✔ ยืนยันตัวตน e-KYC สำเร็จแล้ว</strong>
+          <div style="font-size:12.5px; color:var(--ink); margin-top:6px;">
+            • ผู้ถือสิทธิ์: <strong>${kycState.name}</strong><br/>
+            • รหัสอ้างอิง: <strong>${kycState.ref}</strong><br/>
+            • สิทธิ์การใช้งาน: จองหอ Safe Escrow ทั่วประเทศ, แชท และซื้อ-ขายสัญญา 3 ฝ่าย
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="closeKycModal()">เริ่มใช้งาน</button>
+          <button class="btn btn-ghost" onclick="kycState.verified=false; localStorage.removeItem('dormtrust_kyc_v1'); updateKycNavBtn(); renderKycStep(1);">ทดสอบยืนยันใหม่</button>
+        </div>
+      `;
+    }
+  }
+
+  function completeKyc() {
+    kycState.verified = true;
+    kycState.type = selectedKycType;
+    kycState.ref = "KYC-" + Math.floor(1000 + Math.random() * 9000);
+    localStorage.setItem("dormtrust_kyc_v1", JSON.stringify(kycState));
+    updateKycNavBtn();
+    renderKycStep("done");
+    showToast(`✔ ยืนยันตัวตน e-KYC สำเร็จ (${kycState.ref})`);
+  }
+
+  updateKycNavBtn();
   switchRole("student");
 </script>
 </body>
