@@ -706,13 +706,13 @@
     .mini-act.compared { background: var(--emerald-bg); color: var(--emerald); border-color: #a7f3d0; font-weight: 600; }
 
     .compare-bar {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 70;
-      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px;
-      display: none; align-items: center; gap: 12px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.32);
-      font-size: 13px; max-width: 94vw;
+      position: fixed; bottom: 22px; right: 22px; left: auto; transform: none; z-index: 75;
+      background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 16px;
+      display: none; align-items: center; gap: 10px; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.34);
+      font-size: 13px; max-width: calc(100vw - 28px);
     }
     .compare-bar.show { display: flex; }
-    @media (max-width: 760px) { .compare-bar { bottom: 74px; } }
+    @media (max-width: 760px) { .compare-bar { bottom: 76px; right: 14px; } }
 
     /* Owner Data Science Bars */
     .ds-bar-row { margin-bottom: 12px; }
@@ -905,37 +905,6 @@
           <span>เช็กสภาพห้องตรงปกแล้วค่อยยืนยันรับห้อง หากไม่ตรงปกขอคืนเงินได้ 100%</span>
         </div>
       </div>
-    </div>
-
-    <!-- Quick Access Tools -->
-    <div class="quick-tools">
-      <button type="button" class="tool-card" onclick="switchView('doccheck')">
-        <div class="tool-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </div>
-        <div>
-          <strong>ตรวจสัญญาเช่าด้วย AI</strong>
-          <span>สแกนรูปสัญญาเช็กจุดเอาเปรียบตามเกณฑ์ สคบ.</span>
-        </div>
-      </button>
-      <button type="button" class="tool-card" onclick="switchView('contracts')">
-        <div class="tool-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-        </div>
-        <div>
-          <strong>ตลาดซื้อ-ขายสัญญา 3 ฝ่าย</strong>
-          <span>โอนสิทธิ์สัญญาปลอดภัย เจ้าของหออนุมัติในระบบ</span>
-        </div>
-      </button>
-      <button type="button" class="tool-card" onclick="openQuickCompare()">
-        <div class="tool-icon" aria-hidden="true">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
-        </div>
-        <div>
-          <strong>เปรียบเทียบหอพักแบบละเอียด</strong>
-          <span>เทียบค่าเช่า ค่าน้ำ-ค่าไฟ และระยะทางในตารางเดียว</span>
-        </div>
-      </button>
     </div>
 
     <div class="section-head">
@@ -2639,6 +2608,7 @@
     else {
       if (compareIds.length >= 3) return showToast("เปรียบเทียบได้สูงสุดครั้งละ 3 หอพัก");
       compareIds.push(id);
+      if (compareIds.length === 1) showToast("เลือกแล้ว 1 หอพัก กด + เทียบ อีก 1 หอเพื่อเปรียบเทียบ");
     }
     updateCompareBar();
     renderDorms();
@@ -2646,8 +2616,8 @@
   function clearCompare() { compareIds = []; updateCompareBar(); renderDorms(); }
   function updateCompareBar() {
     const bar = document.getElementById("compare-bar");
-    document.getElementById("compare-count").textContent = `เลือกเปรียบเทียบ ${compareIds.length} หอพัก`;
-    bar.classList.toggle("show", compareIds.length > 0 && currentRole !== "owner");
+    document.getElementById("compare-count").textContent = `เทียบ ${compareIds.length} หอพัก`;
+    bar.classList.toggle("show", compareIds.length >= 2 && currentRole !== "owner");
   }
   function openCompareModal() {
     if (compareIds.length < 2) return showToast("กรุณาเลือกอย่างน้อย 2 หอพักเพื่อเปรียบเทียบ");
