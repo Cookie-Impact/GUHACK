@@ -530,6 +530,25 @@
     }
     .promo-opt.active { border-color: var(--primary); background: var(--primary-soft); }
 
+    .upload-drop {
+      border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 18px 14px; text-align: center;
+      background: var(--bg-soft); cursor: pointer; transition: 0.18s; margin-bottom: 10px;
+    }
+    .upload-drop:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .preview-thumb {
+      position: relative; width: 88px; height: 64px; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line); flex-shrink: 0;
+    }
+    .preview-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-del {
+      position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%;
+      border: none; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 11px; cursor: pointer;
+    }
+    .preview-cover-tag {
+      position: absolute; bottom: 3px; left: 3px; background: var(--primary); color: #fff;
+      font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 600;
+    }
+
     /* Toast Notification */
     .toast {
       position: fixed; bottom: 24px; right: 24px; z-index: 200;
@@ -722,8 +741,15 @@
       </div>
       <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
       <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
-      <label class="form-lbl">อัปโหลดรูปภาพห้องพัก / อาคาร (เลือกได้หลายรูป)</label>
-      <input type="file" id="new-dorm-imgs" accept="image/*" multiple onchange="previewOwnerDormImgs(event)" style="margin-bottom:10px; font-size:13px;" />
+      <label class="form-lbl">รูปภาพห้องพัก / อาคาร (เพิ่มได้สูงสุด 6 รูป)</label>
+      <div class="upload-drop" onclick="document.getElementById('new-dorm-imgs').click()" ondragover="event.preventDefault()" ondrop="handleOwnerDrop(event)">
+        <div style="font-size:13.5px; font-weight:600; color:var(--ink);">+ คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวางที่นี่</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">รองรับ JPG, PNG, WEBP (เพิ่มทีละหลายรูปได้)</div>
+      </div>
+      <input type="file" id="new-dorm-imgs" accept="image/*" multiple onchange="previewOwnerDormImgs(event)" style="display:none;" />
+      <div style="margin-bottom:10px;">
+        <button type="button" class="btn btn-ghost" style="padding:6px 12px; min-height:32px; font-size:12px;" onclick="addDemoOwnerImgs()">+ ใช้รูปห้องตัวอย่าง (Demo)</button>
+      </div>
       <div id="owner-img-preview" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;"></div>
       <button class="btn btn-primary" onclick="addDorm()">บันทึกและเปิดรับจอง</button>
     </div>
@@ -1933,16 +1959,60 @@
   }
 
   let ownerUploadedImgs = [];
-  function previewOwnerDormImgs(e) {
-    const files = Array.from(e.target.files || []).slice(0, 5);
-    ownerUploadedImgs = [];
+  function renderOwnerImgPreviews() {
     const box = document.getElementById("owner-img-preview");
-    box.innerHTML = "";
+    if (!box) return;
+    box.innerHTML = ownerUploadedImgs.map((src, i) => `
+      <div class="preview-thumb">
+        <img src="${src}" alt="รูปหอพัก ${i + 1}" />
+        ${i === 0 ? '<span class="preview-cover-tag">ภาพปก</span>' : ''}
+        <button type="button" class="preview-del" onclick="removeOwnerImg(${i})" title="ลบรูป">✕</button>
+      </div>
+    `).join("");
+  }
+  function removeOwnerImg(idx) {
+    ownerUploadedImgs.splice(idx, 1);
+    renderOwnerImgPreviews();
+  }
+  function addDemoOwnerImgs() {
+    const samples = [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
+    ];
+    samples.forEach(s => { if (ownerUploadedImgs.length < 6 && !ownerUploadedImgs.includes(s)) ownerUploadedImgs.push(s); });
+    renderOwnerImgPreviews();
+    showToast("เพิ่มรูปห้องตัวอย่าง 3 รูปแล้ว");
+  }
+  function handleOwnerDrop(e) {
+    e.preventDefault();
+    if (e.dataTransfer?.files?.length) processOwnerImgFiles(e.dataTransfer.files);
+  }
+  function previewOwnerDormImgs(e) {
+    if (e.target.files?.length) processOwnerImgFiles(e.target.files);
+    e.target.value = "";
+  }
+  function processOwnerImgFiles(fileList) {
+    const files = Array.from(fileList).filter(f => f.type.startsWith("image/"));
     files.forEach(file => {
+      if (ownerUploadedImgs.length >= 6) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        ownerUploadedImgs.push(ev.target.result);
-        box.insertAdjacentHTML("beforeend", `<img src="${ev.target.result}" style="width:76px; height:54px; object-fit:cover; border-radius:8px; border:1px solid var(--line);" />`);
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 800;
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          const compressed = c.toDataURL("image/jpeg", 0.78);
+          if (ownerUploadedImgs.length < 6) {
+            ownerUploadedImgs.push(compressed);
+            renderOwnerImgPreviews();
+          }
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
