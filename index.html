@@ -517,8 +517,24 @@
       .chat-layout { grid-template-columns: 250px 1fr; }
     }
 
+    .how-it-works-strip {
+      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .hiw-pill {
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff; font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
     /* Mobile Phone Breakpoint (<=760px) */
     @media (max-width: 760px) {
+      .how-it-works-strip { gap: 5px; margin-bottom: 14px; }
+      .hiw-pill { font-size: 11px; padding: 4px 9px; }
+      .kyc-modal-card { border-radius: 22px 22px 0 0 !important; max-width: 100% !important; padding: 20px 16px calc(20px + env(safe-area-inset-bottom)) !important; }
+      .mini-act { min-height: 38px; font-size: 12px; }
+      .ptype-pill, .qfilter-chip { min-height: 38px; }
+      .nav-right-actions { gap: 6px; }
+      .plan-nav-btn, .kyc-btn { font-size: 11.5px; padding: 6px 10px; min-height: 36px; }
       body { padding-bottom: 76px; }
       .role-bar { padding: 8px 12px; }
       .role-bar-inner { gap: 6px; }
@@ -1397,7 +1413,12 @@
 <div id="search-hero" class="search-hero">
   <div class="search-hero-inner">
     <h1 id="hero-title">ค้นหาอสังหาให้เช่าที่ผ่านการยืนยันตัวตนจริง</h1>
-    <p>เช่าหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และโฮมออฟฟิศ ด้วยระบบ <strong>Safe Escrow (Hold เงินมัดจำ)</strong> โอนให้เจ้าของทรัพย์เมื่อสแกน QR ตรวจรับหน้างานจริงเท่านั้น</p>
+    <p>เช่าหอพัก คอนโด บ้านเดี่ยว ทาวน์โฮม และโฮมออฟฟิศ ปลอดภัยด้วย <strong>Safe Escrow</strong> และ <strong>AI ตรวจสัญญา</strong></p>
+    <div class="how-it-works-strip" aria-label="วิธีใช้งาน 3 ขั้นตอน">
+      <span class="hiw-pill">1. เลือกที่พัก Verified (360°/3D)</span>
+      <span class="hiw-pill">2. Hold มัดจำฟรี ฿0</span>
+      <span class="hiw-pill">3. ตรวจห้องจริงจึงปล่อยเงิน</span>
+    </div>
 
     <div class="booking-bar">
       <div class="bar-field">
@@ -3583,6 +3604,7 @@
     if (e.key !== "Escape") return;
     closeModal();
     closeKycModal();
+    closeAuthModal();
     closeDocModal();
     closeCompareModal();
     closePlanModal();
