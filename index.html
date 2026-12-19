@@ -15,8 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
   <style>
     :root {
       --primary: #a73b24;
@@ -2223,7 +2223,7 @@
 </div>
 
 <!-- AUTH (SIGN UP / LOG IN) MODAL -->
-<div id="auth-modal" class="modal-bg" onclick="if(event.target===this) closeAuthModal()">
+<div id="auth-modal" class="modal-bg" style="z-index:140;" onclick="if(event.target===this) closeAuthModal()">
   <div class="kyc-modal-card" style="max-width:460px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 id="auth-modal-title" style="font-size:18px;">เข้าสู่ระบบ TeeYoo</h3>
@@ -2234,7 +2234,7 @@
 </div>
 
 <!-- e-KYC VERIFICATION MODAL -->
-<div id="kyc-modal" class="modal-bg">
+<div id="kyc-modal" class="modal-bg" style="z-index:150;">
   <div class="kyc-modal-card">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
       <h3 style="font-size:18px;">ยืนยันตัวตนดิจิทัล (e-KYC / KYB)</h3>
@@ -2677,8 +2677,8 @@
   ];
 
   const defaultBookings = [
-    { id: 1, ref: "DT-8492", dormId: 1, title: "บ้านกังสดาล เรสซิเดนซ์ (ห้อง A-304)", customer: "นายธนกฤต (วิศวะ ปี 1)", type: "จองห้องพักใหม่", amount: 3000, status: "holding" },
-    { id: 2, ref: "DT-8410", dormId: 2, title: "เดอะ บริค หลังมอ คอร์ท (ห้อง B-201)", customer: "น.ส.พิมพ์ชนก (บริหาร ปี 2)", type: "จองห้องพักใหม่", amount: 2500, status: "released" }
+    { id: 1, ref: "TY-8492", dormId: 1, title: "บ้านกังสดาล เรสซิเดนซ์ (ห้อง A-304)", customer: "นายธนกฤต (วิศวะ ปี 1)", type: "จองห้องพักใหม่", amount: 3000, status: "holding" },
+    { id: 2, ref: "TY-8410", dormId: 2, title: "เดอะ บริค หลังมอ คอร์ท (ห้อง B-201)", customer: "น.ส.พิมพ์ชนก (บริหาร ปี 2)", type: "จองห้องพักใหม่", amount: 2500, status: "released" }
   ];
 
   const defaultContracts = [
@@ -2705,10 +2705,10 @@
       ]
     },
     {
-      id: 2, dormId: 5, dormName: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", customerName: "คุณแม่น้องแพรว (ผู้ปกครอง/Guest)",
+      id: 2, dormId: 5, dormName: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", customerName: "น.ส.แพรววา (ผู้เช่า)",
       messages: [
-        { sender: "customer", text: "สวัสดีค่ะ แม่กำลังหาหอให้ลูกสาวปี 1 มข. หอมีรปภ.และคีย์การ์ดไหมคะ?", time: "11:02" },
-        { sender: "owner", text: "มีครบเลยครับคุณแม่ ทั้งคีย์การ์ด ลิฟต์ล็อกชั้น และ CCTV 24 ชม. ครับ", time: "11:05" }
+        { sender: "customer", text: "สวัสดีค่ะ กำลังหาหอพักใกล้ มข. หอมี รปภ. และคีย์การ์ดไหมคะ?", time: "11:02" },
+        { sender: "owner", text: "มีครบเลยครับ ทั้งคีย์การ์ด ลิฟต์ล็อกชั้น และ CCTV 24 ชม. ครับ", time: "11:05" }
       ]
     }
   ];
@@ -2732,7 +2732,9 @@
   const chatThreads = state.chatThreads;
   function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
   function resetDemoData() {
-    localStorage.removeItem(STORAGE_KEY);
+    [STORAGE_KEY, METRICS_KEY, "dormtrust_kyc_v1", "teeyoo_auth_user_v1", "dormtrust_promos_v1", "puadkor_plan_v2", "teeyoo_cookie_consent_v1"].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
     location.reload();
   }
 
@@ -2806,10 +2808,11 @@
     document.querySelectorAll(".tab-btn, .mobile-nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (viewId === "browse") {
-      document.getElementById("hero-title").textContent = currentRole === "guest"
-        ? "ค้นหาอสังหาให้เช่าสำหรับครอบครัวและองค์กร ปลอดภัยทุกขั้นตอน"
-        : "ค้นหาอสังหาให้เช่าที่ผ่านการยืนยันตัวตนจริง";
+      document.getElementById("hero-title").textContent = "ค้นหาอสังหาให้เช่าที่ผ่านการยืนยันตัวตนจริง";
       renderDorms();
+      if (browseMode === "map" && kkuMap) {
+        setTimeout(() => kkuMap.invalidateSize(), 120);
+      }
     }
     if (viewId === "bookings") renderBookings();
     if (viewId === "owner-dash") renderOwnerDash();
@@ -2928,18 +2931,32 @@
     }
     if (!kkuMap) {
       kkuMap = L.map("kku-map", { zoomControl: true }).setView([16.4715, 102.8235], 14);
-      const streetLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
-        maxZoom: 19,
-        subdomains: "abcd",
-        attribution: "&copy; OpenStreetMap &copy; CARTO"
+      const googleStreet = L.tileLayer("https://mt{s}.google.com/vt/lyrs=m&hl=th&x={x}&y={y}&z={z}", {
+        maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
+        attribution: "&copy; Google Maps"
       });
-      const satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      const googleHybrid = L.tileLayer("https://mt{s}.google.com/vt/lyrs=y&hl=th&x={x}&y={y}&z={z}", {
+        maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
+        attribution: "&copy; Google Satellite"
+      });
+      const esriStreet = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 18,
         attribution: "Tiles &copy; Esri"
       });
-      streetLayer.addTo(kkuMap);
-      L.control.layers({ "แผนที่ถนน": streetLayer, "ภาพดาวเทียม": satLayer }, null, { position: "topright" }).addTo(kkuMap);
+      let tileErrCount = 0;
+      googleStreet.on("tileerror", () => {
+        tileErrCount++;
+        if (tileErrCount === 4 && kkuMap.hasLayer(googleStreet)) {
+          kkuMap.removeLayer(googleStreet);
+          esriStreet.addTo(kkuMap);
+        }
+      });
+      googleStreet.addTo(kkuMap);
+      L.control.layers({ "แผนที่ถนน (Google)": googleStreet, "ดาวเทียม + ชื่อถนน": googleHybrid, "แผนที่มาตรฐาน (Esri)": esriStreet }, null, { position: "topright" }).addTo(kkuMap);
       kkuMarkersLayer = L.layerGroup().addTo(kkuMap);
+      window.addEventListener("resize", () => { if (kkuMap && browseMode === "map") kkuMap.invalidateSize(); });
     }
     kkuMarkersLayer.clearLayers();
 
@@ -2969,25 +2986,32 @@
         iconSize: [74, 28],
         iconAnchor: [37, 14]
       });
+      const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${coords[0]},${coords[1]}`;
       const marker = L.marker(coords, { icon }).addTo(kkuMarkersLayer);
       marker.bindPopup(`
-        <div style="font-family:'Prompt',sans-serif; width:215px;">
+        <div style="font-family:'Prompt',sans-serif; width:220px;">
           <img src="${d.img}" onerror="this.src=FALLBACK_PROP_IMG" style="width:100%; height:96px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />
-          <strong style="font-size:13px; color:#0f172a; display:block; line-height:1.25;">${d.name}</strong>
-          <div style="font-size:11.5px; color:#64748b; margin:3px 0 8px;">โซน${d.zone} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:#a73b24; font-size:13.5px;">เริ่ม ฿${minPrice.toLocaleString()}/ด.</strong>
-            <button onclick="openDetail(${d.id})" style="border:none; background:#a73b24; color:#fff; padding:5px 10px; border-radius:8px; font-family:inherit; font-size:11.5px; font-weight:600; cursor:pointer;">ดูรายละเอียด</button>
+          <strong style="font-size:13px; color:#0f172a; display:block; line-height:1.25;">${esc(d.name)}</strong>
+          <div style="font-size:11.5px; color:#64748b; margin:3px 0 8px;">โซน${esc(d.zone)} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <strong style="color:#a73b24; font-size:13px;">เริ่ม ฿${minPrice.toLocaleString()}/ด.</strong>
+            <div style="display:flex; gap:4px;">
+              <a href="${gmapUrl}" target="_blank" rel="noopener" style="border:1px solid #cbd5e1; background:#fff; color:#0f172a; padding:4px 8px; border-radius:8px; font-size:11px; font-weight:600; text-decoration:none;">นำทาง ↗</a>
+              <button onclick="openDetail(${d.id})" style="border:none; background:#a73b24; color:#fff; padding:5px 9px; border-radius:8px; font-family:inherit; font-size:11px; font-weight:600; cursor:pointer;">ดูห้อง</button>
+            </div>
           </div>
         </div>
       `);
     });
 
-    setTimeout(() => {
-      kkuMap.invalidateSize();
+    const fit = () => {
+      if (!kkuMap) return;
+      kkuMap.invalidateSize(true);
       if (bounds.length > 1) kkuMap.fitBounds(bounds, { padding: [44, 44], maxZoom: 15 });
       else if (bounds.length === 1) kkuMap.setView(bounds[0], 15);
-    }, 80);
+    };
+    setTimeout(fit, 80);
+    setTimeout(() => { if (kkuMap) kkuMap.invalidateSize(true); }, 320);
   }
 
   function resetFilters() {
@@ -3090,9 +3114,7 @@
               <span style="font-size:11px; display:block;">เริ่มต้น</span>
               <strong>฿${minPrice.toLocaleString()}</strong> <span>/ เดือน</span>
             </div>
-            <button class="btn ${currentRole === 'guest' ? 'btn-blue' : 'btn-primary'}" style="padding:8px 13px; font-size:12.5px;">
-              ${currentRole === 'guest' ? 'ดูหอ / ส่งให้ลูก' : 'ดูห้อง & จอง'}
-            </button>
+            <button class="btn btn-primary" style="padding:8px 13px; font-size:12.5px;">ดูห้อง &amp; จอง</button>
           </div>
         </div>
       </div>
@@ -3174,7 +3196,9 @@
 
     document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
-    document.getElementById("m-loc").textContent = `โซน${currentDorm.zone} • ${currentDorm.distance}`;
+    const detailCoords = parseDormCoords(currentDorm, 0);
+    const detailMapUrl = `https://www.google.com/maps/search/?api=1&query=${detailCoords[0]},${detailCoords[1]}`;
+    document.getElementById("m-loc").innerHTML = `โซน${esc(currentDorm.zone)} • ${esc(currentDorm.distance)} • <a href="${detailMapUrl}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:600; text-decoration:underline;">เปิดพิกัด Google Maps ↗</a>`;
     const descEl = document.getElementById("m-desc");
     if (currentDorm.description) { descEl.textContent = currentDorm.description; descEl.style.display = "block"; }
     else { descEl.style.display = "none"; }
@@ -3224,12 +3248,13 @@
   }
 
   function submitReview() {
+    if (!requireAuth("เขียนรีวิวที่พัก")) return;
     const inp = document.getElementById("new-rev-input");
     const text = inp.value.trim();
     if (!text || !currentDorm) return;
     if (!currentDorm.userReviews) currentDorm.userReviews = [];
     currentDorm.userReviews.unshift({
-      name: currentRole === "guest" ? "ผู้ปกครอง (ผู้เข้าชม)" : "นักศึกษา มข. (คุณ)",
+      name: authUser.name,
       stay: "เมื่อสักครู่",
       stars: 5,
       text
@@ -3798,13 +3823,11 @@
           <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>ค่าบริการ Safe Escrow</span><strong style="color:var(--emerald);">ฟรี (฿0)</strong></div>
           <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${tier.deposit.toLocaleString()}</span></div>
         </div>
-        ${currentRole === "guest"
-          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('คัดลอกลิงก์ ${currentDorm.name} (${tier.name}) ส่งให้ลูกทาง LINE แล้ว')">ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
-             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${tier.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">ผู้ปกครองจองแทน (Hold เงิน)</button>`
-          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${tier.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
+        <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${tier.avail <= 0 ? 'disabled' : ''} onclick="if(requireAuth('จองห้องพักผ่าน Safe Escrow', 'student')) renderBookingStep('qr')">${authUser ? 'จองปลอดภัย (Hold เงินผ่าน Escrow)' : 'เข้าสู่ระบบเพื่อจองผ่าน Safe Escrow'}</button>
         <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">แชทสอบถามเจ้าของหอ</button>
       `;
     } else if (step === "qr") {
+      if (!requireAuth("จองห้องพักผ่าน Safe Escrow", "student")) return;
       const total = tier.deposit;
       box.innerHTML = `
         <div class="stepper">
@@ -3875,14 +3898,15 @@
   }
 
   function confirmHoldBooking() {
+    if (!requireAuth("ยืนยันการโอนพักเงิน Escrow", "student")) return;
     const tier = getSelectedTier();
     if (tier.avail > 0) tier.avail--;
     activeBookingId = Date.now();
-    const ref = "DT-" + Math.floor(1000 + Math.random() * 9000);
+    const ref = "TY-" + Math.floor(1000 + Math.random() * 9000);
     bookings.unshift({
       id: activeBookingId, ref, dormId: currentDorm.id, tierId: tier.id,
       title: `${currentDorm.name} — ${tier.name}`,
-      customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข. (@kkumail.com)",
+      customer: authUser.name,
       type: "จองห้องพักใหม่", amount: tier.deposit, status: "holding"
     });
     saveState();
@@ -3893,18 +3917,29 @@
   }
 
   function updateBookingStatus(id, newStatus, inModal = false) {
+    if (!requireAuth("จัดการสถานะเงินมัดจำ Escrow")) return;
     const b = bookings.find(x => x.id === id);
     if (!b) return;
+    const isContract3P = !!(b.contractId || (b.type && b.type.includes("3 ฝ่าย")));
+    if (isContract3P && newStatus === "released") {
+      return showToast("ดีลโอนสัญญา 3 ฝ่ายต้องรอเจ้าของทรัพย์กดอนุมัติเปลี่ยนชื่อสัญญาในระบบเท่านั้น");
+    }
     b.status = newStatus;
     if (newStatus === "refunded") {
-      const d = dorms.find(x => x.id === b.dormId);
-      if (d) {
-        const t = (d.tiers || []).find(x => x.id === b.tierId);
-        if (t) t.avail++; else d.avail++;
+      if (isContract3P) {
+        const c = contracts.find(x => (b.contractId && x.id === b.contractId) || x.dorm === b.title);
+        if (c && c.status === "holding") c.status = "available";
+      } else {
+        const d = dorms.find(x => x.id === b.dormId);
+        if (d) {
+          const t = (d.tiers || []).find(x => x.id === b.tierId);
+          if (t) t.avail++; else d.avail++;
+        }
       }
     }
     saveState();
     renderBookings();
+    renderContracts();
     renderOwnerDash();
     renderDorms();
     if (inModal) { renderTiersAndSpecs(); renderBookingStep(newStatus === "released" ? 2 : "refund"); }
@@ -3915,25 +3950,31 @@
     const tbody = document.getElementById("student-bookings-tbody");
     const mobileList = document.getElementById("student-bookings-mobile");
     tbody.innerHTML = bookings.map(b => {
-      let pill = `<span class="pill pill-hold">Holding</span>`;
-      let acts = `
-        <button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
-        <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
-      `;
+      const isContract3P = !!(b.contractId || (b.type && b.type.includes("3 ฝ่าย")));
+      let pill = `<span class="pill pill-hold">${isContract3P ? 'Holding • รอเจ้าของอนุมัติ' : 'Holding'}</span>`;
+      let acts = isContract3P
+        ? `<span style="color:var(--muted); font-size:11.5px; align-self:center;">รอเจ้าของทรัพย์อนุมัติ</span>
+           <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>`
+        : `<button class="btn btn-emerald" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
+           <button class="btn btn-rose" style="padding:5px 10px; font-size:11.5px; white-space:nowrap;" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>`;
       if (b.status === "released") { pill = `<span class="pill pill-ok">✔ Released</span>`; acts = `<span style="color:var(--muted); font-size:12px;">เสร็จสิ้น</span>`; }
       if (b.status === "refunded") { pill = `<span class="pill pill-bad">คืนเงินแล้ว</span>`; acts = `<span style="color:var(--muted); font-size:12px;">คืนเงิน 100%</span>`; }
-      return `<tr><td><strong>${b.title}</strong></td><td>${b.type}</td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td><td style="display:flex; gap:6px; flex-wrap:wrap;">${acts}</td></tr>`;
+      return `<tr><td><strong>${esc(b.title)}</strong></td><td>${esc(b.type)}</td><td>฿${b.amount.toLocaleString()}</td><td>${pill}</td><td style="display:flex; gap:6px; flex-wrap:wrap;">${acts}</td></tr>`;
     }).join("");
 
     if (mobileList) {
       mobileList.innerHTML = bookings.map(b => {
-        let pill = `<span class="pill pill-hold">Holding</span>`;
-        let footer = `
-          <div class="booking-mcard-actions">
-            <button class="btn btn-emerald" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
-            <button class="btn btn-rose" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
-          </div>
-        `;
+        const isContract3P = !!(b.contractId || (b.type && b.type.includes("3 ฝ่าย")));
+        let pill = `<span class="pill pill-hold">${isContract3P ? 'รอเจ้าของอนุมัติ' : 'Holding'}</span>`;
+        let footer = isContract3P
+          ? `<div style="display:flex; flex-direction:column; gap:8px;">
+               <div class="booking-mcard-done" style="border-top:none; padding-top:0;">ดีลโอนสัญญา 3 ฝ่าย — รอเจ้าของทรัพย์กดอนุมัติเปลี่ยนชื่อสัญญาจึงจะปลดเงิน</div>
+               <button class="btn btn-rose" style="width:100%; min-height:40px; font-size:13px;" onclick="updateBookingStatus(${b.id}, 'refunded')">ยกเลิก &amp; ขอคืนเงิน 100%</button>
+             </div>`
+          : `<div class="booking-mcard-actions">
+               <button class="btn btn-emerald" onclick="updateBookingStatus(${b.id}, 'released')">สแกน QR ปลดเงิน</button>
+               <button class="btn btn-rose" onclick="updateBookingStatus(${b.id}, 'refunded')">ขอคืนเงิน</button>
+             </div>`;
         if (b.status === "released") {
           pill = `<span class="pill pill-ok">✔ Released</span>`;
           footer = `<div class="booking-mcard-done">เสร็จสิ้น — ยืนยันรับห้องและปลดเงินให้เจ้าของทรัพย์แล้ว</div>`;
@@ -3945,11 +3986,11 @@
         return `
           <div class="booking-mcard">
             <div class="booking-mcard-head">
-              <div class="booking-mcard-title">${b.title}</div>
+              <div class="booking-mcard-title">${esc(b.title)}</div>
               ${pill}
             </div>
             <div class="booking-mcard-meta">
-              <span>${b.type}</span>
+              <span>${esc(b.type)}</span>
               <div class="booking-mcard-amount"><small>ยอด Hold</small>฿${b.amount.toLocaleString()}</div>
             </div>
             ${footer}
@@ -4189,6 +4230,7 @@
   }
 
   function addDorm() {
+    if (!requireAuth("ลงประกาศทรัพย์ให้เช่า", "owner")) return;
     const name = document.getElementById("new-name").value.trim();
     if (!name) return showToast("กรุณากรอกชื่อโครงการหรือทรัพย์ให้เช่า");
     const propType = document.getElementById("new-prop-type")?.value || "หอพัก";
@@ -4204,8 +4246,18 @@
     const rules = [...new Set([...pickedRules, ...extraRules])];
     const coverImg = ownerUploadedImgs[0] || "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80";
     const gallery = ownerUploadedImgs.length ? [...ownerUploadedImgs] : [coverImg, ...extraGallery];
+    const zoneBase = {
+      "กังสดาล": [16.4682, 102.8314],
+      "หลังมอ": [16.4792, 102.8155],
+      "โนนม่วง": [16.4848, 102.8265],
+      "โคลัมโบ": [16.4730, 102.8085],
+      "สามเหลี่ยม": [16.4495, 102.8315]
+    }[zone] || [16.4720, 102.8239];
+    const lat = (zoneBase[0] + (Math.random() - 0.5) * 0.003).toFixed(4);
+    const lng = (zoneBase[1] + (Math.random() - 0.5) * 0.003).toFixed(4);
+    const newId = Date.now();
     dorms.unshift({
-      id: Date.now(), name, propType, zone, price, deposit,
+      id: newId, name, propType, zone, price, deposit,
       rating: "5.0", reviews: 1, avail: 2,
       distance: `โซน${zone} • ${size}`,
       img: coverImg,
@@ -4213,7 +4265,7 @@
       description,
       rules,
       amens: [propType, "แอร์", "ที่จอดรถ", "Safe Escrow"],
-      water, elec, minTerm: propType === "หอพัก" ? "6 เดือน" : "12 เดือน", gps: "16.4720° N, 102.8239° E",
+      water, elec, minTerm: propType === "หอพัก" ? "6 เดือน" : "12 เดือน", gps: `${lat}° N, ${lng}° E`,
       tiers: [
         { id: "t1", name: `${propType} พร้อมเข้าอยู่`, size, desc: "เฟอร์นิเจอร์ครบพร้อมอยู่ ตรวจสิทธิ์ KYB แล้ว", price, deposit, avail: 2 }
       ],
@@ -4221,28 +4273,27 @@
         { name: "ผู้เช่า TeeYoo", stay: "เพิ่งลงประกาศ • ล่าสุด", stars: 5, text: "ทรัพย์ให้เช่าใหม่ที่เพิ่งผ่านการยืนยันตัวตนกับแพลตฟอร์ม TeeYoo ครับ" }
       ]
     });
+    ownerSelectedDormId = newId;
     saveState();
+    renderOwnerDash();
+    renderOwner360CaptureList();
     document.getElementById("new-name").value = "";
     document.getElementById("new-desc").value = "";
     document.getElementById("new-extra-rules").value = "";
     document.getElementById("new-dorm-imgs").value = "";
     document.getElementById("owner-img-preview").innerHTML = "";
     ownerUploadedImgs = [];
-    showToast(`เพิ่ม "${name}" (${propType}) แล้ว สลับไปหน้าค้นหาทรัพย์เช่าเพื่อดูได้เลย`);
-  }
-
-  function testSlip(mode) {
-    document.getElementById("slip-result").innerHTML = mode === "valid"
-      ? `<strong style="color:var(--emerald);">✅ สลิปของแท้ (Verified via PromptPay QR)</strong> — ยอด 4,200.00 บ. ถูกต้อง`
-      : `<strong style="color:var(--rose);">🚨 แจ้งเตือนสลิปปลอม!</strong> — พบการแก้ไขตัวเลขและ QR ไม่พบในระบบธนาคาร`;
+    showToast(`เพิ่ม "${name}" (${propType} โซน${zone}) พร้อมปักหมุดพิกัด GPS แล้ว`);
   }
 
   // --- CONTRACT TRANSFER ---
   function toggleSellForm() {
+    if (!requireAuth("ลงประกาศขายสัญญาเช่า", "student")) return;
     const f = document.getElementById("sell-contract-form");
     f.style.display = f.style.display === "none" ? "block" : "none";
   }
   function postContract() {
+    if (!requireAuth("ลงประกาศขายสัญญาเช่า", "student")) return;
     const dorm = document.getElementById("sc-dorm").value.trim();
     if (!dorm) return showToast("⚠️ กรุณากรอกชื่อหอพักและเลขห้อง");
     const fileInput = document.getElementById("sc-img");
@@ -4251,14 +4302,14 @@
         id: Date.now(), dorm, zone: document.getElementById("sc-zone").value,
         rent: Number(document.getElementById("sc-rent").value) || 4000,
         price: Number(document.getElementById("sc-price").value) || 3000,
-        img: imgUrl, seller: "นักศึกษา มข. (@kkumail.com • ผู้เข้าอยู่จริง)",
+        img: imgUrl, seller: `${authUser.name} (ผู้เข้าอยู่จริง)`,
         note: document.getElementById("sc-note").value.trim() || "พร้อมโอนสิทธิ์สัญญาผ่านระบบ 3 ฝ่าย", status: "available"
       });
       document.getElementById("sc-dorm").value = "";
       saveState();
       toggleSellForm();
       renderContracts();
-      showToast("✅ ลงประกาศขายสัญญาหอพักเรียบร้อย!");
+      showToast("✔ ลงประกาศขายสัญญาหอพักเรียบร้อย!");
     };
     if (fileInput && fileInput.files[0]) {
       const r = new FileReader(); r.onload = e => save(e.target.result); r.readAsDataURL(fileInput.files[0]);
@@ -4267,22 +4318,24 @@
     }
   }
   function buyContract(id) {
-    const c = contracts.find(x => x.id === id); if (!c) return;
+    if (!requireAuth("ซื้อสัญญาและพักเงิน 3 ฝ่าย", "student")) return;
+    const c = contracts.find(x => x.id === id); if (!c || c.status !== "available") return;
     c.status = "holding";
-    bookings.unshift({ id: Date.now(), ref: "DT-" + Math.floor(1000 + Math.random() * 9000), dormId: null, title: c.dorm, customer: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข.", type: "ซื้อสัญญาหอพัก (3 ฝ่าย)", amount: c.price, status: "holding" });
+    bookings.unshift({ id: Date.now(), ref: "TY-" + Math.floor(1000 + Math.random() * 9000), dormId: null, contractId: c.id, title: c.dorm, customer: authUser.name, type: "ซื้อสัญญาหอพัก (3 ฝ่าย)", amount: c.price, status: "holding" });
     saveState();
     renderContracts();
-    showToast(`🔒 Hold เงิน ฿${c.price.toLocaleString()} แล้ว! สลับไปหน้าเจ้าของหอเพื่อกดอนุมัติเปลี่ยนสัญญา`);
+    showToast(`🔒 Hold เงิน ฿${c.price.toLocaleString()} แล้ว! รอเจ้าของทรัพย์กดอนุมัติเปลี่ยนชื่อสัญญา`);
   }
   function approveContract(id) {
+    if (!requireAuth("อนุมัติเปลี่ยนชื่อสัญญาและปลดเงิน", "owner")) return;
     const c = contracts.find(x => x.id === id); if (!c) return;
     c.status = "approved";
-    const b = bookings.find(x => x.title === c.dorm && x.status === "holding");
+    const b = bookings.find(x => ((x.contractId && x.contractId === c.id) || x.title === c.dorm) && x.status === "holding");
     if (b) b.status = "released";
     saveState();
     renderContracts();
     renderOwnerDash();
-    showToast(`✅ อนุมัติเปลี่ยนชื่อสัญญา & ปลดเงิน ฿${c.price.toLocaleString()} ให้ผู้ขายแล้ว!`);
+    showToast(`✔ อนุมัติเปลี่ยนชื่อสัญญา & ปลดเงิน ฿${c.price.toLocaleString()} ให้ผู้ขายแล้ว!`);
   }
   function renderContracts() {
     document.getElementById("btn-open-sell").style.display = currentRole === "student" ? "inline-flex" : "none";
@@ -4335,13 +4388,14 @@
   }
 
   function startChatWithDorm(dormId) {
+    if (!requireAuth("แชทสอบถามเจ้าของทรัพย์")) return;
     closeModal();
     const d = dorms.find(x => x.id === dormId);
     let thread = chatThreads.find(t => t.dormId === dormId);
     if (!thread) {
       thread = {
         id: Date.now(), dormId: d.id, dormName: d.name,
-        customerName: currentRole === "guest" ? "ผู้ปกครอง / Guest" : "นักศึกษา มข. (@kkumail.com)",
+        customerName: authUser.name,
         messages: [{ sender: "owner", text: `สวัสดีครับ ยินดีต้อนรับสู่ ${d.name} สอบถามรายละเอียดห้องว่างได้เลยครับ`, time: "เมื่อสักครู่" }]
       };
       chatThreads.unshift(thread);
@@ -4480,6 +4534,7 @@
   }
 
   function sendChatImage(e) {
+    if (!requireAuth("ส่งรูปภาพในแชท")) { e.target.value = ""; return; }
     const file = e.target.files?.[0];
     if (!file) return;
     const active = chatThreads.find(t => t.id === activeThreadId);
@@ -4498,6 +4553,7 @@
 
   function quickSend(text) { document.getElementById("chat-input").value = text; sendChat(); }
   function sendChat() {
+    if (!requireAuth("ส่งข้อความในแชท")) return;
     const input = document.getElementById("chat-input");
     const text = input.value.trim(); if (!text) return;
     const active = chatThreads.find(t => t.id === activeThreadId); if (!active) return;
@@ -4552,6 +4608,21 @@
     } catch (e) {}
   }
 
+  function requireAuth(actionLabel, requiredRole = null) {
+    if (!authUser) {
+      showToast(`กรุณาเข้าสู่ระบบหรือสมัครสมาชิกก่อน${actionLabel}`);
+      openAuthModal("login");
+      return false;
+    }
+    if (requiredRole && authUser.role !== requiredRole) {
+      const needTxt = requiredRole === "owner" ? "ผู้ปล่อยเช่า" : "ผู้เช่า";
+      showToast(`กรุณาใช้บัญชี${needTxt}เพื่อ${actionLabel}`);
+      openAuthModal("profile");
+      return false;
+    }
+    return true;
+  }
+
   function openAuthModal(mode = "login") {
     authMode = authUser ? "profile" : mode;
     renderAuthModal();
@@ -4566,6 +4637,8 @@
 
     if (authUser && authMode === "profile") {
       const roleTxt = authUser.role === "owner" ? "ผู้ปล่อยเช่า (Owner)" : "ผู้เช่า (Tenant)";
+      const otherRole = authUser.role === "owner" ? "student" : "owner";
+      const otherLabel = otherRole === "owner" ? "สลับไปบัญชีผู้ปล่อยเช่า (Demo)" : "สลับไปบัญชีผู้เช่า (Demo)";
       title.textContent = "บัญชีผู้ใช้งาน TeeYoo";
       body.innerHTML = `
         <div class="audit-card" style="margin-bottom:14px;">
@@ -4576,6 +4649,7 @@
           </div>
         </div>
         ${!kycState.verified ? `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="closeAuthModal(); openKycModal();">ยืนยันตัวตน e-KYC / KYB ตอนนี้</button>` : `<button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="closeAuthModal(); openKycModal();">ดูข้อมูลใบรับรอง e-KYC</button>`}
+        <button class="btn btn-ghost" style="width:100%; margin-bottom:8px;" onclick="quickDemoLogin('${otherRole}')">${otherLabel}</button>
         <button class="btn btn-rose" style="width:100%;" onclick="logoutUser()">ออกจากระบบ (Log Out)</button>
       `;
       return;
@@ -4638,6 +4712,12 @@
     }
   }
 
+  function syncOpenDetailAfterAuth() {
+    if (document.getElementById("detail-modal")?.classList.contains("open") && currentDorm) {
+      renderBookingStep(0);
+    }
+  }
+
   function submitLogin() {
     const email = (document.getElementById("login-email")?.value || "").trim();
     if (!email) return showToast("กรุณากรอกอีเมลหรือเบอร์โทรศัพท์");
@@ -4647,6 +4727,7 @@
     updateKycNavBtn();
     closeAuthModal();
     switchRole(authUser.role);
+    syncOpenDetailAfterAuth();
     showToast(`เข้าสู่ระบบสำเร็จในฐานะ${authUser.role === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'}`);
   }
 
@@ -4658,6 +4739,7 @@
     updateKycNavBtn();
     closeAuthModal();
     switchRole(role);
+    syncOpenDetailAfterAuth();
     showToast(`เข้าสู่ระบบ Demo (${authUser.name}) แล้ว`);
   }
 
@@ -4673,6 +4755,7 @@
     updateKycNavBtn();
     closeAuthModal();
     switchRole(signupRole);
+    syncOpenDetailAfterAuth();
     showToast(`สมัครสมาชิกสำเร็จ (${signupRole === 'owner' ? 'ผู้ปล่อยเช่า' : 'ผู้เช่า'})`);
     if (doKyc) setTimeout(() => openKycModal(), 250);
   }
@@ -4682,6 +4765,7 @@
     saveAuthUser();
     updateKycNavBtn();
     closeAuthModal();
+    syncOpenDetailAfterAuth();
     showToast("ออกจากระบบเรียบร้อยแล้ว");
   }
 
@@ -4917,7 +5001,7 @@
     const el = document.getElementById("doc-input");
     if (type === "risky") {
       setDocMode("dorm");
-      el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 2 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 12,600 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย และต้องฝากบัตรประชาชนตัวจริงไว้กับหอพัก หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมด ตัดน้ำตัดไฟ และเข้าล็อกห้องได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
+      el.value = "สัญญาเช่าหอพัก อัตราค่าเช่า 4,200 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 3 เดือน และค่าเช่าล่วงหน้า 1 เดือน (รวม 4 เดือน / 16,800 บาท) อัตราค่าไฟฟ้า 9 บาท/หน่วย ค่าน้ำประปา 30 บาท/หน่วย และต้องฝากบัตรประชาชนตัวจริงไว้กับหอพัก หากผู้เช่าขอยกเลิกสัญญาก่อนกำหนด ผู้ให้เช่ามีสิทธิ์ยึดเงินประกันทั้งหมด ตัดน้ำตัดไฟ และเข้าล็อกห้องได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า และจะคืนเงินประกันภายใน 30 วันหลังย้ายออก";
     } else if (type === "propRisky") {
       setDocMode("prop");
       el.value = "สัญญาเช่าบ้านเดี่ยวและคอนโด อัตราค่าเช่า 18,500 บาท/เดือน ระยะเวลาสัญญา 12 เดือน ผู้เช่าต้องวางเงินประกัน 4 เดือน และผู้เช่าต้องรับผิดชอบค่าส่วนกลางและค่าซ่อมแซมโครงสร้างทั้งหมด (หลังคารั่ว ท่อน้ำแตก) เอง รวมถึงต้องฝากบัตรประชาชนตัวจริงไว้กับเจ้าของทรัพย์ หากย้ายออกจะคืนเงินประกันภายใน 60 วัน และเจ้าของมีสิทธิ์เข้าล็อกบ้านได้ทันทีโดยไม่ต้องแจ้งล่วงหน้า";
@@ -4930,8 +5014,15 @@
     analyzeContractDoc();
   }
 
+  function getActiveDocContainer() {
+    const modal = document.getElementById("doc-modal");
+    if (modal && modal.classList.contains("open")) return document.getElementById("doc-result");
+    return document.getElementById("doc-result-inline");
+  }
+
   function focusClause(ruleId) {
-    const preview = document.getElementById("nlp-preview-box");
+    const container = getActiveDocContainer();
+    const preview = container?.querySelector(".nlp-preview");
     if (!preview) return;
     preview.querySelectorAll(".hl-risk").forEach(el => el.classList.remove("hl-focus"));
     const matches = preview.querySelectorAll(`.hl-risk[data-rule="${ruleId}"]`);
@@ -4955,7 +5046,8 @@
   }
 
   function toggleScriptBox() {
-    const box = document.getElementById("doc-script-box");
+    const container = getActiveDocContainer();
+    const box = container?.querySelector(".doc-script-box");
     if (!box) return;
     box.style.display = box.style.display === "none" ? "block" : "none";
   }
@@ -5048,13 +5140,13 @@
       {
         id: "deposit",
         title: "เงินประกัน & ค่าเช่าล่วงหน้า",
-        hit: /(เงินประกัน\s*[2-9]\s*เดือน|ล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*3\s*เดือน|12,600)/.test(text),
+        hit: /(เงินประกัน\s*[3-9]\s*เดือน|ล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*[4-9]\s*เดือน|16,800)/.test(text),
         weight: 20,
-        lawRef: "เกณฑ์ สคบ.: เงินประกัน + ล่วงหน้ารวมไม่เกิน 1 เดือน",
-        negotiate: "ขอปรับยอดเงินประกันและค่าเช่าล่วงหน้าให้รวมกันไม่เกิน 1 เดือนตามเกณฑ์ สคบ.",
-        regex: /(เงินประกัน\s*[2-9]\s*เดือน|ค่าเช่าล่วงหน้า\s*[1-9]\s*เดือน|รวม\s*12,600\s*บาท)/g,
-        badMsg: "เรียกเก็บเงินประกัน + ล่วงหน้ารวมเกิน 1 เดือน (ขัดประกาศ สคบ. ธุรกิจให้เช่าอาคาร)",
-        okMsg: "เรียกเก็บเงินประกันไม่เกินเกณฑ์กฎหมาย"
+        lawRef: "เกณฑ์ สคบ. (พ.ศ. 2562–ปัจจุบัน): เงินประกัน + ล่วงหน้ารวมกันไม่เกิน 3 เดือน",
+        negotiate: "ขอปรับยอดเงินประกันและค่าเช่าล่วงหน้าให้รวมกันไม่เกิน 3 เดือนตามเกณฑ์ สคบ.",
+        regex: /(เงินประกัน\s*[3-9]\s*เดือน|ค่าเช่าล่วงหน้า\s*[2-9]\s*เดือน|รวม\s*[4-9]\s*เดือน(?:\s*\/\s*[\d,]+\s*บาท)?)/g,
+        badMsg: "เรียกเก็บเงินประกัน + ค่าเช่าล่วงหน้ารวมเกิน 3 เดือน (ขัดประกาศ สคบ. ธุรกิจให้เช่าอาคาร)",
+        okMsg: "เรียกเก็บเงินประกันและค่าเช่าล่วงหน้าไม่เกินเกณฑ์ สคบ. (ไม่เกิน 3 เดือน)"
       },
       {
         id: "lockout",
@@ -5143,7 +5235,7 @@
       </div>
 
       <div style="font-size:12px; font-weight:600; margin-bottom:5px;">ข้อความสัญญาที่ตรวจพบจุดเสี่ยง (NLP Highlight):</div>
-      <div id="nlp-preview-box" class="nlp-preview">${highlighted}</div>
+      <div class="nlp-preview">${highlighted}</div>
 
       <div style="margin-bottom:12px;">
         ${rules.map(r => `
@@ -5165,7 +5257,7 @@
           ${issueCount > 0 ? `<button type="button" class="btn btn-ghost" style="font-size:12px; padding:7px 12px;" onclick="toggleScriptBox()">ดูข้อความต่อรอง</button>` : ''}
           <button type="button" class="btn btn-ghost" style="font-size:12px; padding:7px 12px;" onclick="printDocReport()">พิมพ์ / บันทึก PDF</button>
         </div>
-        ${issueCount > 0 ? `<div id="doc-script-box" class="doc-script-box" style="display:none;">${lastNegotiationText}</div>` : ''}
+        ${issueCount > 0 ? `<div class="doc-script-box" style="display:none;">${lastNegotiationText}</div>` : ''}
       </div>
     `;
 
@@ -5211,6 +5303,12 @@
   }
 
   function activatePromo() {
+    if (!requireAuth("เปิดแคมเปญโปรโมททรัพย์", "owner")) return;
+    if (currentPlan !== "pro_yearly") {
+      showToast("การยิงแอดโปรโมทสงวนสิทธิ์สำหรับแพลน Pro Growth — กดเริ่มทดลองฟรี 3 เดือนได้เลย");
+      openPlanModal();
+      return;
+    }
     if (!promoSel.top && !promoSel.banner) return showToast("กรุณาเลือกรูปแบบการโปรโมทอย่างน้อย 1 แบบ");
     const dormId = Number(document.getElementById("promo-dorm-select").value);
     const days = Number(document.getElementById("promo-duration").value);
@@ -5446,7 +5544,7 @@
 
     if (tab === "tos") {
       body.innerHTML = `
-        <p style="font-size:12px; color:var(--muted);">อัปเดตล่าสุด: 19 ธันวาคม 2569 • ใช้บังคับกับผู้เช่า ผู้ปกครอง และผู้ปล่อยเช่าทุกบัญชี</p>
+        <p style="font-size:12px; color:var(--muted);">อัปเดตล่าสุด: 20 ธันวาคม 2569 • ใช้บังคับกับผู้เช่าและผู้ปล่อยเช่าทุกบัญชี</p>
         <h4>1. ขอบเขตบริการ (Terms of Service)</h4>
         <p>TeeYoo เป็นแพลตฟอร์มตัวกลางด้านความเชื่อมั่นดิจิทัล (Digital Trust) สำหรับการค้นหา จองเช่าอสังหาริมทรัพย์ และโอนสิทธิ์สัญญาเช่า โดยให้บริการระบบยืนยันตัวตน (e-KYC/KYB), ระบบพักเงินมัดจำ (Safe Escrow), และเครื่องมือตรวจสอบสัญญาด้วย AI</p>
         <h4>2. เงื่อนไขระบบพักเงิน Safe Escrow &amp; การคืนเงิน (Booking Conditions)</h4>
