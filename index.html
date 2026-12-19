@@ -766,7 +766,7 @@
   const favs = new Set();
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "dormtrust_kku_demo_v4";
+  const STORAGE_KEY = "dormtrust_kku_demo_v5";
   const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 3600, deposit: 2500, rating: "4.9", reviews: 42, avail: 6,
@@ -843,6 +843,105 @@
       userReviews: [
         { name: "กานต์ (นิติศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "ทำเลดีสุดๆ ครับ ไป มข. ก็ง่าย ไปเซ็นทรัลก็ใกล้ ห้องเก็บเสียงดีพอสมควร ตอนแจ้งก๊อกน้ำซึมช่างมาซ่อมให้ในวันนั้นเลย" },
         { name: "พลอย (มนุษยศาสตร์ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "อยู่มาจะครบปีแล้วยังไม่เจอปัญหาเลยค่ะ ใต้อาคารมีตู้น้ำกับเครื่องซักผ้าครบ เดินทางกลับบ้านต่างจังหวัดไป บขส. สะดวกมาก" }
+      ]
+    },
+    {
+      id: 6, name: "มอดินแดง เพลส หลังมอ", zone: "หลังมอ", price: 3400, deposit: 2000, rating: "4.7", reviews: 51, avail: 6,
+      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4778° N, 102.8165° E",
+      distance: "200 ม. จากประตูหลังมอ • ใกล้ร้านซักอบรีด",
+      img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "Wi-Fi ฟรี", "คีย์การ์ด", "เครื่องซักผ้า"],
+      tiers: [
+        { id: "t1", name: "Standard แอร์", size: "22 ตร.ม.", desc: "เตียง 5 ฟุต • โต๊ะอ่านหนังสือ", price: 3400, deposit: 2000, avail: 4 },
+        { id: "t2", name: "Corner Room ห้องมุม", size: "27 ตร.ม.", desc: "หน้าต่าง 2 ด้าน • ลมโกรกดี • ตู้เย็น", price: 4100, deposit: 2500, avail: 2 }
+      ],
+      userReviews: [
+        { name: "โอ๊ต (วิศวกรรมฯ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "เดินเข้ามอแป๊บเดียวถึงครับ ราคานี้ได้ห้องแอร์สภาพดีมาก ใต้หอมีร้านอาหารตามสั่งกับตู้เต่าบิน สะดวกสุดๆ" },
+        { name: "เฟิร์น (ศึกษาศาสตร์ ปี 3)", stay: "อยู่มา 1 ปี • ก.ย. 68", stars: 4, text: "พี่ผู้ดูแลหอใจดีมากค่ะ มีพัสดุมาส่งเก็บไว้ให้เรียบร้อยตลอด" }
+      ]
+    },
+    {
+      id: 7, name: "ยู-เซ็นเตอร์ ลิฟวิ่ง หลังมอ", zone: "หลังมอ", price: 4500, deposit: 3500, rating: "4.9", reviews: 73, avail: 4,
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4802° N, 102.8189° E",
+      distance: "150 ม. จากตลาดยูเซ็นเตอร์ หลังมอ",
+      img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "ลิฟต์", "Co-Working Space", "สแกนนิ้ว"],
+      tiers: [
+        { id: "t1", name: "Modern Studio", size: "25 ตร.ม.", desc: "ทีวี • ตู้เย็น • โต๊ะทำงานใหญ่", price: 4500, deposit: 3500, avail: 2 },
+        { id: "t2", name: "Premier Studio", size: "30 ตร.ม.", desc: "โซฟาเบด • ไมโครเวฟ • ชั้นสูง", price: 5400, deposit: 4000, avail: 2 }
+      ],
+      userReviews: [
+        { name: "พีท (บริหารฯ ปี 2)", stay: "อยู่มา 1 ปี • ธ.ค. 68", stars: 5, text: "ห้องสวยเหมือนคอนโดเลยครับ ข้างล่างมี Co-Working Space ไว้นั่งทำงานกลุ่มกับเพื่อนตอนใกล้สอบ แอร์เย็น 24 ชม." }
+      ]
+    },
+    {
+      id: 8, name: "ศรีนครินทร์ การ์เด้น กังสดาล", zone: "กังสดาล", price: 3900, deposit: 2500, rating: "4.8", reviews: 45, avail: 5,
+      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4669° N, 102.8331° E",
+      distance: "350 ม. จากคณะแพทย์/ทันตะ มข.",
+      img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "ที่จอดรถในร่ม", "รปภ. 24 ชม.", "ลิฟต์"],
+      tiers: [
+        { id: "t1", name: "Standard กังสดาล", size: "24 ตร.ม.", desc: "เงียบสงบ • เหมาะอ่านหนังสือ", price: 3900, deposit: 2500, avail: 3 },
+        { id: "t2", name: "Deluxe วิวสวน", size: "28 ตร.ม.", desc: "ระเบียงกว้าง • ตู้เย็น 2 ประตู", price: 4700, deposit: 3500, avail: 2 }
+      ],
+      userReviews: [
+        { name: "หมอต้า (ทันตแพทย์ ปี 4)", stay: "อยู่มา 2 ปี • พ.ย. 68", stars: 5, text: "อยู่มา 2 ปีแล้วครับ หอเงียบมาก เด็กสายสุขภาพอยู่เยอะ ที่จอดรถในร่มไม่ต้องตากแดดตากฝน" }
+      ]
+    },
+    {
+      id: 9, name: "กังสดาล พรีเมียร์ สวีท", zone: "กังสดาล", price: 5200, deposit: 4000, rating: "4.9", reviews: 29, avail: 3,
+      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4695° N, 102.8342° E",
+      distance: "500 ม. จาก รพ.ศรีนครินทร์ • ใกล้คาเฟ่",
+      img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "ฟิตเนส", "ลิฟต์ล็อกชั้น", "ที่จอดรถยนต์"],
+      tiers: [
+        { id: "t1", name: "Executive Studio", size: "30 ตร.ม.", desc: "เฟอร์นิเจอร์ครบ • เครื่องซักผ้าในห้อง", price: 5200, deposit: 4000, avail: 2 },
+        { id: "t2", name: "1 Bedroom Suite", size: "38 ตร.ม.", desc: "แยกห้องนอน-ห้องนั่งเล่น • ครัวบิวท์อิน", price: 6500, deposit: 5000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "เอิร์น (เภสัชศาสตร์ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "มีเครื่องซักผ้าในห้องเลยสะดวกมากค่ะ ลิฟต์ล็อกชั้นปลอดภัย คุณพ่อคุณแม่ชอบมาก" }
+      ]
+    },
+    {
+      id: 10, name: "บ้านสวนโนนม่วง เฮาส์", zone: "โนนม่วง", price: 2900, deposit: 1500, rating: "4.6", reviews: 40, avail: 7,
+      water: "20 บ./หน่วย", elec: "6 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4860° N, 102.8271° E",
+      distance: "700 ม. จากประตูโนนม่วง • ใกล้โลตัสโกเฟรช",
+      img: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
+      amens: ["พัดลม/แอร์", "ที่จอดรถกว้าง", "CCTV", "Wi-Fi ฟรี"],
+      tiers: [
+        { id: "t1", name: "ห้องพัดลมประหยัด", size: "20 ตร.ม.", desc: "ค่าไฟ 6 บาท • โปร่งสบาย", price: 2900, deposit: 1500, avail: 4 },
+        { id: "t2", name: "ห้องแอร์มาตรฐาน", size: "22 ตร.ม.", desc: "แอร์ + เครื่องทำน้ำอุ่น", price: 3600, deposit: 2000, avail: 3 }
+      ],
+      userReviews: [
+        { name: "เจมส์ (เกษตรศาสตร์ ปี 1)", stay: "อยู่มา 1 เทอม • พ.ย. 68", stars: 5, text: "เซฟงบได้เยอะมากครับ ค่าไฟ 6 บาทถูกสุดในย่านนี้แล้ว ป้าเจ้าของหอใจดีเหมือนอยู่บ้าน" }
+      ]
+    },
+    {
+      id: 11, name: "โคลัมโบ อาร์ต เรสซิเดนซ์", zone: "โคลัมโบ", price: 3900, deposit: 2500, rating: "4.8", reviews: 34, avail: 4,
+      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4680° N, 102.8085° E",
+      distance: "400 ม. จากประตูโคลัมโบ • ใกล้วิทยาลัยนานาชาติ",
+      img: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "Wi-Fi แรง", "คีย์การ์ด", "โซนอ่านหนังสือ"],
+      tiers: [
+        { id: "t1", name: "Minimal Room", size: "24 ตร.ม.", desc: "แต่งสไตล์มินิมอล • โต๊ะทำงานกว้าง", price: 3900, deposit: 2500, avail: 2 },
+        { id: "t2", name: "Studio Plus", size: "28 ตร.ม.", desc: "ระเบียงกว้าง • ตู้เย็น + ทีวี", price: 4600, deposit: 3000, avail: 2 }
+      ],
+      userReviews: [
+        { name: "จีน (IC นานาชาติ ปี 2)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 5, text: "ห้องแต่งสวยมากค่ะ แสงดี ถ่ายรูปสวย บรรยากาศแถวโคลัมโบชิลมาก ใกล้ร้านกาแฟเยอะ" }
+      ]
+    },
+    {
+      id: 12, name: "สีฐาน พาร์ค สามเหลี่ยม", zone: "สามเหลี่ยม", price: 3700, deposit: 2500, rating: "4.7", reviews: 46, avail: 5,
+      water: "23 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4492° N, 102.8305° E",
+      distance: "400 ม. จากบึงสีฐาน มข. • ใกล้แยกสามเหลี่ยม",
+      img: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์", "ใกล้บึงสีฐาน", "ที่จอดรถ", "CCTV 24 ชม."],
+      tiers: [
+        { id: "t1", name: "Standard แอร์", size: "23 ตร.ม.", desc: "แอร์ + เครื่องทำน้ำอุ่น + ตู้เสื้อผ้า", price: 3700, deposit: 2500, avail: 3 },
+        { id: "t2", name: "Twin Room (อยู่ 2 คน)", size: "29 ตร.ม.", desc: "เตียงคู่ 2 เตียง • หารกับเมทคุ้มมาก", price: 4600, deposit: 3000, avail: 2 }
+      ],
+      userReviews: [
+        { name: "เบสท์ (เศรษฐศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "ตอนเย็นเดินไปวิ่งบึงสีฐานได้เลยครับ เดินทางเข้าเมืองไปเซ็นทรัลก็ง่ายมาก หารห้อง Twin กับเพื่อนตกคนละสองพันนิดๆ" }
       ]
     }
   ];
