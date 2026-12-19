@@ -657,6 +657,7 @@
     .audit-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
     .audit-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; margin-bottom: 8px; }
     .audit-ok { background: var(--emerald-bg); color: #065f46; border: 1px solid #a7f3d0; }
+    .audit-warn { background: var(--amber-bg); color: #92400e; border: 1px solid #fde68a; }
     .audit-bad { background: var(--rose-bg); color: #9f1239; border: 1px solid #fecdd3; }
     .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 14px; }
     .sum-box { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 12px; color: var(--muted); }
@@ -2332,11 +2333,11 @@
   function saveMetrics() { try { localStorage.setItem(METRICS_KEY, JSON.stringify(dormMetrics)); } catch (e) {} }
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "puadkor_rental_demo_v7";
+  const STORAGE_KEY = "teeyoo_rental_demo_v8";
   const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 3600, deposit: 2500, rating: "4.9", reviews: 42, avail: 6,
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4682° N, 102.8314° E",
+      water: "เหมา 120 บ. (4 หน่วยแรก) เกิน 25 บ.", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4682° N, 102.8314° E",
       distance: "450 ม. จาก รพ.ศรีนครินทร์ มข.",
       img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi ฟรี", "คีย์การ์ด", "ที่จอดรถ"],
@@ -2352,7 +2353,7 @@
     },
     {
       id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3200, deposit: 2000, rating: "4.8", reviews: 67, avail: 5,
-      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4791° N, 102.8172° E",
+      water: "22 บ./หน่วย", elec: "8 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4791° N, 102.8172° E",
       distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
       img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "เครื่องซักผ้า", "CCTV 24 ชม.", "Wi-Fi"],
@@ -2368,7 +2369,7 @@
     },
     {
       id: 3, name: "โนนม่วง พาร์ค วิลล่า", zone: "โนนม่วง", price: 3500, deposit: 2000, rating: "4.7", reviews: 31, avail: 5,
-      water: "20 บ./หน่วย", elec: "6.5 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4845° N, 102.8256° E",
+      water: "20 บ./หน่วย", elec: "6 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4845° N, 102.8256° E",
       distance: "600 ม. จากประตูโนนม่วง มข.",
       img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ที่จอดรถกว้าง", "เงียบสงบ", "คีย์การ์ด"],
@@ -2383,7 +2384,7 @@
     },
     {
       id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 3,
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4694° N, 102.8098° E",
+      water: "เหมา 200 บ./เดือน", elec: "8.5 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4694° N, 102.8098° E",
       distance: "500 ม. จากประตูโคลัมโบ มข.",
       img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ลิฟต์", "ฟิตเนส", "สแกนหน้า"],
@@ -2398,7 +2399,7 @@
     },
     {
       id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4200, deposit: 3000, rating: "4.8", reviews: 38, avail: 5,
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4461° N, 102.8319° E",
+      water: "25 บ./หน่วย", elec: "8 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4461° N, 102.8319° E",
       distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
       img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi ฟรี", "ลิฟต์", "ที่จอดรถ"],
@@ -2413,7 +2414,7 @@
     },
     {
       id: 6, name: "มอดินแดง เพลส หลังมอ", zone: "หลังมอ", price: 3400, deposit: 2000, rating: "4.7", reviews: 51, avail: 6,
-      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4778° N, 102.8165° E",
+      water: "เหมา 120 บ. (4 หน่วยแรก) เกิน 25 บ.", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4778° N, 102.8165° E",
       distance: "200 ม. จากประตูหลังมอ • ใกล้ร้านซักอบรีด",
       img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi ฟรี", "คีย์การ์ด", "เครื่องซักผ้า"],
@@ -2428,7 +2429,7 @@
     },
     {
       id: 7, name: "ยู-เซ็นเตอร์ ลิฟวิ่ง หลังมอ", zone: "หลังมอ", price: 4500, deposit: 3500, rating: "4.9", reviews: 73, avail: 4,
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4802° N, 102.8189° E",
+      water: "25 บ./หน่วย", elec: "9 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4802° N, 102.8189° E",
       distance: "150 ม. จากตลาดยูเซ็นเตอร์ หลังมอ",
       img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ลิฟต์", "Co-Working Space", "สแกนนิ้ว"],
@@ -2442,7 +2443,7 @@
     },
     {
       id: 8, name: "ศรีนครินทร์ การ์เด้น กังสดาล", zone: "กังสดาล", price: 3900, deposit: 2500, rating: "4.8", reviews: 45, avail: 5,
-      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4669° N, 102.8331° E",
+      water: "เหมา 150 บ./เดือน", elec: "8 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4669° N, 102.8331° E",
       distance: "350 ม. จากคณะแพทย์/ทันตะ มข.",
       img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ที่จอดรถในร่ม", "รปภ. 24 ชม.", "ลิฟต์"],
@@ -2456,7 +2457,7 @@
     },
     {
       id: 9, name: "กังสดาล พรีเมียร์ สวีท", zone: "กังสดาล", price: 5200, deposit: 4000, rating: "4.9", reviews: 29, avail: 3,
-      water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4695° N, 102.8342° E",
+      water: "25 บ./หน่วย", elec: "10 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4695° N, 102.8342° E",
       distance: "500 ม. จาก รพ.ศรีนครินทร์ • ใกล้คาเฟ่",
       img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "ฟิตเนส", "ลิฟต์ล็อกชั้น", "ที่จอดรถยนต์"],
@@ -2470,7 +2471,7 @@
     },
     {
       id: 10, name: "บ้านสวนโนนม่วง เฮาส์", zone: "โนนม่วง", price: 2900, deposit: 1500, rating: "4.6", reviews: 40, avail: 7,
-      water: "20 บ./หน่วย", elec: "6 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4860° N, 102.8271° E",
+      water: "20 บ./หน่วย", elec: "4.5 บ./หน่วย (ตามการไฟฟ้า)", minTerm: "6 เดือน", gps: "16.4860° N, 102.8271° E",
       distance: "700 ม. จากประตูโนนม่วง • ใกล้โลตัสโกเฟรช",
       img: "https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=900&q=80",
       amens: ["พัดลม/แอร์", "ที่จอดรถกว้าง", "CCTV", "Wi-Fi ฟรี"],
@@ -2484,7 +2485,7 @@
     },
     {
       id: 11, name: "โคลัมโบ อาร์ต เรสซิเดนซ์", zone: "โคลัมโบ", price: 3900, deposit: 2500, rating: "4.8", reviews: 34, avail: 4,
-      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4680° N, 102.8085° E",
+      water: "เหมา 200 บ./เดือน", elec: "8.5 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4680° N, 102.8085° E",
       distance: "400 ม. จากประตูโคลัมโบ • ใกล้วิทยาลัยนานาชาติ",
       img: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=900&q=80",
       amens: ["แอร์", "Wi-Fi แรง", "คีย์การ์ด", "โซนอ่านหนังสือ"],
@@ -2526,7 +2527,7 @@
     },
     {
       id: 14, name: "เพ็ท-เฟรนด์ลี่ เฮาส์ หลังมอ", zone: "หลังมอ", price: 4100, deposit: 3000, rating: "4.8", reviews: 27, avail: 4,
-      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4818° N, 102.8132° E",
+      water: "เหมา 120 บ. (4 หน่วยแรก) เกิน 25 บ.", elec: "8 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4818° N, 102.8132° E",
       distance: "450 ม. จากประตูหลังมอ • เลี้ยงแมว/สัตว์เล็กได้",
       img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
       amens: ["เลี้ยงสัตว์ได้", "แอร์", "ที่จอดรถ", "Wi-Fi ฟรี"],
@@ -2541,7 +2542,7 @@
     },
     {
       id: 15, name: "เดอะ เนสท์ หอพักหญิง กังสดาล", zone: "กังสดาล", price: 4000, deposit: 2500, rating: "4.9", reviews: 52, avail: 3,
-      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4712° N, 102.8355° E",
+      water: "24 บ./หน่วย", elec: "9 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4712° N, 102.8355° E",
       distance: "300 ม. จากคณะพยาบาล/เภสัช • หอพักหญิงล้วน",
       img: "https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=900&q=80",
       amens: ["หอหญิงล้วน", "ลิฟต์", "สแกนหน้า", "Wi-Fi ฟรี"],
@@ -5065,8 +5066,55 @@
     // Thai Legal NLP Entity Extraction
     const rentMatch = text.match(/ค่าเช่า\s*([\d,]+)\s*บาท/);
     const termMatch = text.match(/สัญญา\s*(\d+)\s*เดือน/);
-    const elecMatch = text.match(/ค่าไฟ(?:ฟ้า)?\s*(\d+(?:\.\d+)?)\s*บาท/);
-    const waterMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*(\d+(?:\.\d+)?)\s*บาท/);
+    const elecMatch = text.match(/ค่าไฟ(?:ฟ้า)?\s*(?:หน่วยละ\s*)?(\d+(?:\.\d+)?)\s*บาท/);
+    const waterFlatMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*เหมา(?:จ่าย)?\s*(\d+(?:\.\d+)?)\s*บาท(?:\s*(?:สำหรับ|ต่อ)?\s*(\d+)\s*หน่วยแรก)?/);
+    const waterMatch = text.match(/ค่าน้ำ(?:ประปา)?\s*(?:หน่วยละ\s*)?(\d+(?:\.\d+)?)\s*บาท/);
+
+    // Realistic Graduated Utility Scoring (Thai Dorm Market Reality + OCPB)
+    const elecRate = elecMatch ? parseFloat(elecMatch[1]) : null;
+    const waterFlat = waterFlatMatch ? parseFloat(waterFlatMatch[1]) : null;
+    const waterSteppedUnits = waterFlatMatch && waterFlatMatch[2] ? parseInt(waterFlatMatch[2], 10) : null;
+    const waterUnitRate = !waterFlatMatch && waterMatch ? parseFloat(waterMatch[1]) : null;
+
+    let utilPenalty = 0;
+    const utilNotes = [];
+    if (elecRate !== null) {
+      if (elecRate > 8.5) {
+        utilPenalty += 20;
+        utilNotes.push(`ค่าไฟ ${elecRate} บ./หน่วย (แพงผิดปกติ >8.5 บ. ขัด สคบ. ชัดเจน)`);
+      } else if (elecRate > 7) {
+        utilPenalty += 12;
+        utilNotes.push(`ค่าไฟ ${elecRate} บ./หน่วย (ค่อนข้างสูง >7 บ. ขัด สคบ. ควรคำนวณงบเพิ่ม)`);
+      } else if (elecRate > 4.5) {
+        utilPenalty += 5;
+        utilNotes.push(`ค่าไฟ ${elecRate} บ./หน่วย (สูงกว่าการไฟฟ้า ~4.5 บ. เล็กน้อย แต่เป็นเรตปกติในตลาดหอพัก)`);
+      }
+    }
+    if (waterFlat !== null) {
+      if (waterSteppedUnits) {
+        utilPenalty += 4;
+        utilNotes.push(`ค่าน้ำเหมา ${waterFlat} บ. (${waterSteppedUnits} หน่วยแรก) — เกินอัตราประปาแต่พบได้ทั่วไปในหอพัก`);
+      } else if (waterFlat > 200) {
+        utilPenalty += 10;
+        utilNotes.push(`ค่าน้ำเหมา ${waterFlat} บ./เดือน (สูงเกินมาตรฐานตลาดและขัด สคบ.)`);
+      } else if (waterFlat > 150) {
+        utilPenalty += 4;
+        utilNotes.push(`ค่าน้ำเหมา ${waterFlat} บ./เดือน (เกินอัตราประปาแต่เป็นเรตเหมาที่พบทั่วไป)`);
+      }
+    } else if (waterUnitRate !== null) {
+      if (waterUnitRate > 25) {
+        utilPenalty += 10;
+        utilNotes.push(`ค่าน้ำ ${waterUnitRate} บ./หน่วย (แพงเกินมาตรฐานตลาด >25 บ. และขัด สคบ.)`);
+      } else if (waterUnitRate > 20) {
+        utilPenalty += 4;
+        utilNotes.push(`ค่าน้ำ ${waterUnitRate} บ./หน่วย (สูงกว่าประปาจริงแต่เป็นเรตปกติของหอพัก 20–25 บ.)`);
+      }
+    }
+    utilPenalty = Math.min(26, utilPenalty);
+    const utilSeverity = utilPenalty >= 12 ? "bad" : utilPenalty > 0 ? "warn" : "ok";
+    const waterSummaryLabel = waterFlat !== null
+      ? (waterSteppedUnits ? `เหมา ${waterFlat} บ. (${waterSteppedUnits} หน่วยแรก)` : `เหมา ${waterFlat} บ./เดือน`)
+      : (waterUnitRate !== null ? `${waterUnitRate} บ./หน่วย` : "ตามมิเตอร์จริง");
 
     // 5-Dimension Rental Legal NLP Rules (Dorm OCPB vs Residential/Commercial Lease)
     const rules = docVerifyMode === "prop" ? [
@@ -5128,14 +5176,15 @@
     ] : [
       {
         id: "util",
-        title: "อัตราค่าไฟฟ้า–ค่าน้ำ (ประกาศ สคบ.)",
-        hit: (elecMatch && parseFloat(elecMatch[1]) > 7.5) || (waterMatch && parseFloat(waterMatch[1]) > 25),
-        weight: 22,
-        lawRef: "เกณฑ์ สคบ.: คิดตามอัตราจริงของการไฟฟ้า/ประปา",
-        negotiate: "ขอปรับอัตราค่าน้ำ-ค่าไฟให้เป็นไปตามมิเตอร์และอัตราจริงตามประกาศ สคบ.",
-        regex: /(ค่าไฟ(?:ฟ้า)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย|ค่าน้ำ(?:ประปา)?\s*\d+(?:\.\d+)?\s*บาท\/หน่วย)/g,
-        badMsg: `พบอัตรา${elecMatch && parseFloat(elecMatch[1]) > 7.5 ? 'ค่าไฟ ' + elecMatch[1] + ' บ.' : ''} ${waterMatch && parseFloat(waterMatch[1]) > 25 ? 'ค่าน้ำ ' + waterMatch[1] + ' บ.' : ''} สูงเกินอัตราการไฟฟ้า/ประปา (ขัดประกาศ สคบ.)`,
-        okMsg: "อัตราค่าน้ำ-ค่าไฟอยู่ในเกณฑ์เหมาะสมตามประกาศ สคบ."
+        title: "อัตราค่าไฟฟ้า–ค่าน้ำ (เกณฑ์ สคบ. & ตลาดจริง)",
+        hit: utilPenalty > 0,
+        severity: utilSeverity,
+        weight: utilPenalty,
+        lawRef: "สคบ.: ตามอัตราการไฟฟ้า (~4.5 บ.)/ประปา • ตลาดหอพักจริง: ไฟ 6–8 บ. / น้ำ 20–25 บ. หรือเหมา 120–200 บ.",
+        negotiate: "ขอสอบถามอัตราค่าน้ำ-ค่าไฟเพิ่มเติม หรือขอปรับให้อยู่ในเกณฑ์มาตรฐานใกล้เคียงประกาศ สคบ.",
+        regex: /(ค่าไฟ(?:ฟ้า)?\s*(?:หน่วยละ\s*)?\d+(?:\.\d+)?\s*บาท(?:\/หน่วย)?|ค่าน้ำ(?:ประปา)?\s*(?:เหมา(?:จ่าย)?\s*)?(?:หน่วยละ\s*)?\d+(?:\.\d+)?\s*บาท(?:\/หน่วย|\/เดือน)?)/g,
+        badMsg: `${utilNotes.join(" • ")} (หัก ${utilPenalty} คะแนน)`,
+        okMsg: "อัตราค่าน้ำ-ค่าไฟอยู่ในเกณฑ์เป็นธรรม ตรงตามอัตราการไฟฟ้า/ประปา"
       },
       {
         id: "deposit",
@@ -5192,10 +5241,11 @@
       }
     });
     const fairnessScore = Math.max(0, 100 - penalty);
-    const badRules = rules.filter(r => r.hit);
+    const badRules = rules.filter(r => r.hit && r.severity !== "warn");
+    const warnRules = rules.filter(r => r.hit && r.severity === "warn");
     const issueCount = badRules.length;
-    const scoreColor = fairnessScore >= 80 ? "var(--emerald)" : fairnessScore >= 50 ? "var(--amber)" : "var(--rose)";
-    const scoreLabel = fairnessScore >= 80 ? "สัญญาเป็นธรรม ปลอดภัย" : fairnessScore >= 50 ? "ควรเจรจาปรับแก้บางข้อ" : "ความเสี่ยงสูง ผิดเกณฑ์ สคบ.";
+    const scoreColor = fairnessScore >= 80 ? "var(--emerald)" : fairnessScore >= 55 ? "var(--amber)" : "var(--rose)";
+    const scoreLabel = fairnessScore >= 80 ? "สัญญาเป็นธรรม ปลอดภัย" : fairnessScore >= 55 ? "พอรับได้ / ควรดูเงื่อนไขบางข้อ" : "ความเสี่ยงสูง ผิดเกณฑ์ สคบ.";
     const circ = 2 * Math.PI * 30;
     const dashOffset = circ * (1 - fairnessScore / 100);
 
@@ -5221,7 +5271,7 @@
         <div style="flex:1; min-width:180px;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
             <h3 style="font-size:15.5px; margin:0;">${scoreLabel}</h3>
-            <span class="pill ${issueCount === 0 ? 'pill-ok' : 'pill-bad'}">${issueCount === 0 ? '✔ ผ่านเกณฑ์ สคบ.' : `พบจุดเสี่ยง ${issueCount} ข้อ`}</span>
+            <span class="pill ${issueCount === 0 ? (warnRules.length ? 'pill-hold' : 'pill-ok') : 'pill-bad'}">${issueCount === 0 ? (warnRules.length ? `⚠ ข้อควรรู้ ${warnRules.length} ข้อ (เรตตลาด)` : '✔ ผ่านเกณฑ์ สคบ.') : `พบจุดเสี่ยง ${issueCount} ข้อ`}</span>
           </div>
           <div style="font-size:12px; color:var(--muted);">วิเคราะห์ด้วย Thai Legal NLP ครอบคลุม 5 หมวดประกาศ สคบ. ${issueCount > 0 ? '• คลิกที่จุดเสี่ยงด้านล่างเพื่อเน้นข้อความในสัญญา' : ''}</div>
         </div>
@@ -5231,21 +5281,24 @@
         <div class="sum-box">ค่าเช่าต่อเดือน<strong>${rentMatch ? '฿' + rentMatch[1] : 'ไม่ระบุชัดเจน'}</strong></div>
         <div class="sum-box">ระยะเวลาสัญญา<strong>${termMatch ? termMatch[1] + ' เดือน' : 'ไม่ระบุชัดเจน'}</strong></div>
         <div class="sum-box">อัตราค่าไฟ<strong>${elecMatch ? elecMatch[1] + ' บ./หน่วย' : 'ตามมิเตอร์จริง'}</strong></div>
-        <div class="sum-box">อัตราค่าน้ำ<strong>${waterMatch ? waterMatch[1] + ' บ./หน่วย' : 'ตามมิเตอร์จริง'}</strong></div>
+        <div class="sum-box">อัตราค่าน้ำ<strong>${waterSummaryLabel}</strong></div>
       </div>
 
       <div style="font-size:12px; font-weight:600; margin-bottom:5px;">ข้อความสัญญาที่ตรวจพบจุดเสี่ยง (NLP Highlight):</div>
       <div class="nlp-preview">${highlighted}</div>
 
       <div style="margin-bottom:12px;">
-        ${rules.map(r => `
-          <div class="audit-item ${r.hit ? 'audit-bad clickable' : 'audit-ok'}" ${r.hit ? `onclick="focusClause('${r.id}')" title="คลิกเพื่อไฮไลต์ข้อความจุดเสี่ยงในสัญญา"` : ''}>
+        ${rules.map(r => {
+          const cls = !r.hit ? "audit-ok" : (r.severity === "warn" ? "audit-warn clickable" : "audit-bad clickable");
+          const icon = !r.hit ? "✔" : (r.severity === "warn" ? "⚠" : "✕");
+          return `
+          <div class="audit-item ${cls}" ${r.hit ? `onclick="focusClause('${r.id}')" title="คลิกเพื่อไฮไลต์ข้อความในสัญญา"` : ''}>
             <div style="flex:1;">
-              <div><strong>${r.hit ? '✕' : '✔'} ${r.title}:</strong> ${r.hit ? r.badMsg : r.okMsg}</div>
+              <div><strong>${icon} ${r.title}:</strong> ${r.hit ? r.badMsg : r.okMsg}</div>
               <span class="law-chip">${r.lawRef}</span>
             </div>
-          </div>
-        `).join("")}
+          </div>`;
+        }).join("")}
       </div>
 
       <div class="audit-card" style="margin-bottom:0; font-size:12.5px;">
