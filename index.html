@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --primary: #a73b24;
@@ -621,29 +623,43 @@
     }
     .badge-stack { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; align-items: center; }
     .side-ad {
-      position: fixed; top: 155px; width: 156px; z-index: 45;
-      background: #fff; border: 1px solid var(--line); border-radius: 14px;
-      overflow: hidden; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
-      display: none; cursor: pointer; transition: transform 0.18s;
+      position: fixed; bottom: 22px; right: 22px; width: 288px; z-index: 60;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
+      border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 16px 38px -8px rgba(15, 23, 42, 0.2);
+      display: none; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .side-ad:hover { transform: translateY(-2px); }
-    .side-ad-left { left: 12px; }
-    .side-ad-right { right: 12px; }
-    .side-ad img { width: 100%; height: 96px; object-fit: cover; display: block; }
-    .side-ad-body { padding: 9px 10px; }
+    .side-ad:hover { transform: translateY(-3px); box-shadow: 0 20px 44px -8px rgba(15, 23, 42, 0.26); }
+    .side-ad-left { display: none !important; }
+    .side-ad-right { right: 22px; }
+    .side-ad-inner { display: flex; align-items: stretch; gap: 0; }
+    .side-ad img { width: 92px; height: 92px; object-fit: cover; display: block; flex-shrink: 0; }
+    .side-ad-body {
+      padding: 10px 30px 10px 12px; flex: 1; min-width: 0;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .side-ad-tag {
+      display: inline-flex; align-items: center; width: fit-content;
+      background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+      font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .side-ad-title {
+      font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.25;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .side-ad-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .side-ad-price { font-size: 12px; color: var(--primary); font-weight: 700; margin-top: 4px; }
     .side-ad-close {
-      position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
-      border: none; background: rgba(15, 23, 42, 0.78); color: #fff; font-size: 11px;
-      cursor: pointer; display: grid; place-items: center; z-index: 2;
+      position: absolute; top: 7px; right: 7px; width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid var(--line); background: #fff; color: var(--muted); font-size: 11px;
+      cursor: pointer; display: grid; place-items: center; z-index: 2; transition: 0.15s;
     }
-    @media (max-width: 1380px) {
-      .side-ad { width: 132px; }
-    }
-    @media (max-width: 1020px) {
-      .side-ad-right { display: none !important; }
-      .side-ad-left { top: auto; bottom: 82px; left: 12px; right: 12px; width: auto; display: none; }
-      .side-ad-left.mobile-bar { display: flex; align-items: center; gap: 10px; }
-      .side-ad-left.mobile-bar img { width: 72px; height: 60px; flex-shrink: 0; }
+    .side-ad-close:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    @media (max-width: 760px) {
+      .side-ad-right { bottom: 72px; left: 12px; right: 12px; width: auto; }
+      .side-ad img { width: 78px; height: 78px; }
     }
     .promo-opt {
       border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
@@ -712,6 +728,100 @@
       transform: translateY(100px); opacity: 0; transition: all 0.28s ease; max-width: 360px;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Home Page Enhancements: Trust Strip, Quick Tools, Toolbar, Zone Guide, KKU Map */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .trust-strip { grid-template-columns: 1fr; } }
+    .trust-step {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: flex-start; gap: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .trust-num {
+      width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0;
+      background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 13px;
+      display: grid; place-items: center; border: 1px solid #fecaca;
+    }
+    .trust-step strong { display: block; font-size: 13px; color: var(--ink); margin-bottom: 2px; }
+    .trust-step span { font-size: 11.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+    .quick-tools {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;
+    }
+    @media (max-width: 820px) { .quick-tools { grid-template-columns: 1fr; } }
+    .tool-card {
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px 15px; display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: border-color 0.18s, transform 0.18s, background 0.18s;
+      text-align: left; font-family: inherit;
+    }
+    .tool-card:hover { border-color: var(--primary); background: #fff; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .tool-icon {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+      background: #fff; border: 1px solid var(--line); color: var(--primary);
+      display: grid; place-items: center;
+    }
+    .tool-card strong { display: block; font-size: 13px; color: var(--ink); }
+    .tool-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+    .zone-insight {
+      display: none; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--primary);
+      border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+      align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .zone-insight.show { display: flex; }
+    .zone-insight-meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .zone-insight-meta strong { color: var(--ink); }
+
+    .browse-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 10px; margin-bottom: 16px; padding: 10px 14px;
+      background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .result-count { font-size: 12.5px; font-weight: 600; color: var(--ink); margin-right: 4px; }
+    .qfilter-chip {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 5px 11px; border-radius: 999px; font-family: inherit; font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: 0.15s;
+    }
+    .qfilter-chip:hover { border-color: #cbd5e1; color: var(--ink); }
+    .qfilter-chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+    .sort-select {
+      border: 1px solid var(--line); background: #fff; color: var(--ink);
+      padding: 6px 10px; border-radius: 10px; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .view-toggle {
+      display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 10px; gap: 2px;
+    }
+    .view-toggle button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 11px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .view-toggle button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); }
+
+    #dorm-map-wrap {
+      display: none; background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    #kku-map { width: 100%; height: 480px; z-index: 1; }
+    .map-price-pin {
+      background: #0f172a; color: #fff; font-family: 'Prompt', sans-serif;
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      border: 2px solid #fff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+      white-space: nowrap; transition: transform 0.15s, background 0.15s;
+    }
+    .map-price-pin:hover, .map-price-pin.promoted { background: var(--primary); transform: scale(1.06); }
+    .map-kku-pin {
+      background: #2563eb; color: #fff; font-family: 'Prompt', sans-serif;
+      font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px;
+      border: 2px solid #fff; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -772,6 +882,62 @@
 <main>
   <!-- VIEW 1: BROWSE DORMS -->
   <section id="view-browse" class="view active">
+    <!-- Safe Escrow 3-Step Trust Strip -->
+    <div class="trust-strip">
+      <div class="trust-step">
+        <div class="trust-num">1</div>
+        <div>
+          <strong>หอพักผ่านการยืนยันตัวตนจริง (KYB)</strong>
+          <span>ตรวจเอกสารเจ้าของหอและพิกัดหน้างานจริงรอบ มข. ป้องกันหอปลอมและบัญชีม้า</span>
+        </div>
+      </div>
+      <div class="trust-step">
+        <div class="trust-num">2</div>
+        <div>
+          <strong>Hold เงินมัดจำด้วย Safe Escrow</strong>
+          <span>เงินจองถูกพักไว้ในระบบกลาง ไม่โอนตรงเข้าบัญชีส่วนตัวก่อนเห็นห้องจริง</span>
+        </div>
+      </div>
+      <div class="trust-step">
+        <div class="trust-num">3</div>
+        <div>
+          <strong>สแกน QR หน้าหอจริงจึงปล่อยเงิน</strong>
+          <span>เช็กสภาพห้องตรงปกแล้วค่อยยืนยันรับห้อง หากไม่ตรงปกขอคืนเงินได้ 100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Access Tools -->
+    <div class="quick-tools">
+      <button type="button" class="tool-card" onclick="switchView('doccheck')">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <strong>ตรวจสัญญาเช่าด้วย AI</strong>
+          <span>สแกนรูปสัญญาเช็กจุดเอาเปรียบตามเกณฑ์ สคบ.</span>
+        </div>
+      </button>
+      <button type="button" class="tool-card" onclick="switchView('contracts')">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </div>
+        <div>
+          <strong>ตลาดซื้อ-ขายสัญญา 3 ฝ่าย</strong>
+          <span>โอนสิทธิ์สัญญาปลอดภัย เจ้าของหออนุมัติในระบบ</span>
+        </div>
+      </button>
+      <button type="button" class="tool-card" onclick="openQuickCompare()">
+        <div class="tool-icon" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+        </div>
+        <div>
+          <strong>เปรียบเทียบหอพักแบบละเอียด</strong>
+          <span>เทียบค่าเช่า ค่าน้ำ-ค่าไฟ และระยะทางในตารางเดียว</span>
+        </div>
+      </button>
+    </div>
+
     <div class="section-head">
       <h2>หอพักแนะนำรอบ มข. (Verified)</h2>
       <div class="zone-pills">
@@ -783,7 +949,37 @@
         <button class="zone-pill" onclick="filterZone('สามเหลี่ยม', this)">สามเหลี่ยม</button>
       </div>
     </div>
+
+    <!-- Dynamic Zone Insight -->
+    <div id="zone-insight" class="zone-insight"></div>
+
+    <!-- Sort, Quick Filters & View Toggle -->
+    <div class="browse-toolbar">
+      <div class="toolbar-left">
+        <span id="dorm-result-count" class="result-count">พบ 0 หอพัก</span>
+        <button type="button" class="qfilter-chip" id="qf-avail" onclick="toggleQuickFilter('avail', this)">มีห้องว่าง</button>
+        <button type="button" class="qfilter-chip" id="qf-topRated" onclick="toggleQuickFilter('topRated', this)">รีวิว 4.8+</button>
+        <button type="button" class="qfilter-chip" id="qf-parking" onclick="toggleQuickFilter('parking', this)">มีที่จอดรถ</button>
+        <button type="button" class="qfilter-chip" id="qf-saved" onclick="toggleQuickFilter('saved', this)">ที่บันทึกไว้</button>
+      </div>
+      <div class="toolbar-right">
+        <select id="q-sort" class="sort-select" onchange="activeSort = this.value; renderDorms();">
+          <option value="recommended">เรียงตาม: แนะนำ</option>
+          <option value="price-asc">ราคา: ต่ำ - สูง</option>
+          <option value="price-desc">ราคา: สูง - ต่ำ</option>
+          <option value="rating-desc">คะแนนรีวิวสูงสุด</option>
+        </select>
+        <div class="view-toggle" role="group" aria-label="สลับมุมมอง">
+          <button type="button" id="mode-grid-btn" class="active" onclick="setBrowseMode('grid')">รายการ</button>
+          <button type="button" id="mode-map-btn" onclick="setBrowseMode('map')">แผนที่ มข.</button>
+        </div>
+      </div>
+    </div>
+
     <div id="dorm-grid" class="dorm-grid"></div>
+    <div id="dorm-map-wrap">
+      <div id="kku-map"></div>
+    </div>
   </section>
 
   <!-- VIEW 2: MY BOOKINGS -->
@@ -1623,10 +1819,151 @@
     btn.classList.add("active");
     renderDorms();
   }
+  let activeSort = "recommended";
+  let browseMode = "grid";
+  const quickFilters = { avail: false, topRated: false, parking: false, saved: false };
+  let kkuMap = null;
+  let kkuMarkersLayer = null;
+
+  const zoneGuide = {
+    "หลังมอ": { fit: "เหมาะกับคณะวิศวะ, วิทยา, เกษตร, วิทยาลัยการคอมพิวเตอร์", note: "แหล่งของกินและร้านค้าหนาแน่น เดินทางเข้าประตูหลัง มข. สะดวก" },
+    "กังสดาล": { fit: "เหมาะกับคณะแพทย์, ทันตะ, เภสัช, พยาบาล, สหเวชศาสตร์", note: "ใกล้ รพ.ศรีนครินทร์ และโซนคาเฟ่-ร้านอาหารบรรยากาศดี" },
+    "โนนม่วง": { fit: "เหมาะกับคณะศึกษาศาสตร์, มนุษยศาสตร์, นิติศาสตร์, บริหารฯ", note: "บรรยากาศสงบ หอพักใหม่เยอะ ถนนกว้าง ขี่รถเข้าประตูฝั่งโนนม่วงง่าย" },
+    "โคลัมโบ": { fit: "เหมาะกับคณะสถาปัตย์, ศิลปกรรม, วิทยา, วิศวะ", note: "ใกล้อุทยานเกษตรและโซนคอมมูนิตี้นักศึกษา เดินทางลัดเข้า มข. ได้หลายเส้นทาง" },
+    "สามเหลี่ยม": { fit: "เหมาะกับผู้ที่ต้องเดินทางเข้าตัวเมืองและเซ็นทรัลขอนแก่นบ่อย", note: "ติดถนนมิตรภาพ เดินทางไปทั้ง มข. และในเมืองสะดวก มีรถสองแถวผ่าน" }
+  };
+
+  function toggleQuickFilter(key, btn) {
+    quickFilters[key] = !quickFilters[key];
+    btn.classList.toggle("active", quickFilters[key]);
+    renderDorms();
+  }
+
+  function setBrowseMode(mode) {
+    browseMode = mode;
+    document.getElementById("mode-grid-btn")?.classList.toggle("active", mode === "grid");
+    document.getElementById("mode-map-btn")?.classList.toggle("active", mode === "map");
+    document.getElementById("dorm-grid").style.display = mode === "grid" ? "grid" : "none";
+    document.getElementById("dorm-map-wrap").style.display = mode === "map" ? "block" : "none";
+    if (mode === "map") renderDorms();
+  }
+
+  function openQuickCompare() {
+    if (compareIds.length < 2) {
+      showToast("กดปุ่ม '+ เทียบ' บนการ์ดหอพักอย่างน้อย 2 หอ เพื่อเปิดตารางเปรียบเทียบ");
+      return;
+    }
+    openCompareModal();
+  }
+
+  function parseDormCoords(d, idx) {
+    if (d.gps) {
+      const m = d.gps.match(/([\d.]+).*?([\d.]+)/);
+      if (m) return [parseFloat(m[1]), parseFloat(m[2])];
+    }
+    const zoneCenters = {
+      "กังสดาล": [16.4682, 102.8314],
+      "หลังมอ": [16.4792, 102.8155],
+      "โนนม่วง": [16.4848, 102.8265],
+      "โคลัมโบ": [16.4745, 102.8095],
+      "สามเหลี่ยม": [16.4585, 102.8305]
+    };
+    const base = zoneCenters[d.zone] || [16.4742, 102.8229];
+    return [base[0] + ((idx % 3) - 1) * 0.0018, base[1] + ((idx % 2) ? 0.0016 : -0.0016)];
+  }
+
+  function renderZoneInsight(list) {
+    const el = document.getElementById("zone-insight");
+    if (!el) return;
+    if (activeZone === "ทั้งหมด" || !zoneGuide[activeZone]) {
+      el.classList.remove("show");
+      return;
+    }
+    const info = zoneGuide[activeZone];
+    const avg = list.length ? Math.round(list.reduce((s, d) => s + d.price, 0) / list.length) : 0;
+    el.innerHTML = `
+      <div>
+        <strong style="font-size:13.5px; color:var(--ink);">โซน${activeZone}</strong>
+        <div style="font-size:12px; color:var(--muted); margin-top:2px;">${info.note}</div>
+      </div>
+      <div class="zone-insight-meta">
+        <span>${info.fit}</span>
+        ${avg ? `<span>ราคาเฉลี่ย: <strong>฿${avg.toLocaleString()}/เดือน</strong></span>` : ''}
+      </div>
+    `;
+    el.classList.add("show");
+  }
+
+  function renderDormMap(list) {
+    const mapEl = document.getElementById("kku-map");
+    if (!mapEl) return;
+    if (typeof L === "undefined") {
+      mapEl.innerHTML = `<div style="padding:36px; text-align:center; color:var(--muted);">ไม่สามารถโหลดแผนที่ได้ (กรุณาเชื่อมต่ออินเทอร์เน็ต)</div>`;
+      return;
+    }
+    if (!kkuMap) {
+      kkuMap = L.map("kku-map").setView([16.4742, 102.8229], 14);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap"
+      }).addTo(kkuMap);
+      kkuMarkersLayer = L.layerGroup().addTo(kkuMap);
+    }
+    kkuMarkersLayer.clearLayers();
+
+    // KKU key landmarks
+    const landmarks = [
+      { name: "คอมเพล็กซ์ มข.", coords: [16.4744, 102.8235] },
+      { name: "รพ.ศรีนครินทร์ มข.", coords: [16.4675, 102.8295] }
+    ];
+    landmarks.forEach(lm => {
+      const icon = L.divIcon({ className: "", html: `<div class="map-kku-pin">${lm.name}</div>`, iconSize: [110, 24], iconAnchor: [55, 12] });
+      L.marker(lm.coords, { icon, interactive: false }).addTo(kkuMarkersLayer);
+    });
+
+    const bounds = [];
+    list.forEach((d, idx) => {
+      const coords = parseDormCoords(d, idx);
+      bounds.push(coords);
+      const tiers = d.tiers || [{ price: d.price, avail: d.avail }];
+      const minPrice = Math.min(...tiers.map(t => t.price));
+      const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
+      const isAd = isDormPromoted(d.id, "top");
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="map-price-pin ${isAd ? 'promoted' : ''}">฿${minPrice.toLocaleString()}</div>`,
+        iconSize: [74, 28],
+        iconAnchor: [37, 14]
+      });
+      const marker = L.marker(coords, { icon }).addTo(kkuMarkersLayer);
+      marker.bindPopup(`
+        <div style="font-family:'Prompt',sans-serif; min-width:190px;">
+          <strong style="font-size:13px; color:#0f172a; display:block;">${d.name}</strong>
+          <div style="font-size:11.5px; color:#64748b; margin:2px 0 6px;">โซน${d.zone} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="color:#a73b24; font-size:13.5px;">฿${minPrice.toLocaleString()}/เดือน</strong>
+            <button onclick="openDetail(${d.id})" style="border:none; background:#a73b24; color:#fff; padding:4px 10px; border-radius:8px; font-family:inherit; font-size:11.5px; cursor:pointer;">ดูรายละเอียด</button>
+          </div>
+        </div>
+      `);
+    });
+
+    setTimeout(() => {
+      kkuMap.invalidateSize();
+      if (bounds.length > 1) kkuMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 15 });
+      else if (bounds.length === 1) kkuMap.setView(bounds[0], 15);
+    }, 60);
+  }
+
   function resetFilters() {
     document.getElementById("q-search").value = "";
     document.getElementById("q-price").value = "all";
+    const sortEl = document.getElementById("q-sort");
+    if (sortEl) sortEl.value = "recommended";
+    activeSort = "recommended";
     activeZone = "ทั้งหมด";
+    Object.keys(quickFilters).forEach(k => quickFilters[k] = false);
+    document.querySelectorAll(".qfilter-chip").forEach(b => b.classList.remove("active"));
     document.querySelectorAll(".zone-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
     renderDorms();
   }
@@ -1635,22 +1972,41 @@
     const q = (document.getElementById("q-search").value || "").toLowerCase();
     const p = document.getElementById("q-price").value;
     const list = dorms.filter(d => {
+      const tiers = d.tiers || [{ price: d.price, deposit: d.deposit, avail: d.avail }];
+      const totalAvail = tiers.reduce((s, t) => s + t.avail, 0);
+      const minPrice = Math.min(...tiers.map(t => t.price));
       const mZone = activeZone === "ทั้งหมด" || d.zone === activeZone;
       const mText = d.name.toLowerCase().includes(q) || d.zone.toLowerCase().includes(q) || d.distance.toLowerCase().includes(q);
-      const mPrice = p === "all" || (p === "3800" && d.price <= 3800) || (p === "4500" && d.price <= 4500) || (p === "5000" && d.price >= 4500);
-      return mZone && mText && mPrice;
+      const mPrice = p === "all" || (p === "3800" && minPrice <= 3800) || (p === "4500" && minPrice <= 4500) || (p === "5000" && minPrice >= 4500);
+      const mAvail = !quickFilters.avail || totalAvail > 0;
+      const mRating = !quickFilters.topRated || parseFloat(d.rating) >= 4.8;
+      const mPark = !quickFilters.parking || (d.amens || []).some(a => a.includes("ที่จอดรถ"));
+      const mSaved = !quickFilters.saved || savedDorms.has(d.id);
+      return mZone && mText && mPrice && mAvail && mRating && mPark && mSaved;
     }).sort((a, b) => {
+      const aMin = Math.min(...(a.tiers || [a]).map(t => t.price));
+      const bMin = Math.min(...(b.tiers || [b]).map(t => t.price));
+      if (activeSort === "price-asc") return aMin - bMin;
+      if (activeSort === "price-desc") return bMin - aMin;
+      if (activeSort === "rating-desc") return parseFloat(b.rating) - parseFloat(a.rating);
       const aTop = isDormPromoted(a.id, "top") ? 1 : 0;
       const bTop = isDormPromoted(b.id, "top") ? 1 : 0;
       return bTop - aTop;
     });
 
+    const countEl = document.getElementById("dorm-result-count");
+    if (countEl) countEl.textContent = `พบ ${list.length} หอพัก`;
+    renderZoneInsight(list);
+
+    if (browseMode === "map") {
+      renderDormMap(list);
+    }
+
     if (!list.length) {
       document.getElementById("dorm-grid").innerHTML = `
         <div class="surface" style="grid-column:1/-1; text-align:center; padding:36px 20px;">
-          <div style="font-size:34px; margin-bottom:8px;">🏠</div>
           <p style="color:var(--muted); margin-bottom:14px;">ไม่พบหอพักที่ตรงกับเงื่อนไขการค้นหา</p>
-          <button class="btn btn-primary" onclick="resetFilters()">🔄 ล้างตัวกรองทั้งหมด</button>
+          <button class="btn btn-primary" onclick="resetFilters()">ล้างตัวกรองทั้งหมด</button>
         </div>`;
       return;
     }
@@ -3330,46 +3686,38 @@
 
   function closeSideAd(e, side) {
     e.stopPropagation();
-    sideBannerClosed[side] = true;
+    sideBannerClosed.left = true;
+    sideBannerClosed.right = true;
     renderSideBanners("browse");
   }
 
   function renderSideBanners(viewId) {
     const leftEl = document.getElementById("side-ad-left");
     const rightEl = document.getElementById("side-ad-right");
+    if (leftEl) leftEl.style.display = "none";
     const bannerPromo = promos.find(p => p.banner);
-    const shouldShow = viewId === "browse" && currentRole !== "owner" && bannerPromo;
+    const shouldShow = viewId === "browse" && currentRole !== "owner" && bannerPromo && !sideBannerClosed.right;
     if (!shouldShow) {
-      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
-      rightEl.style.display = "none";
+      if (rightEl) rightEl.style.display = "none";
       return;
     }
     const d = dorms.find(x => x.id === bannerPromo.dormId);
-    if (!d) return;
-    const html = (side) => `
-      <button class="side-ad-close" onclick="closeSideAd(event, '${side}')" title="ปิดโฆษณา">✕</button>
-      <img src="${d.img}" alt="${d.name}" />
-      <div class="side-ad-body">
-        <span class="badge-ad" style="font-size:9.5px; padding:2px 7px;">โฆษณา</span>
-        <div style="font-size:12px; font-weight:700; margin-top:4px; line-height:1.25;">${d.name}</div>
-        <div style="font-size:11px; color:var(--primary); font-weight:600; margin-top:2px;">เริ่ม ฿${d.price.toLocaleString()}/ด.</div>
+    if (!d || !rightEl) return;
+    const minPrice = Math.min(...(d.tiers || [d]).map(t => t.price));
+    rightEl.innerHTML = `
+      <button class="side-ad-close" onclick="closeSideAd(event, 'right')" title="ปิดโฆษณา">✕</button>
+      <div class="side-ad-inner">
+        <img src="${d.img}" alt="${d.name}" />
+        <div class="side-ad-body">
+          <span class="side-ad-tag">แนะนำพิเศษ</span>
+          <div class="side-ad-title">${d.name}</div>
+          <div class="side-ad-meta">โซน${d.zone} • ★ ${d.rating}</div>
+          <div class="side-ad-price">เริ่ม ฿${minPrice.toLocaleString()}/เดือน</div>
+        </div>
       </div>
     `;
-    if (!sideBannerClosed.left) {
-      leftEl.innerHTML = html("left");
-      leftEl.onclick = () => openDetail(d.id);
-      leftEl.style.display = "block";
-      leftEl.classList.add("mobile-bar");
-    } else {
-      leftEl.style.display = "none"; leftEl.classList.remove("mobile-bar");
-    }
-    if (!sideBannerClosed.right) {
-      rightEl.innerHTML = html("right");
-      rightEl.onclick = () => openDetail(d.id);
-      rightEl.style.display = "block";
-    } else {
-      rightEl.style.display = "none";
-    }
+    rightEl.onclick = () => openDetail(d.id);
+    rightEl.style.display = "block";
   }
 
   updateKycNavBtn();
