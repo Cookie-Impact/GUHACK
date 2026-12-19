@@ -265,7 +265,15 @@
     .nearby-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; color: var(--muted); }
     @media (max-width: 520px) { .nearby-list { grid-template-columns: 1fr; } }
     .booking-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px; position: sticky; top: 0; }
-    .review-box { background: var(--bg-soft); border-radius: 12px; padding: 12px; font-size: 12.5px; margin-top: 10px; }
+    .review-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-top: 8px; }
+    .rev-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .rev-user { display: flex; align-items: center; gap: 8px; }
+    .rev-avatar { width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0; color: var(--ink); font-size: 12px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .rev-name { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.2; }
+    .rev-meta { font-size: 11px; color: var(--muted); }
+    .rev-stars { color: #f59e0b; font-size: 12px; letter-spacing: 1px; white-space: nowrap; }
+    .rev-form { display: flex; gap: 6px; margin-top: 10px; }
+    .rev-form input { flex: 1; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); font-family: inherit; font-size: 12.5px; }
     .stepper { display: flex; justify-content: space-between; margin: 12px 0; gap: 6px; }
     .step-item { flex: 1; text-align: center; font-size: 11px; color: var(--muted); }
     .step-num { width: 26px; height: 26px; border-radius: 50%; background: #e2e8f0; display: grid; place-items: center; margin: 0 auto 4px; font-weight: 700; }
@@ -437,12 +445,12 @@
 <!-- TOP ROLE SWITCHER -->
 <div class="role-bar">
   <div class="role-bar-inner">
-    <span>🔄 <strong>สลับบทบาทผู้ใช้งาน (Live Demo):</strong></span>
+    <span><strong>สลับบทบาทผู้ใช้งาน (Demo):</strong></span>
     <div class="role-pills">
-      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">🎓 นักศึกษา มข.</button>
-      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">👨‍👩‍👧 ผู้ปกครอง / Guest</button>
-      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">🏢 เจ้าของหอพัก</button>
-      <button class="role-btn" onclick="resetDemoData()" title="ล้างข้อมูลกลับค่าเริ่มต้นก่อนขึ้นเวที" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">↺ รีเซ็ต Demo</button>
+      <button class="role-btn active" id="role-btn-student" onclick="switchRole('student')">นักศึกษา มข.</button>
+      <button class="role-btn" id="role-btn-guest" onclick="switchRole('guest')">ผู้ปกครอง / Guest</button>
+      <button class="role-btn" id="role-btn-owner" onclick="switchRole('owner')">เจ้าของหอพัก</button>
+      <button class="role-btn" onclick="resetDemoData()" title="ล้างข้อมูลกลับค่าเริ่มต้น" style="border-color:rgba(248,113,113,0.45); color:#fca5a5;">↺ รีเซ็ต Demo</button>
     </div>
   </div>
 </div>
@@ -451,10 +459,10 @@
 <nav class="navbar">
   <div class="nav-inner">
     <a class="brand" href="#">
-      <div class="brand-icon">🏠</div>
+      <div class="brand-icon" style="font-size:15px; font-weight:700;">DT</div>
       <div class="brand-text">
         <strong>หอชัวร์ @ KKU</strong>
-        <span>DormTrust • ที่พักรอบ มข. ปลอดภัย 100%</span>
+        <span>DormTrust • ที่พักรอบ มข.</span>
       </div>
     </a>
     <div class="sub-tabs" id="sub-tabs"></div>
@@ -481,7 +489,7 @@
           <option value="5000">4,500 บ. ขึ้นไป</option>
         </select>
       </div>
-      <button class="btn btn-primary" style="border-radius:12px; padding:0 22px;" onclick="renderDorms()">🔍 ค้นหา</button>
+      <button class="btn btn-primary" style="border-radius:12px; padding:0 22px;" onclick="renderDorms()">ค้นหา</button>
     </div>
   </div>
 </div>
@@ -503,10 +511,10 @@
     <div id="dorm-grid" class="dorm-grid"></div>
   </section>
 
-  <!-- VIEW 2: MY BOOKINGS (Live Interactive Escrow Actions) -->
+  <!-- VIEW 2: MY BOOKINGS -->
   <section id="view-bookings" class="view">
-    <h2 style="margin-bottom:6px;">📋 รายการจองห้อง & สัญญาที่ Hold เงินไว้ (Safe Escrow)</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">กดสแกน QR เช็กอินหน้าหอเพื่อปลดเงินให้เจ้าของหอ หรือกดแจ้งห้องไม่ตรงปกเพื่อขอคืนเงิน 100% ได้ทันที</p>
+    <h2 style="margin-bottom:6px;">รายการจองห้อง & สัญญาที่ Hold เงินไว้</h2>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">สแกน QR เช็กอินหน้าหอเพื่อปลดเงินให้เจ้าของหอ หรือแจ้งห้องไม่ตรงปกเพื่อขอคืนเงิน 100%</p>
     <div class="surface">
       <div class="table-wrap">
         <table>
@@ -523,14 +531,14 @@
   <section id="view-contracts" class="view">
     <div class="section-head">
       <div>
-        <h2>📄 ตลาดขายสัญญาหอพัก (Safe 3-Party Transfer)</h2>
+        <h2>ตลาดขายสัญญาหอพัก (Safe 3-Party Transfer)</h2>
         <p style="font-size:13px; color:var(--muted);">ซื้อ-ขายสัญญาหอพักแบบ <strong>Hold เงินกลาง</strong> เงินจะโอนให้ผู้ขายเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อสัญญาเท่านั้น</p>
       </div>
-      <button id="btn-open-sell" class="btn btn-primary" onclick="toggleSellForm()">➕ ลงขายสัญญาหอของฉัน</button>
+      <button id="btn-open-sell" class="btn btn-primary" onclick="toggleSellForm()">+ ลงขายสัญญาหอของฉัน</button>
     </div>
 
     <div id="sell-contract-form" class="surface" style="display:none; margin-bottom:20px; border-color:var(--primary);">
-      <h3 style="margin-bottom:10px;">📝 ลงประกาศขายสัญญาหอพัก (สำหรับผู้เข้าอยู่ปัจจุบัน)</h3>
+      <h3 style="margin-bottom:10px;">ลงประกาศขายสัญญาหอพัก (สำหรับผู้เข้าอยู่ปัจจุบัน)</h3>
       <div class="grid-2">
         <div>
           <label class="form-lbl">ชื่อหอพัก & เลขห้อง</label>
@@ -560,7 +568,7 @@
       <label class="form-lbl">อัปโหลดรูปห้องพัก (ไม่บังคับ)</label>
       <input type="file" id="sc-img" accept="image/*" style="margin-bottom:14px; font-size:13px;" />
       <div style="display:flex; gap:8px;">
-        <button class="btn btn-primary" onclick="postContract()">✅ ลงประกาศขายสัญญา</button>
+        <button class="btn btn-primary" onclick="postContract()">บันทึกประกาศขายสัญญา</button>
         <button class="btn btn-ghost" onclick="toggleSellForm()">ยกเลิก</button>
       </div>
     </div>
@@ -570,7 +578,7 @@
 
   <!-- VIEW 4: OWNER DASHBOARD -->
   <section id="view-owner-dash" class="view">
-    <h2 style="margin-bottom:6px;">🏢 Owner Portal — ระบบจัดการหอพัก</h2>
+    <h2 style="margin-bottom:6px;">Owner Portal — ระบบจัดการหอพัก</h2>
     <p style="font-size:13.5px; color:var(--muted); margin-bottom:18px;">ติดตามยอดเงิน Hold และสถานะการจองแบบ Real-time</p>
     <div class="kpi-row">
       <div class="kpi-card"><span>ยอด Hold รอเช็กอิน</span><strong id="kpi-hold" style="color:var(--amber);">0 บ.</strong></div>
@@ -578,7 +586,7 @@
       <div class="kpi-card"><span>รออนุมัติเปลี่ยนสัญญา</span><strong id="kpi-contracts" style="color:var(--blue);">0 รายการ</strong></div>
     </div>
     <div class="surface">
-      <h3 style="margin-bottom:10px;">💰 รายการ Hold เงินจองล่าสุด</h3>
+      <h3 style="margin-bottom:10px;">รายการ Hold เงินจองล่าสุด</h3>
       <div class="table-wrap">
         <table>
           <thead><tr><th>ผู้จอง / รายการ</th><th>ยอด Hold</th><th>สถานะ</th></tr></thead>
@@ -590,7 +598,7 @@
 
   <!-- VIEW 5: OWNER ADD DORM -->
   <section id="view-owner-add" class="view">
-    <h2 style="margin-bottom:14px;">➕ ลงประกาศหอพักใหม่ (Verified Listing)</h2>
+    <h2 style="margin-bottom:14px;">ลงประกาศหอพักใหม่ (Verified Listing)</h2>
     <div class="surface" style="max-width:580px;">
       <label class="form-lbl">ชื่อหอพัก</label>
       <input class="form-ctrl" type="text" id="new-name" placeholder="เช่น มอดินแดง เรสซิเดนซ์" />
@@ -612,13 +620,13 @@
       </div>
       <label class="form-lbl">ค่ามัดจำที่จะ Hold ใน Safe Escrow (บาท)</label>
       <input class="form-ctrl" type="number" id="new-deposit" value="2500" />
-      <button class="btn btn-primary" onclick="addDorm()">✅ บันทึกและเปิดรับจอง</button>
+      <button class="btn btn-primary" onclick="addDorm()">บันทึกและเปิดรับจอง</button>
     </div>
   </section>
 
   <!-- VIEW 6: MODERN SAFE CHAT -->
   <section id="view-chat" class="view">
-    <h2 style="margin-bottom:6px;">💬 ช่องแชทติดต่อปลอดภัย (DormTrust Safe Chat)</h2>
+    <h2 style="margin-bottom:6px;">ช่องแชทติดต่อปลอดภัย (Safe Chat)</h2>
     <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">พูดคุยโต้ตอบระหว่าง <strong>เจ้าของหอพัก</strong> กับ <strong>นักศึกษา / ผู้ปกครอง</strong> ได้โดยตรง</p>
     <div id="chat-layout" class="chat-layout">
       <div class="chat-list">
@@ -637,7 +645,7 @@
           </div>
           <span class="pill pill-ok">✔ Verified</span>
         </div>
-        <div class="chat-guard">🛡️ <strong>Safe Chat Guard:</strong> ห้ามโอนเงินเข้าบัญชีส่วนตัวโดยตรง แนะนำจองผ่านระบบ Safe Escrow เพื่อคุ้มครองเงินมัดจำ 100%</div>
+        <div class="chat-guard"><strong>Safe Chat Guard:</strong> ห้ามโอนเงินเข้าบัญชีส่วนตัวโดยตรง แนะนำจองผ่านระบบ Safe Escrow เพื่อคุ้มครองเงินมัดจำ 100%</div>
         <div id="chat-messages" class="chat-messages"></div>
         <div class="quick-replies">
           <button class="qr-chip" onclick="quickSend('ห้องยังว่างไหมครับ?')">ห้องยังว่างไหมครับ?</button>
@@ -646,7 +654,7 @@
         </div>
         <div class="chat-input-bar">
           <input type="text" id="chat-input" placeholder="พิมพ์ข้อความ..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="btn btn-primary" style="border-radius:999px; padding:0 20px;" onclick="sendChat()">ส่ง ➤</button>
+          <button class="btn btn-primary" style="border-radius:999px; padding:0 20px;" onclick="sendChat()">ส่ง</button>
         </div>
       </div>
     </div>
@@ -658,17 +666,17 @@
   <div class="modal-lg">
     <div class="modal-photo">
       <div class="view-mode-bar">
-        <button class="mode-pill active" id="mode-photo" onclick="setMediaMode('photo')">📷 รูปห้องพัก</button>
-        <button class="mode-pill" id="mode-360" onclick="setMediaMode('360')">🌐 มุมมอง 360° (Street View)</button>
+        <button class="mode-pill active" id="mode-photo" onclick="setMediaMode('photo')">รูปห้องพัก</button>
+        <button class="mode-pill" id="mode-360" onclick="setMediaMode('360')">มุมมอง 360°</button>
       </div>
       <img id="m-img" src="" alt="รูปห้องพัก" />
       <div id="m-thumbs" class="thumb-strip"></div>
 
       <div id="pano-stage" class="pano-stage">
-        <div class="pano-hotspot" style="left:28%;" onclick="showToast('🛏️ เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ตรวจจริงโดยทีม Verified)')">🛏️ เตียง 5 ฟุต</div>
-        <div class="pano-hotspot" style="left:68%;" onclick="showToast('🪟 ระเบียงรับลม + จุดวางเครื่องซักผ้า + ประตูกระจกนิรภัย')">🪟 ระเบียง/หน้าต่าง</div>
+        <div class="pano-hotspot" style="left:28%;" onclick="showToast('เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ตรวจจริงโดยทีม Verified)')">เตียง 5 ฟุต</div>
+        <div class="pano-hotspot" style="left:68%;" onclick="showToast('ระเบียงรับลม + จุดวางเครื่องซักผ้า + ประตูกระจกนิรภัย')">ระเบียง/หน้าต่าง</div>
         <div class="pano-hud">
-          <span class="pano-badge">🧭 <span id="pano-deg">0°</span> • ลากเมาส์เพื่อหมุนดูรอบห้อง 360°</span>
+          <span class="pano-badge"><span id="pano-deg">0°</span> • ลากเพื่อหมุนดูรอบห้อง 360°</span>
           <div style="display:flex; gap:6px;">
             <button class="pano-ctrl-btn" onclick="panBy(-120)" title="หมุนซ้าย">◀</button>
             <button class="pano-ctrl-btn" onclick="toggleAutoPan()" title="หมุนอัตโนมัติ">⟳</button>
@@ -691,28 +699,32 @@
         <p id="m-loc" style="font-size:13px; color:var(--muted); margin-bottom:12px;"></p>
 
         <div class="detail-block">
-          <div class="detail-title">📐 ข้อมูลห้องพัก & ค่าใช้จ่าย</div>
+          <div class="detail-title">ข้อมูลห้องพัก & ค่าใช้จ่าย</div>
           <div id="m-utils" class="utility-grid" style="margin-bottom:0;"></div>
         </div>
 
         <div class="detail-block">
-          <div class="detail-title">🛋️ สิ่งอำนวยความสะดวก & ความปลอดภัย</div>
+          <div class="detail-title">สิ่งอำนวยความสะดวก & ความปลอดภัย</div>
           <div id="m-amens" class="amenities" style="margin:0;"></div>
         </div>
 
         <div class="detail-block">
-          <div class="detail-title">📍 สถานที่ใกล้เคียง มข.</div>
+          <div class="detail-title">สถานที่ใกล้เคียง มข.</div>
           <div id="m-nearby" class="nearby-list"></div>
         </div>
 
         <div class="detail-block">
-          <div class="detail-title">📋 กฎหอพักสำคัญ</div>
+          <div class="detail-title">กฎหอพักสำคัญ</div>
           <div id="m-rules" class="amenities" style="margin:0;"></div>
         </div>
 
         <div class="detail-block">
-          <div class="detail-title">⭐ รีวิวจริงจากนักศึกษา มข. (เช็กอินผ่านระบบ)</div>
+          <div class="detail-title">รีวิวจากผู้เข้าอยู่จริง</div>
           <div id="m-review"></div>
+          <div class="rev-form">
+            <input type="text" id="new-rev-input" placeholder="เขียนรีวิวจากประสบการณ์เข้าอยู่จริง..." onkeydown="if(event.key==='Enter') submitReview()" />
+            <button class="btn btn-ghost" style="padding:6px 12px; min-height:34px; font-size:12px;" onclick="submitReview()">ส่งรีวิว</button>
+          </div>
         </div>
       </div>
       <div class="booking-card" id="m-booking-box"></div>
@@ -733,47 +745,62 @@
   const favs = new Set();
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "dormtrust_kku_demo_v2";
+  const STORAGE_KEY = "dormtrust_kku_demo_v3";
   const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 4200, deposit: 3000, rating: "4.9", reviews: 42, avail: 3,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4682° N, 102.8314° E",
       distance: "450 ม. จาก รพ.ศรีนครินทร์ มข.",
       img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🔐 คีย์การ์ด", "🅿️ ที่จอดรถ"],
-      reviewText: "“ห้องตรงปก 100% ครับ ดู 360° ก่อนจอง แล้ว Hold เงินไว้ก่อน พอมาถึงหน้าหอสแกน QR เช็กอินสบายใจมาก” — นศ.แพทย์ ปี 2"
+      amens: ["แอร์", "Wi-Fi ฟรี", "คีย์การ์ด", "ที่จอดรถ"],
+      userReviews: [
+        { name: "ภูมิ (แพทยศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "อยู่ใกล้ รพ.ศรีนครินทร์ เดินไปเรียนสบายมากครับ ห้องตรงปกเหมือนใน 360° เลย น้ำไหลแรง เน็ตไม่ค่อยหลุด เจ้าของหอตอบแชทไวดีครับ" },
+        { name: "แพรวา (พยาบาลฯ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "ชอบตรงที่เงียบสงบอ่านหนังสือได้ ตอนดึกกลับจากขึ้นเวรมีคีย์การ์ดกับกล้องวงจรปิดตลอดทางเดิน รู้สึกปลอดภัยมากค่ะ" }
+      ]
     },
     {
       id: 2, name: "เดอะ บริค หลังมอ คอร์ท", zone: "หลังมอ", price: 3800, deposit: 2500, rating: "4.8", reviews: 67, avail: 2,
       water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4791° N, 102.8172° E",
       distance: "300 ม. จากประตูหลังมอ • ใกล้ตลาด",
       img: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "🧺 เครื่องซักผ้า", "📹 CCTV 24 ชม.", "📶 Wi-Fi"],
-      reviewText: "“อยู่ใกล้ของกินหลังมอมาก เจ้าของหอใจดี ตอบแชทไว จองผ่านระบบ Hold เงินปลอดภัยสุดๆ” — นศ.วิศวะ ปี 3"
+      amens: ["แอร์", "เครื่องซักผ้า", "CCTV 24 ชม.", "Wi-Fi"],
+      userReviews: [
+        { name: "บีม (วิศวกรรมฯ ปี 3)", stay: "อยู่มา 3 เทอม • พ.ย. 68", stars: 5, text: "สายกินต้องชอบเลยครับ เดินออกมานิดเดียวก็ตลาดหลังมอแล้ว ราคานี้ได้ห้องกว้างดีครับ แอร์เย็นเร็ว ค่าไฟไม่แพงเว่อร์" },
+        { name: "เจเจ (วิทยาการคอมฯ ปี 2)", stay: "อยู่มา 1 เทอม • ก.ย. 68", stars: 4, text: "โดยรวมดีมากครับ จองแบบ Hold เงินแล้วมาเช็กอินหน้าหอจริงสบายใจดี ติดนิดเดียวช่วงเย็นหน้าซอยรถเยอะหน่อยครับ" }
+      ]
     },
     {
       id: 3, name: "โนนม่วง พาร์ค วิลล่า", zone: "โนนม่วง", price: 3500, deposit: 2000, rating: "4.7", reviews: 31, avail: 5,
       water: "20 บ./หน่วย", elec: "6.5 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4845° N, 102.8256° E",
       distance: "600 ม. จากประตูโนนม่วง มข.",
       img: "https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "🅿️ ที่จอดรถกว้าง", "🌿 เงียบสงบ", "🔐 คีย์การ์ด"],
-      reviewText: "“เงียบสงบเหมาะอ่านหนังสือ ราคาดีมาก แม่ช่วยดูจากโหมดผู้ปกครองแล้วส่งลิงก์มาให้กดจองเลย” — นศ.วิทยาฯ ปี 1"
+      amens: ["แอร์", "ที่จอดรถกว้าง", "เงียบสงบ", "คีย์การ์ด"],
+      userReviews: [
+        { name: "ต้นข้าว (วิทยาศาสตร์ ปี 1)", stay: "อยู่มา 1 เทอม • พ.ย. 68", stars: 5, text: "ราคา 3,500 คุ้มมากค่ะ ค่าไฟ 6.5 บาทถูกกว่าหลายที่ ที่จอดรถกว้างไม่เบียดกัน บรรยากาศเงียบเหมาะกับคนไม่ชอบเสียงดังค่ะ" },
+        { name: "มาร์ค (เกษตรศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 4, text: "ห้องสะอาด พี่แม่บ้านดูแลส่วนกลางดีครับ ถ้ามีมอเตอร์ไซค์จะสะดวกมาก ขี่เข้าประตูโนนม่วงแป๊บเดียวถึงตึกเรียน" }
+      ]
     },
     {
       id: 4, name: "โคลัมโบ แคมปัส ลอฟท์", zone: "โคลัมโบ", price: 4600, deposit: 3500, rating: "5.0", reviews: 54, avail: 1,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "12 เดือน", gps: "16.4694° N, 102.8098° E",
       distance: "500 ม. จากประตูโคลัมโบ มข.",
       img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "🏢 ลิฟต์", "💪 ฟิตเนส", "🔐 สแกนหน้า"],
-      reviewText: "“หอใหม่มาก สะอาด ปลอดภัยสุดๆ ระบบ Hold เงินจองช่วยให้อุ่นใจมากตอนย้ายมาอยู่ขอนแก่นครั้งแรก” — นศ.บริหาร ปี 1"
+      amens: ["แอร์", "ลิฟต์", "ฟิตเนส", "สแกนหน้า"],
+      userReviews: [
+        { name: "มิ้นท์ (บริหารธุรกิจ ปี 2)", stay: "อยู่มา 1 ปี • ธ.ค. 68", stars: 5, text: "หอใหม่และสะอาดมากค่ะ มีลิฟต์กับระบบสแกนหน้าเข้าตึก คุณแม่มาส่งวันแรกเห็นระบบปลอดภัยแล้วสบายใจมาก ฟิตเนสข้างล่างใช้งานได้จริงค่ะ" },
+        { name: "นนท์ (สถาปัตย์ ปี 3)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 5, text: "โต๊ะเขียนแบบวางได้สบาย ห้องแสงธรรมชาติเข้าดีมาก ใกล้หมู่บ้านโคลัมโบหาคาเฟ่นั่งทำงานง่ายครับ" }
+      ]
     },
     {
       id: 5, name: "เดอะ เซ็นทรัล สามเหลี่ยม เรสซิเดนซ์", zone: "สามเหลี่ยม", price: 4400, deposit: 3000, rating: "4.8", reviews: 38, avail: 4,
       water: "25 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4461° N, 102.8319° E",
       distance: "350 ม. จากแยกสามเหลี่ยม • เดินทางสะดวก",
       img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
-      amens: ["❄️ แอร์", "📶 Wi-Fi ฟรี", "🏢 ลิฟต์", "🅿️ ที่จอดรถ"],
-      reviewText: "“ทำเลดีมาก ใกล้ มข. และใกล้เซ็นทรัล เดินทางง่าย จองผ่าน Safe Escrow ปลอดภัยหายห่วงครับ” — นศ.นิติศาสตร์ ปี 2"
+      amens: ["แอร์", "Wi-Fi ฟรี", "ลิฟต์", "ที่จอดรถ"],
+      userReviews: [
+        { name: "กานต์ (นิติศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "ทำเลดีสุดๆ ครับ ไป มข. ก็ง่าย ไปเซ็นทรัลก็ใกล้ ห้องเก็บเสียงดีพอสมควร ตอนแจ้งก๊อกน้ำซึมช่างมาซ่อมให้ในวันนั้นเลย" },
+        { name: "พลอย (มนุษยศาสตร์ ปี 3)", stay: "อยู่มา 1 ปี • ต.ค. 68", stars: 5, text: "อยู่มาจะครบปีแล้วยังไม่เจอปัญหาเลยค่ะ ใต้อาคารมีตู้น้ำกับเครื่องซักผ้าครบ เดินทางกลับบ้านต่างจังหวัดไป บขส. สะดวกมาก" }
+      ]
     }
   ];
 
@@ -839,30 +866,27 @@
 
   const roleConfig = {
     student: {
-      badgeClass: "badge-student", badgeText: "🎓 นักศึกษา มข. (@kkumail.com)",
       tabs: [
-        { id: "browse", label: "🏠 จองหอพัก" },
-        { id: "contracts", label: "📄 ขายสัญญาหอพัก" },
-        { id: "chat", label: "💬 แชท" },
-        { id: "bookings", label: "📋 การจองของฉัน" }
+        { id: "browse", label: "จองหอพัก" },
+        { id: "contracts", label: "ขายสัญญาหอพัก" },
+        { id: "chat", label: "แชท" },
+        { id: "bookings", label: "การจองของฉัน" }
       ], defaultView: "browse"
     },
     guest: {
-      badgeClass: "badge-guest", badgeText: "👨‍👩‍👧 ผู้ปกครอง / Guest",
       tabs: [
-        { id: "browse", label: "🏠 ค้นหาหอพัก" },
-        { id: "contracts", label: "📄 ซื้อสัญญาหอพัก" },
-        { id: "chat", label: "💬 แชทสอบถาม" },
-        { id: "bookings", label: "📋 รายการที่จองไว้" }
+        { id: "browse", label: "ค้นหาหอพัก" },
+        { id: "contracts", label: "ซื้อสัญญาหอพัก" },
+        { id: "chat", label: "แชทสอบถาม" },
+        { id: "bookings", label: "รายการที่จองไว้" }
       ], defaultView: "browse"
     },
     owner: {
-      badgeClass: "badge-owner", badgeText: "🏢 เจ้าของหอพัก (Verified)",
       tabs: [
-        { id: "owner-dash", label: "📊 แดชบอร์ด" },
-        { id: "contracts", label: "📄 อนุมัติเปลี่ยนสัญญา" },
-        { id: "chat", label: "💬 แชทผู้สนใจ" },
-        { id: "owner-add", label: "➕ ลงประกาศหอพัก" }
+        { id: "owner-dash", label: "แดชบอร์ด" },
+        { id: "contracts", label: "อนุมัติเปลี่ยนสัญญา" },
+        { id: "chat", label: "แชทผู้สนใจ" },
+        { id: "owner-add", label: "ลงประกาศหอพัก" }
       ], defaultView: "owner-dash"
     }
   };
@@ -886,12 +910,9 @@
       <button class="tab-btn ${i === 0 ? 'active' : ''}" data-view="${t.id}" onclick="switchView('${t.id}')">${t.label}</button>
     `).join("");
 
-    document.getElementById("mobile-bottom-nav").innerHTML = cfg.tabs.map((t, i) => {
-      const parts = t.label.split(" ");
-      const ico = parts[0];
-      const txt = parts.slice(1).join(" ");
-      return `<button class="mobile-nav-item ${i === 0 ? 'active' : ''}" data-view="${t.id}" onclick="switchView('${t.id}')"><span class="m-ico">${ico}</span><span>${txt}</span></button>`;
-    }).join("");
+    document.getElementById("mobile-bottom-nav").innerHTML = cfg.tabs.map((t, i) => `
+      <button class="mobile-nav-item ${i === 0 ? 'active' : ''}" data-view="${t.id}" onclick="switchView('${t.id}')"><span>${t.label}</span></button>
+    `).join("");
 
     switchView(cfg.defaultView);
   }
@@ -960,12 +981,12 @@
             <div class="dorm-name">${d.name}</div>
             <div class="rating">★ ${d.rating}</div>
           </div>
-          <div class="loc-text">📍 โซน${d.zone} • ${d.distance}</div>
+          <div class="loc-text">โซน${d.zone} • ${d.distance}</div>
           <div class="amenities">${d.amens.map(a => `<span class="amen">${a}</span>`).join("")}</div>
           <div class="card-footer">
             <div class="price-main">
               <strong>฿${d.price.toLocaleString()}</strong> <span>/ เดือน</span>
-              <div class="hold-mini">🔒 Hold มัดจำ ฿${d.deposit.toLocaleString()}</div>
+              <div class="hold-mini">Hold มัดจำ ฿${d.deposit.toLocaleString()}</div>
             </div>
             <button class="btn ${currentRole === 'guest' ? 'btn-blue' : 'btn-primary'}" style="padding:8px 13px; font-size:12.5px;">
               ${currentRole === 'guest' ? 'ดูหอ / ส่งให้ลูก' : 'ดูห้อง & จอง'}
@@ -998,37 +1019,74 @@
 
     document.getElementById("m-rating").textContent = `★ ${currentDorm.rating} (${currentDorm.reviews} รีวิวจริง)`;
     document.getElementById("m-name").textContent = currentDorm.name;
-    document.getElementById("m-loc").textContent = `📍 โซน${currentDorm.zone} • ${currentDorm.distance}`;
+    document.getElementById("m-loc").textContent = `โซน${currentDorm.zone} • ${currentDorm.distance}`;
     document.getElementById("m-utils").innerHTML = `
-      <div class="util-chip">📐 ขนาดห้อง<strong>${currentDorm.size || '24 ตร.ม.'}</strong></div>
-      <div class="util-chip">💧 ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
-      <div class="util-chip">⚡ ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
-      <div class="util-chip">📝 สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
-      <div class="util-chip">🏢 ชั้นที่ว่าง<strong>${currentDorm.floors || 'ชั้น 2–4'}</strong></div>
-      <div class="util-chip">🧾 ส่วนกลาง<strong>ฟรี</strong></div>
+      <div class="util-chip">ขนาดห้อง<strong>${currentDorm.size || '24 ตร.ม.'}</strong></div>
+      <div class="util-chip">ค่าน้ำ<strong>${currentDorm.water || '25 บ./หน่วย'}</strong></div>
+      <div class="util-chip">ค่าไฟ<strong>${currentDorm.elec || '7 บ./หน่วย'}</strong></div>
+      <div class="util-chip">สัญญาขั้นต่ำ<strong>${currentDorm.minTerm || '6 เดือน'}</strong></div>
+      <div class="util-chip">ชั้นที่ว่าง<strong>${currentDorm.floors || 'ชั้น 2–4'}</strong></div>
+      <div class="util-chip">ส่วนกลาง<strong>ฟรี</strong></div>
     `;
-    const fullAmens = [...new Set([...currentDorm.amens, "🛏️ เตียง 5 ฟุต", "🚿 เครื่องทำน้ำอุ่น", "📚 โต๊ะอ่านหนังสือ", "📹 CCTV 24 ชม."])];
+    const fullAmens = [...new Set([...currentDorm.amens, "เตียง 5 ฟุต", "เครื่องทำน้ำอุ่น", "โต๊ะอ่านหนังสือ", "CCTV 24 ชม."])];
     document.getElementById("m-amens").innerHTML = fullAmens.map(a => `<span class="amen">${a}</span>`).join("");
 
     const nearbyMap = {
-      "กังสดาล": ["🏥 รพ.ศรีนครินทร์ (450 ม.)", "🏪 7-Eleven หน้าปากซอย (80 ม.)", "🚌 ป้าย Shuttle Bus มข. (250 ม.)", "🍜 ตลาดกังสดาล (300 ม.)"],
-      "หลังมอ": ["🎓 ประตูหลังมอ มข. (300 ม.)", "🍜 ตลาดยูเซ็นเตอร์ / ของกิน (150 ม.)", "🏪 7-Eleven (50 ม.)", "🚌 จุดจอดรถสายสีแดง (200 ม.)"],
-      "โนนม่วง": ["🎓 ประตูโนนม่วง มข. (600 ม.)", "🏪 7-Eleven / โลตัสโกเฟรช (120 ม.)", "☕ คาเฟ่อ่านหนังสือ (200 ม.)", "⛽ ปั๊ม ปตท. โนนม่วง (500 ม.)"],
-      "โคลัมโบ": ["🎓 ประตูโคลัมโบ มข. (500 ม.)", "🎨 หมู่บ้านโคลัมโบ (250 ม.)", "🏪 7-Eleven (100 ม.)", "🏋️ สนามกีฬา มข. (700 ม.)"],
-      "สามเหลี่ยม": ["🚦 แยกสามเหลี่ยม (350 ม.)", "🛍️ เซ็นทรัล ขอนแก่น (900 ม.)", "🎓 ประตูสีฐาน มข. (600 ม.)", "🏪 7-Eleven (80 ม.)"]
+      "กังสดาล": ["• รพ.ศรีนครินทร์ (450 ม.)", "• 7-Eleven หน้าปากซอย (80 ม.)", "• ป้าย Shuttle Bus มข. (250 ม.)", "• ตลาดกังสดาล (300 ม.)"],
+      "หลังมอ": ["• ประตูหลังมอ มข. (300 ม.)", "• ตลาดยูเซ็นเตอร์ (150 ม.)", "• 7-Eleven (50 ม.)", "• จุดจอดรถสายสีแดง (200 ม.)"],
+      "โนนม่วง": ["• ประตูโนนม่วง มข. (600 ม.)", "• 7-Eleven / โลตัสโกเฟรช (120 ม.)", "• คาเฟ่อ่านหนังสือ (200 ม.)", "• ปั๊ม ปตท. โนนม่วง (500 ม.)"],
+      "โคลัมโบ": ["• ประตูโคลัมโบ มข. (500 ม.)", "• หมู่บ้านโคลัมโบ (250 ม.)", "• 7-Eleven (100 ม.)", "• สนามกีฬา มข. (700 ม.)"],
+      "สามเหลี่ยม": ["• แยกสามเหลี่ยม (350 ม.)", "• เซ็นทรัล ขอนแก่น (900 ม.)", "• ประตูสีฐาน มข. (600 ม.)", "• 7-Eleven (80 ม.)"]
     };
-    const nearby = nearbyMap[currentDorm.zone] || ["🎓 มหาวิทยาลัยขอนแก่น (500 ม.)", "🏪 7-Eleven (100 ม.)"];
+    const nearby = nearbyMap[currentDorm.zone] || ["• มหาวิทยาลัยขอนแก่น (500 ม.)", "• 7-Eleven (100 ม.)"];
     document.getElementById("m-nearby").innerHTML = nearby.map(n => `<div>${n}</div>`).join("");
 
-    const rules = ["🕒 เข้า-ออก 24 ชม.", "🚭 ห้ามสูบบุหรี่ในห้อง", "🐾 งดเลี้ยงสัตว์", "🔇 งดเสียงดังหลัง 22.00 น."];
+    const rules = ["เข้า-ออก 24 ชม.", "ห้ามสูบบุหรี่ในห้อง", "งดเลี้ยงสัตว์", "งดเสียงดังหลัง 22.00 น."];
     document.getElementById("m-rules").innerHTML = rules.map(r => `<span class="amen" style="background:var(--bg-soft); border:1px solid var(--line);">${r}</span>`).join("");
 
-    document.getElementById("m-review").innerHTML = `
-      <div class="review-box">${currentDorm.reviewText}</div>
-      <div class="review-box">“ห้องสะอาด น้ำไหลแรง เน็ตไวมากครับ เจ้าของหอตอบแชทเร็ว ดูแลดีตลอดเทอม” — นศ.มข. <span style="color:var(--emerald); font-weight:600;">✔ เช็กอินจริง</span></div>
-    `;
+    renderModalReviews();
     renderBookingStep(0);
     document.getElementById("detail-modal").classList.add("open");
+  }
+
+  function renderModalReviews() {
+    const list = currentDorm.userReviews || [
+      { name: "นักศึกษา มข.", stay: "ผู้เช่าจริง • ล่าสุด", stars: 5, text: "ห้องสะอาด ตรงปกตามที่ลงไว้ เจ้าของหอใจดีครับ" }
+    ];
+    document.getElementById("m-review").innerHTML = list.map(r => `
+      <div class="review-box">
+        <div class="rev-head">
+          <div class="rev-user">
+            <div class="rev-avatar">${r.name.charAt(0)}</div>
+            <div>
+              <div class="rev-name">${r.name}</div>
+              <div class="rev-meta">${r.stay} • <span style="color:var(--emerald); font-weight:600;">✔ ผู้เช่าจริง</span></div>
+            </div>
+          </div>
+          <div class="rev-stars">${"★".repeat(r.stars)}</div>
+        </div>
+        <div style="color:#334155;">${r.text}</div>
+      </div>
+    `).join("");
+  }
+
+  function submitReview() {
+    const inp = document.getElementById("new-rev-input");
+    const text = inp.value.trim();
+    if (!text || !currentDorm) return;
+    if (!currentDorm.userReviews) currentDorm.userReviews = [];
+    currentDorm.userReviews.unshift({
+      name: currentRole === "guest" ? "ผู้ปกครอง (ผู้เข้าชม)" : "นักศึกษา มข. (คุณ)",
+      stay: "เมื่อสักครู่",
+      stars: 5,
+      text
+    });
+    currentDorm.reviews = (currentDorm.reviews || 0) + 1;
+    inp.value = "";
+    saveState();
+    renderModalReviews();
+    renderDorms();
+    showToast("บันทึกรีวิวของคุณเรียบร้อยแล้ว");
   }
 
   function selectPhoto(src, el) {
@@ -1082,10 +1140,10 @@
           <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${(currentDorm.deposit + 80).toLocaleString()}</span></div>
         </div>
         ${currentRole === "guest"
-          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('📋 คัดลอกลิงก์ ${currentDorm.name} พร้อมส่งให้ลูกทาง LINE แล้ว!')">📤 ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
-             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">🔒 ผู้ปกครองจองแทน (Hold เงิน)</button>`
-          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">🔒 จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
-        <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">💬 แชทสอบถามเจ้าของหอ</button>
+          ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('คัดลอกลิงก์ ${currentDorm.name} พร้อมส่งให้ลูกทาง LINE แล้ว')">ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
+             <button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">ผู้ปกครองจองแทน (Hold เงิน)</button>`
+          : `<button class="btn btn-primary" style="width:100%; margin-bottom:8px;" ${currentDorm.avail <= 0 ? 'disabled' : ''} onclick="renderBookingStep('qr')">จองปลอดภัย (Hold เงินผ่าน Escrow)</button>`}
+        <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">แชทสอบถามเจ้าของหอ</button>
       `;
     } else if (step === "qr") {
       const total = currentDorm.deposit + 80;
