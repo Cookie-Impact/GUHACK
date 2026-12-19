@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <style>
     :root {
       --primary: #a73b24;
@@ -253,6 +254,12 @@
       padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
       cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); white-space: nowrap;
     }
+    .room3d-stage {
+      width: 100%; height: 100%; position: relative; display: none; cursor: grab;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 100%);
+    }
+    .room3d-stage:active { cursor: grabbing; }
+    .room3d-stage canvas { width: 100% !important; height: 100% !important; display: block; }
     .modal-close {
       position: absolute; top: 12px; right: 14px; z-index: 12; width: 34px; height: 34px; border-radius: 50%;
       border: none; background: rgba(255, 255, 255, 0.92); font-size: 15px; font-weight: 700; cursor: pointer;
@@ -583,6 +590,7 @@
       <input class="form-ctrl" type="text" id="sc-note" placeholder="เช่น ไปสหกิจศึกษา 4 เดือน สัญญาเหลือ 6 เดือน พร้อมย้ายเข้าทันที" />
       <label class="form-lbl">อัปโหลดรูปห้องพัก (ไม่บังคับ)</label>
       <input type="file" id="sc-img" accept="image/*" style="margin-bottom:14px; font-size:13px;" />
+      <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">* ค่าธรรมเนียมบริการโอนสิทธิ์สัญญา 3 ฝ่าย <strong>150 บาท</strong> (หักจากยอดเมื่อเจ้าของหออนุมัติเปลี่ยนชื่อและปลดเงินสำเร็จ — ผู้ซื้อไม่เสียค่าธรรมเนียม)</p>
       <div style="display:flex; gap:8px;">
         <button class="btn btn-primary" onclick="postContract()">บันทึกประกาศขายสัญญา</button>
         <button class="btn btn-ghost" onclick="toggleSellForm()">ยกเลิก</button>
@@ -684,9 +692,21 @@
       <div class="view-mode-bar">
         <button class="mode-pill active" id="mode-photo" onclick="setMediaMode('photo')">รูปห้องพัก</button>
         <button class="mode-pill" id="mode-360" onclick="setMediaMode('360')">มุมมอง 360°</button>
+        <button class="mode-pill" id="mode-3d" onclick="setMediaMode('3d')">ห้อง 3D</button>
       </div>
       <img id="m-img" src="" alt="รูปห้องพัก" />
       <div id="m-thumbs" class="thumb-strip"></div>
+
+      <div id="room3d-stage" class="room3d-stage">
+        <div class="pano-hud">
+          <span class="pano-badge" id="room3d-label">3D Dollhouse • ลากหมุนดูรอบห้อง</span>
+          <div style="display:flex; gap:6px;">
+            <button class="pano-ctrl-btn" style="width:auto; padding:0 10px; border-radius:999px; font-size:11px;" onclick="toggle3DCamMode()" id="btn-3d-cam">มุมในห้อง</button>
+            <button class="pano-ctrl-btn" onclick="zoom3D(-1)" title="ซูมเข้า">+</button>
+            <button class="pano-ctrl-btn" onclick="zoom3D(1)" title="ซูมออก">−</button>
+          </div>
+        </div>
+      </div>
 
       <div id="pano-stage" class="pano-stage">
         <div class="pano-hotspot" style="left:28%;" onclick="showToast('เตียงขนาด 5 ฟุต + ที่นอนสปริงใหม่ (ตรวจจริงโดยทีม Verified)')">เตียง 5 ฟุต</div>
@@ -1167,6 +1187,7 @@
     selectedTierIdx = idx;
     renderTiersAndSpecs();
     renderBookingStep(0);
+    if (document.getElementById("mode-3d").classList.contains("active")) build3DRoom(t);
   }
 
   function renderTiersAndSpecs() {
@@ -1287,9 +1308,170 @@
     stopAutoPan();
     document.getElementById("mode-photo").classList.toggle("active", mode === "photo");
     document.getElementById("mode-360").classList.toggle("active", mode === "360");
+    document.getElementById("mode-3d").classList.toggle("active", mode === "3d");
     document.getElementById("m-img").style.display = mode === "photo" ? "block" : "none";
     document.getElementById("m-thumbs").style.display = mode === "photo" ? "flex" : "none";
     document.getElementById("pano-stage").style.display = mode === "360" ? "block" : "none";
+    document.getElementById("room3d-stage").style.display = mode === "3d" ? "block" : "none";
+    if (mode === "3d") initOrUpdate3D();
+  }
+
+  // --- INTERACTIVE 3D DORM ROOM (Three.js Dollhouse & Inside View) ---
+  let r3d = { inited: false, scene: null, cam: null, renderer: null, group: null, yaw: 0.72, pitch: 0.52, dist: 8.2, inside: false, drag: false, lx: 0, ly: 0 };
+
+  function initOrUpdate3D() {
+    if (typeof THREE === "undefined") { showToast("ไม่สามารถโหลดตัวแสดงผล 3D ได้ (กรุณาเชื่อมต่ออินเทอร์เน็ต)"); return; }
+    const stage = document.getElementById("room3d-stage");
+    if (!r3d.inited) {
+      r3d.scene = new THREE.Scene();
+      r3d.cam = new THREE.PerspectiveCamera(45, stage.clientWidth / stage.clientHeight, 0.1, 100);
+      r3d.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      r3d.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      r3d.renderer.setSize(stage.clientWidth, stage.clientHeight);
+      r3d.renderer.shadowMap.enabled = true;
+      stage.insertBefore(r3d.renderer.domElement, stage.firstChild);
+
+      r3d.scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+      const sun = new THREE.DirectionalLight(0xfff5e4, 0.9);
+      sun.position.set(5, 8, 6);
+      sun.castShadow = true;
+      r3d.scene.add(sun);
+
+      const pLight = new THREE.PointLight(0xffeedd, 0.45, 12);
+      pLight.position.set(0, 2.5, 0);
+      r3d.scene.add(pLight);
+
+      const dom = r3d.renderer.domElement;
+      dom.addEventListener("mousedown", e => { r3d.drag = true; r3d.lx = e.clientX; r3d.ly = e.clientY; });
+      window.addEventListener("mousemove", e => {
+        if (!r3d.drag) return;
+        r3d.yaw -= (e.clientX - r3d.lx) * 0.008;
+        r3d.pitch = Math.max(0.12, Math.min(1.25, r3d.pitch + (e.clientY - r3d.ly) * 0.006));
+        r3d.lx = e.clientX; r3d.ly = e.clientY; update3DCam();
+      });
+      window.addEventListener("mouseup", () => { r3d.drag = false; });
+      dom.addEventListener("touchstart", e => { r3d.drag = true; r3d.lx = e.touches[0].clientX; r3d.ly = e.touches[0].clientY; });
+      window.addEventListener("touchmove", e => {
+        if (!r3d.drag) return;
+        r3d.yaw -= (e.touches[0].clientX - r3d.lx) * 0.009;
+        r3d.pitch = Math.max(0.12, Math.min(1.25, r3d.pitch + (e.touches[0].clientY - r3d.ly) * 0.007));
+        r3d.lx = e.touches[0].clientX; r3d.ly = e.touches[0].clientY; update3DCam();
+      });
+      window.addEventListener("touchend", () => { r3d.drag = false; });
+      dom.addEventListener("wheel", e => { e.preventDefault(); zoom3D(e.deltaY > 0 ? 0.6 : -0.6); }, { passive: false });
+
+      r3d.inited = true;
+      (function loop() {
+        requestAnimationFrame(loop);
+        if (document.getElementById("room3d-stage").style.display === "block") {
+          if (!r3d.drag && !r3d.inside) { r3d.yaw += 0.0022; update3DCam(); }
+          r3d.renderer.render(r3d.scene, r3d.cam);
+        }
+      })();
+    } else {
+      r3d.cam.aspect = stage.clientWidth / stage.clientHeight;
+      r3d.cam.updateProjectionMatrix();
+      r3d.renderer.setSize(stage.clientWidth, stage.clientHeight);
+    }
+    build3DRoom(getSelectedTier());
+    update3DCam();
+  }
+
+  function addBox(parent, w, h, d, color, x, y, z) {
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(w, h, d),
+      new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.05 })
+    );
+    m.position.set(x, y, z);
+    m.castShadow = true; m.receiveShadow = true;
+    parent.add(m);
+    return m;
+  }
+
+  function build3DRoom(tier) {
+    if (!r3d.scene) return;
+    if (r3d.group) r3d.scene.remove(r3d.group);
+    const g = new THREE.Group();
+    const name = (tier?.name || "").toLowerCase();
+    const isTwin = name.includes("twin");
+    const isDeluxe = name.includes("deluxe") || name.includes("suite") || name.includes("loft") || name.includes("premier") || name.includes("executive");
+    const W = isDeluxe ? 5.6 : 4.6, D = isDeluxe ? 5.2 : 4.4, H = 2.7;
+
+    // Floor (warm wood) & Cutaway Back/Left Walls
+    addBox(g, W, 0.14, D, 0xd4b08c, 0, -0.07, 0);
+    addBox(g, W, H, 0.14, 0xf8fafc, 0, H / 2, -D / 2); // Back wall
+    addBox(g, 0.14, H, D, 0xf1f5f9, -W / 2, H / 2, 0); // Left wall
+    // Window on back wall
+    addBox(g, 1.8, 1.25, 0.18, 0x38bdf8, 0.6, 1.45, -D / 2 + 0.02);
+    // AC unit on left wall
+    addBox(g, 0.24, 0.28, 0.95, 0xffffff, -W / 2 + 0.18, 2.25, -0.3);
+
+    // Beds
+    if (isTwin) {
+      [-1.05, 0.55].forEach(bx => {
+        addBox(g, 1.15, 0.36, 2.0, 0x7c4a2d, bx, 0.18, -0.7);
+        addBox(g, 1.1, 0.22, 1.92, 0xffffff, bx, 0.44, -0.7);
+        addBox(g, 1.12, 0.14, 1.2, 0xa73b24, bx, 0.52, -0.35);
+        addBox(g, 0.6, 0.14, 0.35, 0xe2e8f0, bx, 0.58, -1.4);
+      });
+    } else {
+      const bx = -W / 2 + 1.05;
+      addBox(g, 1.65, 0.36, 2.05, 0x7c4a2d, bx, 0.18, -0.7);
+      addBox(g, 1.58, 0.22, 1.96, 0xffffff, bx, 0.44, -0.7);
+      addBox(g, 1.6, 0.14, 1.25, 0xa73b24, bx, 0.52, -0.35);
+      addBox(g, 0.55, 0.14, 0.35, 0xe2e8f0, bx - 0.38, 0.58, -1.42);
+      addBox(g, 0.55, 0.14, 0.35, 0xe2e8f0, bx + 0.38, 0.58, -1.42);
+    }
+
+    // Study Desk + Chair + Laptop
+    const dx = W / 2 - 0.85, dz = -D / 2 + 0.55;
+    addBox(g, 1.25, 0.08, 0.62, 0x9a6b43, dx, 0.72, dz);
+    addBox(g, 0.08, 0.72, 0.56, 0x334155, dx - 0.55, 0.36, dz);
+    addBox(g, 0.08, 0.72, 0.56, 0x334155, dx + 0.55, 0.36, dz);
+    addBox(g, 0.42, 0.03, 0.28, 0x1e293b, dx, 0.78, dz); // Laptop base
+    addBox(g, 0.42, 0.28, 0.03, 0x0f172a, dx, 0.92, dz - 0.13); // Laptop screen
+    addBox(g, 0.48, 0.45, 0.48, 0x475569, dx, 0.22, dz + 0.65); // Chair
+
+    // Wardrobe (Left front)
+    addBox(g, 0.62, 1.95, 1.15, 0x8b5a2b, -W / 2 + 0.4, 0.98, D / 2 - 0.85);
+
+    // Rug
+    addBox(g, 1.7, 0.02, 1.2, 0xe2e8f0, 0.2, 0.01, 0.85);
+
+    // Extra furniture for Deluxe / Suite / Loft
+    if (isDeluxe) {
+      // Sofa
+      addBox(g, 1.65, 0.42, 0.72, 0x334155, 0.6, 0.21, D / 2 - 0.65);
+      addBox(g, 1.65, 0.48, 0.16, 0x1e293b, 0.6, 0.56, D / 2 - 0.34);
+      // Mini Fridge
+      addBox(g, 0.55, 1.15, 0.55, 0xcbd5e1, W / 2 - 0.45, 0.58, 0.55);
+    }
+
+    r3d.group = g;
+    r3d.scene.add(g);
+    document.getElementById("room3d-label").textContent = `3D: ${tier.name} (${tier.size}) • ลากหมุนดูรอบห้อง`;
+  }
+
+  function update3DCam() {
+    if (!r3d.cam) return;
+    if (r3d.inside) {
+      r3d.cam.position.set(0.2, 1.45, 0.4);
+      r3d.cam.lookAt(0.2 + Math.sin(r3d.yaw) * 3, 1.35 - (r3d.pitch - 0.5) * 2, 0.4 - Math.cos(r3d.yaw) * 3);
+    } else {
+      const r = r3d.dist;
+      r3d.cam.position.set(r * Math.sin(r3d.yaw) * Math.cos(r3d.pitch), r * Math.sin(r3d.pitch) + 1.0, r * Math.cos(r3d.yaw) * Math.cos(r3d.pitch));
+      r3d.cam.lookAt(0, 0.7, 0);
+    }
+  }
+  function zoom3D(delta) {
+    if (r3d.inside) return;
+    r3d.dist = Math.max(4.5, Math.min(12.5, r3d.dist + delta));
+    update3DCam();
+  }
+  function toggle3DCamMode() {
+    r3d.inside = !r3d.inside;
+    document.getElementById("btn-3d-cam").textContent = r3d.inside ? "มุม Dollhouse" : "มุมในห้อง";
+    update3DCam();
   }
   function updatePano() {
     const pano = document.getElementById("pano-stage");
@@ -1327,8 +1509,8 @@
         <input class="form-ctrl" id="book-room" type="text" value="1 มิ.ย. 2569 (เปิดเทอม 1)" />
         <div style="font-size:12.5px; border-top:1px solid var(--line); padding-top:10px; margin-bottom:14px;">
           <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span>เงินมัดจำ (Hold ใน Escrow)</span><strong>฿${tier.deposit.toLocaleString()}</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>ค่าบริการ Safe Escrow</span><strong>฿80</strong></div>
-          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${(tier.deposit + 80).toLocaleString()}</span></div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:6px;"><span>ค่าบริการ Safe Escrow</span><strong style="color:var(--emerald);">ฟรี (฿0)</strong></div>
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:700;"><span>ยอดโอนพักเงินกลาง</span><span style="color:var(--primary);">฿${tier.deposit.toLocaleString()}</span></div>
         </div>
         ${currentRole === "guest"
           ? `<button class="btn btn-blue" style="width:100%; margin-bottom:8px;" onclick="showToast('คัดลอกลิงก์ ${currentDorm.name} (${tier.name}) ส่งให้ลูกทาง LINE แล้ว')">ส่งลิงก์หอนี้ให้ลูก (KKU)</button>
@@ -1337,7 +1519,7 @@
         <button class="btn btn-ghost" style="width:100%;" onclick="startChatWithDorm(${currentDorm.id})">แชทสอบถามเจ้าของหอ</button>
       `;
     } else if (step === "qr") {
-      const total = tier.deposit + 80;
+      const total = tier.deposit;
       box.innerHTML = `
         <div class="stepper">
           <div class="step-item active"><div class="step-num">1</div>PromptPay</div>
