@@ -767,34 +767,25 @@
   <!-- VIEW 7: AI DOCUMENT & CONTRACT VERIFIER -->
   <section id="view-doccheck" class="view">
     <h2 style="margin-bottom:6px;">ตรวจสอบและสรุปเอกสารสัญญาเช่า (AI Contract Verifier)</h2>
-    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">วางข้อความสัญญาเช่าหรืออัปโหลดเอกสาร — AI ช่วยสรุปสาระสำคัญและตรวจสอบข้อสัญญาเอาเปรียบตามประกาศ สคบ. ภายในไม่กี่วินาที</p>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">วางข้อความสัญญาเช่าหรืออัปโหลดรูปถ่ายเอกสาร — ระบบใช้ Thai OCR + Thai Legal NLP สรุปสาระสำคัญและตรวจข้อสัญญาเอาเปรียบตามประกาศ สคบ.</p>
 
-    <div class="grid-2">
-      <div class="surface">
-        <label class="form-lbl">วางเนื้อหาสัญญาเช่าหอพัก / เอกสารที่ต้องการตรวจ</label>
-        <textarea id="doc-input" class="form-ctrl" rows="8" placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มโหลดตัวอย่างด้านล่างเพื่อทดสอบ..."></textarea>
+    <div class="surface" style="max-width:680px; margin:0 auto;">
+      <label class="form-lbl">วางเนื้อหาสัญญาเช่าหอพัก / เอกสารที่ต้องการตรวจ</label>
+      <textarea id="doc-input" class="form-ctrl" rows="7" placeholder="วางข้อความสัญญาเช่าที่นี่ หรือกดปุ่มโหลดตัวอย่างด้านล่างเพื่อทดสอบ..."></textarea>
 
-        <label class="form-lbl">หรืออัปโหลดรูปถ่ายสัญญาภาษาไทย (สแกนด้วย Thai OCR จริง)</label>
-        <input type="file" id="doc-file" accept="image/*,.txt" onchange="handleDocFile(event)" style="margin-bottom:10px; font-size:13px;" />
-        <div id="ocr-progress" class="ocr-progress">
-          <div id="ocr-status">กำลังเตรียมระบบ Thai OCR (tha+eng)...</div>
-          <div class="ocr-bar-bg"><div id="ocr-bar" class="ocr-bar-fill"></div></div>
-        </div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-          <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('risky')">ตัวอย่าง: สัญญามีจุดเสี่ยง (ผิดเกณฑ์ สคบ.)</button>
-          <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('fair')">ตัวอย่าง: สัญญามาตรฐานเป็นธรรม</button>
-        </div>
-
-        <button class="btn btn-primary" style="width:100%;" onclick="analyzeContractDoc()">วิเคราะห์และสรุปเอกสารด้วย AI</button>
+      <label class="form-lbl">หรืออัปโหลดรูปถ่ายสัญญาภาษาไทย (สแกนด้วย Thai OCR จริง)</label>
+      <input type="file" id="doc-file" accept="image/*,.txt" onchange="handleDocFile(event)" style="margin-bottom:10px; font-size:13px;" />
+      <div id="ocr-progress" class="ocr-progress">
+        <div id="ocr-status">กำลังเตรียมระบบ Thai OCR (tha+eng)...</div>
+        <div class="ocr-bar-bg"><div id="ocr-bar" class="ocr-bar-fill"></div></div>
       </div>
 
-      <div class="surface" id="doc-result">
-        <div style="text-align:center; padding:44px 16px; color:var(--muted);">
-          <strong style="display:block; color:var(--ink); font-size:15px; margin-bottom:6px;">ผลสรุปและตรวจสอบเอกสารจะแสดงที่นี่</strong>
-          <p style="font-size:13px;">กดปุ่ม "ตัวอย่างสัญญา" ด้านซ้าย แล้วกดวิเคราะห์เพื่อดูสรุปสาระสำคัญและจุดเสี่ยงตามกฎหมาย สคบ.</p>
-        </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('risky')">ตัวอย่าง: สัญญามีจุดเสี่ยง (ผิดเกณฑ์ สคบ.)</button>
+        <button class="btn btn-ghost" style="font-size:12px;" onclick="loadDocPreset('fair')">ตัวอย่าง: สัญญามาตรฐานเป็นธรรม</button>
       </div>
+
+      <button class="btn btn-primary" style="width:100%;" onclick="analyzeContractDoc()">วิเคราะห์และสรุปเอกสารด้วย AI</button>
     </div>
   </section>
   <!-- VIEW 8: OWNER PROMOTE / ADS MANAGER -->
@@ -947,6 +938,18 @@
     </div>
     <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">รองรับผู้ใช้งานทุกกลุ่มทั่วประเทศ (นักศึกษาทุกมหาวิทยาลัย, บุคคลทั่วไป, ผู้ปกครอง และเจ้าของหอพัก) เพื่อป้องกันบัญชีม้า 100%</p>
     <div id="kyc-body"></div>
+  </div>
+</div>
+
+<!-- AI CONTRACT SUMMARY POP-UP MODAL -->
+<div id="doc-modal" class="modal-bg" onclick="if(event.target===this) closeDocModal()">
+  <div class="kyc-modal-card" style="max-width:660px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:18px;">ผลสรุปและตรวจสอบสัญญา (AI Contract Audit)</h3>
+      <button class="btn btn-ghost" style="padding:4px 10px; min-height:32px;" onclick="closeDocModal()">✕</button>
+    </div>
+    <div id="doc-result"></div>
+    <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="closeDocModal()">ปิดหน้าต่าง</button>
   </div>
 </div>
 
@@ -2525,7 +2528,9 @@
           : "สัญญาฉบับนี้มีเงื่อนไขเป็นธรรมและสอดคล้องกับประกาศ สคบ. สามารถลงนามได้อย่างมั่นใจ"}
       </div>
     `;
+    document.getElementById("doc-modal").classList.add("open");
   }
+  function closeDocModal() { document.getElementById("doc-modal").classList.remove("open"); }
 
   // --- PROMOTE / ADS MANAGER (Sponsored Top + Dismissible Left/Right Side Banners) ---
   const PROMO_KEY = "dormtrust_promos_v1";
