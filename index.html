@@ -925,11 +925,15 @@
     <!-- Sort, Quick Filters & View Toggle -->
     <div class="browse-toolbar">
       <div class="toolbar-left">
-        <span id="dorm-result-count" class="result-count">พบ 0 หอพัก</span>
+        <span id="dorm-result-count" class="result-count">พบ 0 ที่พัก</span>
         <button type="button" class="qfilter-chip" id="qf-avail" onclick="toggleQuickFilter('avail', this)">มีห้องว่าง</button>
         <button type="button" class="qfilter-chip" id="qf-topRated" onclick="toggleQuickFilter('topRated', this)">รีวิว 4.8+</button>
         <button type="button" class="qfilter-chip" id="qf-parking" onclick="toggleQuickFilter('parking', this)">มีที่จอดรถ</button>
+        <button type="button" class="qfilter-chip" id="qf-elevator" onclick="toggleQuickFilter('elevator', this)">มีลิฟต์</button>
+        <button type="button" class="qfilter-chip" id="qf-pet" onclick="toggleQuickFilter('pet', this)">เลี้ยงสัตว์ได้</button>
+        <button type="button" class="qfilter-chip" id="qf-condo" onclick="toggleQuickFilter('condo', this)">คอนโด/ลอฟท์</button>
         <button type="button" class="qfilter-chip" id="qf-saved" onclick="toggleQuickFilter('saved', this)">ที่บันทึกไว้</button>
+        <button type="button" class="qfilter-chip" onclick="resetFilters()" style="color:var(--primary); border-color:#fecaca;">ล้างตัวกรอง</button>
       </div>
       <div class="toolbar-right">
         <select id="q-sort" class="sort-select" onchange="activeSort = this.value; renderDorms();">
@@ -1465,7 +1469,7 @@
   function saveMetrics() { try { localStorage.setItem(METRICS_KEY, JSON.stringify(dormMetrics)); } catch (e) {} }
 
   // --- SHARED LIVE DATA (WITH LOCALSTORAGE PERSISTENCE) ---
-  const STORAGE_KEY = "dormtrust_kku_demo_v5";
+  const STORAGE_KEY = "dormtrust_kku_demo_v6";
   const defaultDorms = [
     {
       id: 1, name: "บ้านกังสดาล เรสซิเดนซ์", zone: "กังสดาล", price: 3600, deposit: 2500, rating: "4.9", reviews: 42, avail: 6,
@@ -1642,6 +1646,92 @@
       userReviews: [
         { name: "เบสท์ (เศรษฐศาสตร์ ปี 2)", stay: "อยู่มา 2 เทอม • พ.ย. 68", stars: 5, text: "ตอนเย็นเดินไปวิ่งบึงสีฐานได้เลยครับ เดินทางเข้าเมืองไปเซ็นทรัลก็ง่ายมาก หารห้อง Twin กับเพื่อนตกคนละสองพันนิดๆ" }
       ]
+    },
+    {
+      id: 13, name: "ดีคอนโด แคมปัส กังสดาล", zone: "กังสดาล", price: 6200, deposit: 5000, rating: "4.9", reviews: 64, avail: 3,
+      water: "25 บ./หน่วย", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4648° N, 102.8362° E",
+      distance: "600 ม. จาก รพ.ศรีนครินทร์ • คอนโดพร้อมสระว่ายน้ำ",
+      img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=900&q=80",
+      amens: ["คอนโด", "ลิฟต์", "สระว่ายน้ำ", "ฟิตเนส", "ที่จอดรถ"],
+      tiers: [
+        { id: "t1", name: "Condo Studio 30 ตร.ม.", size: "30 ตร.ม.", desc: "เฟอร์นิเจอร์ครบ • เครื่องซักผ้า • วิวสระ", price: 6200, deposit: 5000, avail: 2 },
+        { id: "t2", name: "Condo 1 ห้องนอน", size: "36 ตร.ม.", desc: "แยกห้องนอน-ห้องนั่งเล่น • ที่จอดรถยนต์", price: 7800, deposit: 6000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "นัท (แพทยศาสตร์ ปี 4)", stay: "อยู่มา 2 ปี • ธ.ค. 68", stars: 5, text: "ค่าไฟจ่ายตรงการไฟฟ้าถูกมากครับ สระว่ายน้ำกับฟิตเนสดูแลดี รปภ.เข้มงวดตลอด 24 ชม." }
+      ]
+    },
+    {
+      id: 14, name: "เพ็ท-เฟรนด์ลี่ เฮาส์ หลังมอ", zone: "หลังมอ", price: 4100, deposit: 3000, rating: "4.8", reviews: 27, avail: 4,
+      water: "22 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4818° N, 102.8132° E",
+      distance: "450 ม. จากประตูหลังมอ • เลี้ยงแมว/สัตว์เล็กได้",
+      img: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=900&q=80",
+      amens: ["เลี้ยงสัตว์ได้", "แอร์", "ที่จอดรถ", "Wi-Fi ฟรี"],
+      rules: ["เข้า-ออก 24 ชม.", "เลี้ยงสัตว์ขนาดเล็กได้", "ห้ามสูบบุหรี่ในห้อง", "งดเสียงดังหลัง 22.00 น."],
+      tiers: [
+        { id: "t1", name: "Pet Standard", size: "24 ตร.ม.", desc: "พื้นกระเบื้องทำความสะอาดง่าย • ระเบียงตาข่ายกันแมว", price: 4100, deposit: 3000, avail: 3 },
+        { id: "t2", name: "Pet Balcony กว้าง", size: "28 ตร.ม.", desc: "ระเบียงกว้าง + ตู้เย็น + เครื่องทำน้ำอุ่น", price: 4800, deposit: 3500, avail: 1 }
+      ],
+      userReviews: [
+        { name: "มิว (สัตวแพทย์ ปี 3)", stay: "อยู่มา 1 ปี • พ.ย. 68", stars: 5, text: "หาหอเลี้ยงแมวรอบ มข. ยากมาก ที่นี่ติดตาข่ายกันตกที่ระเบียงให้พร้อมเลยค่ะ เจ้าของหอรักสัตว์มาก" }
+      ]
+    },
+    {
+      id: 15, name: "เดอะ เนสท์ หอพักหญิง กังสดาล", zone: "กังสดาล", price: 4000, deposit: 2500, rating: "4.9", reviews: 52, avail: 3,
+      water: "24 บ./หน่วย", elec: "7 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4712° N, 102.8355° E",
+      distance: "300 ม. จากคณะพยาบาล/เภสัช • หอพักหญิงล้วน",
+      img: "https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=900&q=80",
+      amens: ["หอหญิงล้วน", "ลิฟต์", "สแกนหน้า", "Wi-Fi ฟรี"],
+      rules: ["หอพักหญิงล้วน", "เข้า-ออก 24 ชม.", "ห้ามผู้ชายขึ้นตึก", "งดเลี้ยงสัตว์"],
+      tiers: [
+        { id: "t1", name: "Lady Standard", size: "23 ตร.ม.", desc: "โต๊ะเครื่องแป้งใหญ่ • ตู้เสื้อผ้า 2 ตู้", price: 4000, deposit: 2500, avail: 2 },
+        { id: "t2", name: "Lady Deluxe", size: "27 ตร.ม.", desc: "ทีวี + ตู้เย็น + ม่านกัน UV", price: 4700, deposit: 3000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "ฟ้า (พยาบาลฯ ปี 2)", stay: "อยู่มา 1 ปี • พ.ย. 68", stars: 5, text: "คุณแม่สบายใจมากเพราะเป็นหอหญิงล้วน สแกนหน้าเข้าตึก ลิฟต์สะอาดและสว่างตลอดคืนค่ะ" }
+      ]
+    },
+    {
+      id: 16, name: "โนนม่วง ไลท์ อพาร์ตเมนต์", zone: "โนนม่วง", price: 2700, deposit: 1500, rating: "4.6", reviews: 33, avail: 6,
+      water: "20 บ./หน่วย", elec: "6 บ./หน่วย", minTerm: "6 เดือน", gps: "16.4892° N, 102.8218° E",
+      distance: "800 ม. จากประตูโนนม่วง • ประหยัดคุ้มค่า",
+      img: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=80",
+      amens: ["แอร์/พัดลม", "ที่จอดรถกว้าง", "เลี้ยงสัตว์ได้", "CCTV"],
+      rules: ["เข้า-ออก 24 ชม.", "เลี้ยงสัตว์ขนาดเล็กได้", "ห้ามสูบบุหรี่ในห้อง"],
+      tiers: [
+        { id: "t1", name: "พัดลมประหยัด", size: "20 ตร.ม.", desc: "ราคาเบาที่สุดในโซนโนนม่วง", price: 2700, deposit: 1500, avail: 4 },
+        { id: "t2", name: "แอร์มาตรฐาน", size: "22 ตร.ม.", desc: "แอร์ใหม่ประหยัดไฟ • เครื่องทำน้ำอุ่น", price: 3400, deposit: 2000, avail: 2 }
+      ],
+      userReviews: [
+        { name: "ต้น (เกษตรฯ ปี 2)", stay: "อยู่มา 2 เทอม • ต.ค. 68", stars: 5, text: "ค่าเช่า 2,700 ค่าไฟ 6 บาท อยู่สบายประหยัดเงินไปเยอะมากครับ ที่จอดรถกว้างขวาง" }
+      ]
+    },
+    {
+      id: 17, name: "โคลัมโบ การ์เด้น คอนโดมิเนียม", zone: "โคลัมโบ", price: 5500, deposit: 4500, rating: "4.9", reviews: 41, avail: 2,
+      water: "25 บ./หน่วย", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4728° N, 102.8054° E",
+      distance: "550 ม. จากประตูโคลัมโบ • ใกล้สวนเกษตร",
+      img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
+      amens: ["คอนโด", "ลิฟต์", "ฟิตเนส", "ที่จอดรถ", "สแกนหน้า"],
+      tiers: [
+        { id: "t1", name: "Garden Studio", size: "28 ตร.ม.", desc: "วิวสวนสีเขียว • เครื่องซักผ้า + ไมโครเวฟ", price: 5500, deposit: 4500, avail: 2 }
+      ],
+      userReviews: [
+        { name: "เคน (สถาปัตย์ ปี 4)", stay: "อยู่มา 1 ปี • ธ.ค. 68", stars: 5, text: "วิวสวนสวยมากครับ เงียบสงบ เฟอร์นิเจอร์ครบหิ้วกระเป๋าเข้าอยู่ได้เลย" }
+      ]
+    },
+    {
+      id: 18, name: "มิตรภาพ สกาย คอนโด สามเหลี่ยม", zone: "สามเหลี่ยม", price: 5900, deposit: 5000, rating: "4.8", reviews: 49, avail: 3,
+      water: "25 บ./หน่วย", elec: "ตามการไฟฟ้า", minTerm: "12 เดือน", gps: "16.4425° N, 102.8348° E",
+      distance: "200 ม. จากแยกสามเหลี่ยม • ใกล้เซ็นทรัลขอนแก่น",
+      img: "https://images.unsplash.com/photo-1560448075-bb485b067938?auto=format&fit=crop&w=900&q=80",
+      amens: ["คอนโด", "ลิฟต์", "สระว่ายน้ำ", "ที่จอดรถ", "รปภ. 24 ชม."],
+      tiers: [
+        { id: "t1", name: "Sky Studio ชั้นสูง", size: "29 ตร.ม.", desc: "วิวเมืองขอนแก่น • Smart TV + เครื่องซักผ้า", price: 5900, deposit: 5000, avail: 2 },
+        { id: "t2", name: "1 Bed City View", size: "35 ตร.ม.", desc: "ห้องนั่งเล่นแยก • ครัวปิด", price: 7200, deposit: 6000, avail: 1 }
+      ],
+      userReviews: [
+        { name: "บอส (บริหารฯ ปี 3)", stay: "อยู่มา 1 ปี • พ.ย. 68", stars: 5, text: "ติดถนนมิตรภาพ เดินทางไปทั้ง มข. และเซ็นทรัลไม่ถึง 5 นาที คอนโดใหม่สะอาดมากครับ" }
+      ]
     }
   ];
 
@@ -1790,7 +1880,7 @@
   }
   let activeSort = "recommended";
   let browseMode = "grid";
-  const quickFilters = { avail: false, topRated: false, parking: false, saved: false };
+  const quickFilters = { avail: false, topRated: false, parking: false, elevator: false, pet: false, condo: false, saved: false };
   let kkuMap = null;
   let kkuMarkersLayer = null;
 
@@ -1871,11 +1961,18 @@
       return;
     }
     if (!kkuMap) {
-      kkuMap = L.map("kku-map").setView([16.4742, 102.8229], 14);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      kkuMap = L.map("kku-map", { zoomControl: true }).setView([16.4715, 102.8235], 14);
+      const streetLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+        maxZoom: 19,
+        subdomains: "abcd",
+        attribution: "&copy; OpenStreetMap &copy; CARTO"
+      });
+      const satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
         maxZoom: 18,
-        attribution: "&copy; OpenStreetMap"
-      }).addTo(kkuMap);
+        attribution: "Tiles &copy; Esri"
+      });
+      streetLayer.addTo(kkuMap);
+      L.control.layers({ "แผนที่ถนน": streetLayer, "ภาพดาวเทียม": satLayer }, null, { position: "topright" }).addTo(kkuMap);
       kkuMarkersLayer = L.layerGroup().addTo(kkuMap);
     }
     kkuMarkersLayer.clearLayers();
@@ -1883,10 +1980,12 @@
     // KKU key landmarks
     const landmarks = [
       { name: "คอมเพล็กซ์ มข.", coords: [16.4744, 102.8235] },
-      { name: "รพ.ศรีนครินทร์ มข.", coords: [16.4675, 102.8295] }
+      { name: "รพ.ศรีนครินทร์ มข.", coords: [16.4675, 102.8295] },
+      { name: "ประตูหลังมอ", coords: [16.4785, 102.8158] },
+      { name: "บึงสีฐาน มข.", coords: [16.4555, 102.8215] }
     ];
     landmarks.forEach(lm => {
-      const icon = L.divIcon({ className: "", html: `<div class="map-kku-pin">${lm.name}</div>`, iconSize: [110, 24], iconAnchor: [55, 12] });
+      const icon = L.divIcon({ className: "", html: `<div class="map-kku-pin">${lm.name}</div>`, iconSize: [116, 24], iconAnchor: [58, 12] });
       L.marker(lm.coords, { icon, interactive: false }).addTo(kkuMarkersLayer);
     });
 
@@ -1906,12 +2005,13 @@
       });
       const marker = L.marker(coords, { icon }).addTo(kkuMarkersLayer);
       marker.bindPopup(`
-        <div style="font-family:'Prompt',sans-serif; min-width:190px;">
-          <strong style="font-size:13px; color:#0f172a; display:block;">${d.name}</strong>
-          <div style="font-size:11.5px; color:#64748b; margin:2px 0 6px;">โซน${d.zone} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
+        <div style="font-family:'Prompt',sans-serif; width:215px;">
+          <img src="${d.img}" style="width:100%; height:96px; object-fit:cover; border-radius:8px; margin-bottom:6px; display:block;" />
+          <strong style="font-size:13px; color:#0f172a; display:block; line-height:1.25;">${d.name}</strong>
+          <div style="font-size:11.5px; color:#64748b; margin:3px 0 8px;">โซน${d.zone} • ★ ${d.rating} • ว่าง ${totalAvail} ห้อง</div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:#a73b24; font-size:13.5px;">฿${minPrice.toLocaleString()}/เดือน</strong>
-            <button onclick="openDetail(${d.id})" style="border:none; background:#a73b24; color:#fff; padding:4px 10px; border-radius:8px; font-family:inherit; font-size:11.5px; cursor:pointer;">ดูรายละเอียด</button>
+            <strong style="color:#a73b24; font-size:13.5px;">เริ่ม ฿${minPrice.toLocaleString()}/ด.</strong>
+            <button onclick="openDetail(${d.id})" style="border:none; background:#a73b24; color:#fff; padding:5px 10px; border-radius:8px; font-family:inherit; font-size:11.5px; font-weight:600; cursor:pointer;">ดูรายละเอียด</button>
           </div>
         </div>
       `);
@@ -1919,9 +2019,9 @@
 
     setTimeout(() => {
       kkuMap.invalidateSize();
-      if (bounds.length > 1) kkuMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 15 });
+      if (bounds.length > 1) kkuMap.fitBounds(bounds, { padding: [44, 44], maxZoom: 15 });
       else if (bounds.length === 1) kkuMap.setView(bounds[0], 15);
-    }, 60);
+    }, 80);
   }
 
   function resetFilters() {
@@ -1950,8 +2050,11 @@
       const mAvail = !quickFilters.avail || totalAvail > 0;
       const mRating = !quickFilters.topRated || parseFloat(d.rating) >= 4.8;
       const mPark = !quickFilters.parking || (d.amens || []).some(a => a.includes("ที่จอดรถ"));
+      const mElev = !quickFilters.elevator || (d.amens || []).some(a => a.includes("ลิฟต์"));
+      const mPet = !quickFilters.pet || (d.amens || []).some(a => a.includes("เลี้ยงสัตว์")) || (d.rules || []).some(r => r.includes("เลี้ยงสัตว์ขนาดเล็กได้"));
+      const mCondo = !quickFilters.condo || (d.amens || []).some(a => a.includes("คอนโด")) || d.name.includes("คอนโด") || d.name.includes("ลอฟท์");
       const mSaved = !quickFilters.saved || savedDorms.has(d.id);
-      return mZone && mText && mPrice && mAvail && mRating && mPark && mSaved;
+      return mZone && mText && mPrice && mAvail && mRating && mPark && mElev && mPet && mCondo && mSaved;
     }).sort((a, b) => {
       const aMin = Math.min(...(a.tiers || [a]).map(t => t.price));
       const bMin = Math.min(...(b.tiers || [b]).map(t => t.price));
