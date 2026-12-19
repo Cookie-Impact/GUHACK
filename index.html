@@ -1434,7 +1434,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <div class="nav-inner">
-    <a class="brand" href="#">
+    <a class="brand" href="#" onclick="goHome(event)" title="กลับหน้าหลัก TeeYoo">
       <img src="teeyoo-icon.png" alt="TeeYoo Logo" class="brand-logo-img" />
       <div class="brand-text">
         <strong class="brand-wordmark"><span style="color:#142850;">Tee</span><span style="color:#ff5a5f;">Yoo</span></strong>
@@ -1980,7 +1980,7 @@
 </footer>
 
 <!-- LEGAL / TERMS / PRIVACY / COOKIE MODAL -->
-<div id="legal-modal" class="modal-bg" onclick="if(event.target===this) closeLegalModal()">
+<div id="legal-modal" class="modal-bg" style="z-index:160;" onclick="if(event.target===this) closeLegalModal()">
   <div class="kyc-modal-card" style="max-width:680px; max-height:90vh; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3 style="font-size:18px;">ข้อกำหนด นโยบายความเป็นส่วนตัว และคุกกี้</h3>
@@ -5325,6 +5325,14 @@
     document.getElementById("cookie-banner")?.classList.remove("show");
     closeLegalModal();
     showToast("บันทึกการตั้งค่าคุกกี้เรียบร้อยแล้ว");
+  }
+
+  function goHome(e) {
+    if (e) e.preventDefault();
+    closeModal(); closeKycModal(); closeAuthModal(); closeDocModal(); closeCompareModal(); closeLegalModal();
+    const target = currentRole === "owner" ? "owner-dash" : "browse";
+    switchView(target);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function openLegalModal(tab = "tos") {
